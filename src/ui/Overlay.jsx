@@ -8,6 +8,7 @@ import { RetrievalVisual, ContextVisual } from './ProjectVisuals.jsx'
 import KaggleEvidence from './KaggleEvidence.jsx'
 import OnlineProfiles from './OnlineProfiles.jsx'
 import RunnableExamples from './RunnableExamples.jsx'
+import QLearning from './QLearning.jsx'
 
 const { links } = identity
 const External = ({ href, children, className = '' }) => <a className={className} href={href} target="_blank" rel="noreferrer">{children}<span className="external-arrow" aria-hidden="true">↗</span></a>
@@ -144,5 +145,5 @@ export default function Overlay() {
     window.addEventListener('hashchange', revealHash)
     return () => window.removeEventListener('hashchange', revealHash)
   }, [])
-  return <><main id="main" tabIndex={-1}><Hero /><Work /><Proof /><Practice /><Credentials /><About /></main><Contact /></>
+  return <><main id="main" tabIndex={-1}><Hero /><Work /><QLearning /><Proof /><Practice /><Credentials /><About /></main><Contact /></>
 }
