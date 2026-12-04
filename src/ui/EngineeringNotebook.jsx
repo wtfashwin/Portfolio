@@ -57,6 +57,8 @@ export const initialNotebookState = {
   memoryMode: 'row-group',
   resultsMode: 'after',
   step: 0,
+  explanationStep: 0,
+  explanationOutcome: 'completed',
 };
 
 export function notebookReducer(state, action) {
@@ -71,6 +73,13 @@ export function notebookReducer(state, action) {
       return { ...state, step: Math.min(state.step + 1, 6) };
     case 'reset':
       return { ...state, step: 0 };
+    case 'explanation-outcome':
+      if (!['completed', 'failed'].includes(action.outcome) || action.outcome === state.explanationOutcome) return state;
+      return { ...state, explanationOutcome: action.outcome, explanationStep: 0 };
+    case 'explanation-next':
+      return { ...state, explanationStep: Math.min(state.explanationStep + 1, 3) };
+    case 'explanation-reset':
+      return { ...state, explanationStep: 0 };
     default:
       return state;
   }
@@ -81,8 +90,31 @@ export function getMemoryFrame(state) {
     completed: state.step,
     active: state.step < 6 ? state.step : null,
     resident: state.step === 6 ? 0 : state.memoryMode === 'whole-file' ? 6 : 1,
+    // The first fix committed after every row group; the merged fix commits once per file.
+    commits: state.memoryMode === 'commit-each' ? state.step : state.step === 6 ? 1 : 0,
   };
 }
+
+// Sources: dlt issue #3915 (reporter's 8 GB container, exit 137, monkey-patch) and
+// the review thread of dlt #3947 (commit moved out of the loop before merge).
+export const memoryStages = {
+  'whole-file': {
+    label: 'Before',
+    story: 'dlt sent every row group in one adbc_ingest stream, and the SQL Server driver buffers that whole stream. Smaller Parquet files did not help; the reporter hard-coded a patch that looped over row groups.',
+    running: 'The whole stream stays in the driver buffer.',
+    done: 'This file fit. A larger table would hit the 8 GB limit and be killed before it got here.',
+  },
+  'commit-each': {
+    label: 'First fix',
+    story: 'My first patch moved that loop into dlt: SQL Server opts in to one adbc_ingest call per row group. It also committed after each row group, so memory was bounded but one file became several transactions.',
+    running: 'One group is resident, and each group is committed on its own.',
+  },
+  'row-group': {
+    label: 'Merged',
+    story: 'Review showed the driver flushes on every adbc_ingest call, so I moved the commit out of the loop: one row group in memory, one commit per file. Postgres and SQLAlchemy keep their streaming path, and there is no new setting.',
+    running: 'One group is resident. Earlier groups have been released.',
+  },
+};
 
 export function getMemoryArrivals(state, action) {
   if (state.step === 6) return [];
@@ -109,7 +141,36 @@ export function getIntegrationModel(mode) {
   return { observedArea, tailArea, totalArea: observedArea + tailArea, lastTime: last.time, queryTime };
 }
 
-function ExternalMark() {
+export function getExplanationFrame(state) {
+  const step = state.explanationStep;
+  const finished = step === 3;
+  const failed = finished && state.explanationOutcome === 'failed';
+  const recordStatus = step === 0 ? null : finished ? failed ? 'FAILED' : 'COMPLETED' : 'PENDING';
+  const descriptions = [
+    'Thirty ordered features enter the API. No transaction has been saved yet.',
+    'The API saves PENDING, dispatches the explanation, and returns the score. An explanation read can still return 202.',
+    'The worker calculates the explanation with the same saved preprocessing bundle. The transaction remains PENDING.',
+    failed
+      ? 'The worker exhausted its retries and saved FAILED. Reading the explanation now returns 503.'
+      : 'The worker saves the result against the transaction ID. Reading the explanation now returns 200.',
+  ];
+  return {
+    step,
+    finished,
+    recordStatus,
+    predictionStatus: step === 0 ? null : 200,
+    explanationStatus: step === 0 ? null : finished ? failed ? 503 : 200 : 202,
+    queueLabel: step === 0 ? 'Waiting' : step === 1 ? 'Queued' : 'Delivered',
+    workerLabel: step < 2 ? 'Waiting' : step === 2 ? 'Calculating' : failed ? 'Retries exhausted' : 'Result saved',
+    description: descriptions[step],
+  };
+}
+
+// Source contract checked at this immutable Fraud implementation commit.
+// This illustration does not call the API or measure model quality.
+export const fraudSource = 'https://github.com/wtfashwin/fraud-detection/tree/5d201c8262af651eb0c75ca3fb4802faa9aade4c';
+
+export function ExternalMark() {
   return (
     <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
       <path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" strokeWidth="1.3" />
@@ -117,7 +178,7 @@ function ExternalMark() {
   );
 }
 
-function SegmentedChoice({ label, options, value, onChange }) {
+export function SegmentedChoice({ label, options, value, onChange }) {
   return (
     <div className="notebook-choice" role="group" aria-label={label}>
       {options.map(option => (
@@ -207,24 +268,22 @@ function MemoryExplanation({ state, dispatch, titleId }) {
         <div className="notebook-topic">dlt / SQL Server ingestion</div>
         <h2 id={titleId}>A smaller memory boundary.</h2>
         <p className="notebook-insight">
-          I changed dlt’s SQL Server ADBC path to ingest Parquet one row group at a time.
-          The driver can release each buffer, while one commit per file preserves the transaction.
+          A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container.
+          Choose a stage below to compare them.
         </p>
 
         <SegmentedChoice
-          label="Choose an ingestion approach"
-          options={[
-            { value: 'whole-file', label: 'Whole file' },
-            { value: 'row-group', label: 'One row group' },
-          ]}
+          label="Choose a stage of the fix"
+          options={Object.entries(memoryStages).map(([value, stage]) => ({ value, label: stage.label }))}
           value={state.memoryMode}
           onChange={mode => changeMemory({ type: 'memory-mode', mode })}
         />
+        <p className="notebook-stage-story" aria-live="polite">{memoryStages[state.memoryMode].story}</p>
 
         <div className="notebook-memory-visual" ref={visual} aria-hidden="true">
           <div className="notebook-rail-label">
             <span>Parquet file</span>
-            <span>Six equal row groups</span>
+            <span>Six row groups, simplified</span>
           </div>
           <div className="notebook-file-groups">
             {Array.from({ length: 6 }, (_, index) => (
@@ -264,13 +323,11 @@ function MemoryExplanation({ state, dispatch, titleId }) {
         </div>
 
         <div className="notebook-status" aria-live="polite" aria-atomic="true">
-          <span className="notebook-status-count">{frame.completed}<span> / 6 handled</span></span>
+          <span className="notebook-status-count">{frame.completed}<span> / 6 handled · </span>{frame.commits}<span> {frame.commits === 1 ? 'commit' : 'commits'}</span></span>
           <span>
             {finished
-              ? 'All six groups handled. The buffer is empty.'
-              : wholeFile
-                ? 'The whole file stays resident until the final step.'
-                : `Group ${frame.active + 1} is resident. Earlier groups have been released.`}
+              ? memoryStages[state.memoryMode].done ?? `All six groups handled with ${frame.commits === 1 ? 'one commit' : `${frame.commits} commits`}. The buffer is empty.`
+              : memoryStages[state.memoryMode].running}
           </span>
         </div>
 
@@ -291,11 +348,14 @@ function MemoryExplanation({ state, dispatch, titleId }) {
           >
             Reset
           </button>
-          <span className="notebook-action-note">You control the steps.</span>
+          <span className="notebook-action-note">Click through at your own pace.</span>
         </div>
       </div>
       <div className="notebook-footnote">
-        <p>Six equal units are a toy model. Real row-group sizes and driver overhead vary.</p>
+        <p>What I learned: the memory problem was in the ingest call, so one transaction per file stayed possible. Merged 29 May 2026.</p>
+        <a href="https://github.com/dlt-hub/dlt/issues/3915" target="_blank" rel="noreferrer">
+          Read the report <span className="notebook-source-id">dlt #3915</span><ExternalMark />
+        </a>
         <a href="https://github.com/dlt-hub/dlt/pull/3947" target="_blank" rel="noreferrer">
           Read the change <span className="notebook-source-id">dlt #3947</span><ExternalMark />
         </a>
@@ -389,14 +449,86 @@ function ResultsExplanation({ state, dispatch, titleId, plotId }) {
             <span className="notebook-equation-sign" aria-hidden="true">=</span>
             <span className="notebook-total-value"><strong>{model.totalArea}</strong><small>value-seconds</small></span>
           </div>
-          <p>{before ? 'The last value is extended into a period with no samples.' : 'No area is invented beyond the last observed point.'}</p>
+          <p>{before ? 'The last value is extended into a period with no samples.' : 'No area is added past the last observed point.'}</p>
         </div>
       </div>
       <div className="notebook-footnote">
-        <p>This fixed toy series explains the boundary. It is not a production query result.</p>
+        <p>This toy series is not a production query result.</p>
         <a href="https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974" target="_blank" rel="noreferrer">
           Read the change <span className="notebook-source-id">VictoriaMetrics #10974</span><ExternalMark />
         </a>
+      </div>
+    </>
+  );
+}
+
+export function AsyncExplanation({ state, dispatch, titleId }) {
+  const frame = getExplanationFrame(state);
+  return (
+    <>
+      <div className="notebook-panel notebook-async" role="region" aria-labelledby={titleId}>
+        <div className="notebook-topic">Fraud Detection / background jobs</div>
+        <h2 id={titleId}>A queued task needs a saved result.</h2>
+        <p className="notebook-insight">
+          The API saves a transaction before queuing its explanation. Prediction and explanation
+          use the same saved preprocessing bundle, and the worker writes completion or failure
+          back to that transaction.
+        </p>
+
+        <SegmentedChoice
+          label="Choose a worker outcome"
+          options={[
+            { value: 'completed', label: 'Completed' },
+            { value: 'failed', label: 'Worker failure' },
+          ]}
+          value={state.explanationOutcome}
+          onChange={outcome => dispatch({ type: 'explanation-outcome', outcome })}
+        />
+
+        <div className="notebook-async-visual">
+          <div className="notebook-rail-label"><span>30 ordered features</span><span>Shared preprocessing</span></div>
+          <ol className="notebook-async-route" aria-label="Explanation task path">
+            <li className={`notebook-async-node${frame.step >= 1 ? ' is-reached' : ''}`}>
+              <span className="notebook-async-service">FastAPI</span>
+              <strong>Score &amp; dispatch</strong>
+              <span className="notebook-async-node-status">{frame.predictionStatus === null ? 'Waiting' : 'Score returned'}</span>
+            </li>
+            <li className={`notebook-async-node${frame.step === 1 ? ' is-current' : ''}${frame.step >= 2 ? ' is-reached' : ''}`}>
+              <span className="notebook-async-service">Redis</span>
+              <strong>Queue</strong>
+              <span className="notebook-async-node-status">{frame.queueLabel}</span>
+            </li>
+            <li className={`notebook-async-node${frame.step === 2 ? ' is-current' : ''}${frame.finished ? ' is-reached' : ''}`}>
+              <span className="notebook-async-service">Celery</span>
+              <strong>Explain</strong>
+              <span className="notebook-async-node-status">{frame.workerLabel}</span>
+            </li>
+          </ol>
+          <div className="notebook-saved-result" data-record-status={frame.recordStatus || 'NOT_SAVED'}>
+            <div><span className="notebook-async-service">PostgreSQL / saved transaction</span><strong>tx-demo-01</strong></div>
+            <span className="notebook-record-state">{frame.recordStatus || 'Not saved'}</span>
+          </div>
+          <p className="notebook-async-connection">The worker updates the same saved record.</p>
+        </div>
+
+        <dl className="notebook-http-readout">
+          <div><dt>POST /predict</dt><dd><strong>{frame.predictionStatus || 'Not sent'}</strong><span>{frame.predictionStatus ? 'Score returned; task dispatched' : 'Waiting for the first step'}</span></dd></div>
+          <div><dt>GET /explain/tx-demo-01</dt><dd><strong>{frame.explanationStatus || 'Not read'}</strong><span>{frame.recordStatus === null ? 'No saved transaction yet' : frame.recordStatus === 'PENDING' ? 'Explanation still pending' : frame.recordStatus === 'FAILED' ? 'Saved failure is visible' : 'Read the saved explanation'}</span></dd></div>
+        </dl>
+
+        <div className="notebook-status" aria-live="polite" aria-atomic="true">
+          <span className="notebook-status-count">{frame.step}<span> / 3 steps</span></span>
+          <span>{frame.description}</span>
+        </div>
+        <div className="notebook-actions">
+          <button className="notebook-next" type="button" disabled={frame.finished} onClick={() => dispatch({ type: 'explanation-next' })}>Next step <span aria-hidden="true">→</span></button>
+          <button className="notebook-reset" type="button" disabled={frame.step === 0} onClick={() => dispatch({ type: 'explanation-reset' })}>Reset</button>
+          <span className="notebook-action-note">Click through at your own pace.</span>
+        </div>
+      </div>
+      <div className="notebook-footnote">
+        <p>Illustrative state flow. It does not measure fraud detection quality.</p>
+        <a href={fraudSource} target="_blank" rel="noreferrer">Read the implementation <span className="notebook-source-id">Fraud Detection</span><ExternalMark /></a>
       </div>
     </>
   );
@@ -439,10 +571,9 @@ export default function EngineeringNotebook() {
   }, [state.scenario, animate]);
 
   return (
-    <section className="notebook" aria-label="Interactive explanations of public engineering contributions">
+    <section className="notebook" aria-label="Interactive explanations of engineering work">
       <header className="notebook-header">
         <span>Interactive explanation</span>
-        <span className="notebook-model-label">Illustrative model · not a benchmark</span>
       </header>
       <div className="notebook-scenarios" role="group" aria-label="Choose an engineering explanation">
         <button type="button" aria-pressed={state.scenario === 'memory'} onClick={() => interact({ type: 'scenario', scenario: 'memory' })}>
@@ -451,20 +582,31 @@ export default function EngineeringNotebook() {
         <button type="button" aria-pressed={state.scenario === 'results'} onClick={() => interact({ type: 'scenario', scenario: 'results' })}>
           Correct results
         </button>
+        <button type="button" aria-pressed={state.scenario === 'async'} onClick={() => interact({ type: 'scenario', scenario: 'async' })}>Async explanations</button>
       </div>
       <div className="notebook-content" ref={content}>
         {state.scenario === 'memory'
           ? <MemoryExplanation state={state} dispatch={interact} titleId={`${id}-memory-title`} />
-          : <ResultsExplanation state={state} dispatch={interact} titleId={`${id}-results-title`} plotId={`${id}-integration-plot`} />}
+          : state.scenario === 'results'
+            ? <ResultsExplanation state={state} dispatch={interact} titleId={`${id}-results-title`} plotId={`${id}-integration-plot`} />
+            : <AsyncExplanation state={state} dispatch={interact} titleId={`${id}-async-title`} />}
       </div>
       <details id="integration-boundary" className="notebook-footnote">
         <summary>Read the integration boundary calculation</summary>
         <p>Toy values 2, 4, 3 and 3 at 0–3 seconds give {integrationAfter.observedArea} value-seconds of observed step area. The query is at {integrationAfter.queryTime} seconds.</p>
         <p>Before the fix, extending the last value beyond the final sample adds {integrationBefore.tailArea} unsupported value-seconds, making {integrationBefore.totalArea} value-seconds. The corrected calculation stops at the last observed point, leaving {integrationAfter.totalArea} value-seconds.</p>
-        <p>This fixed toy series explains the boundary. It is not a production query result.</p>
+        <p>This toy series is not a production query result.</p>
         <p><a href="https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974" target="_blank" rel="noreferrer">Read the change <span className="notebook-source-id">VictoriaMetrics #10974</span><ExternalMark /></a></p>
         <a href="#integration-boundary">Link to this explanation</a>
       </details>
+      <noscript>
+        <div className="notebook-static-explanation">
+          <h3>Async explanations</h3>
+          <p>The API saves PENDING before dispatching an explanation. A worker saves COMPLETED with its result, or FAILED after retries. The explanation endpoint returns 202 while pending, 200 when complete, and 503 when failed.</p>
+          <p>This is a simulated flow. It does not measure fraud detection quality.</p>
+          <a href={fraudSource} target="_blank" rel="noreferrer">Read the Fraud Detection implementation</a>
+        </div>
+      </noscript>
     </section>
   );
 }
