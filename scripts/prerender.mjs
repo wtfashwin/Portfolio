@@ -26,8 +26,26 @@ const person = {
   jobTitle: identity.role,
   description: identity.bio,
   email: `mailto:${identity.email}`,
+  image: `${canonicalUrl}social-card.png`,
+  address: { '@type': 'PostalAddress', addressLocality: identity.location.split(',')[0].trim(), addressCountry: 'IN' },
   homeLocation: { '@type': 'Place', name: identity.location },
   sameAs: ['github', 'linkedin', 'kaggle', 'leetcode', 'credly', 'geeksforgeeks', 'medium', 'hashnode'].map((key) => identity.links[key]).filter(Boolean),
+}
+const kaggle = profile.platformRecords.kaggle
+const site = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${canonicalUrl}#website`, url: canonicalUrl, name: `${identity.name} portfolio`, inLanguage: 'en', publisher: { '@id': `${canonicalUrl}#person` } },
+    {
+      '@type': 'ProfilePage', '@id': `${canonicalUrl}#profilepage`, url: canonicalUrl, name: `${identity.name} · ${identity.role}`,
+      inLanguage: 'en', isPartOf: { '@id': `${canonicalUrl}#website` }, mainEntity: { '@id': `${canonicalUrl}#person` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${canonicalUrl}social-card.png`, width: 1200, height: 630 },
+    },
+    {
+      '@type': 'ItemList', '@id': `${canonicalUrl}#kaggle-competitions`, name: `Kaggle competition records for ${identity.name}`,
+      itemListElement: kaggle.competitions.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, name: entry.title, url: entry.url })),
+    },
+  ],
 }
 const title = escapeHtml(`${identity.name} · ${identity.role}`)
 const description = escapeHtml(identity.bio)
@@ -53,7 +71,9 @@ const metadata = `
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${canonicalUrl}social-card.png" />
     <meta name="twitter:image:alt" content="${escapeHtml(identity.name)} — ${escapeHtml(identity.role)}" />
+    <meta name="theme-color" content="#171613" />
     <script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>
+    <script type="application/ld+json">${JSON.stringify(site).replace(/</g, '\\u003c')}</script>
     `
 
 const server = await createServer({ root, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })

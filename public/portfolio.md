@@ -19,7 +19,7 @@ Source, fixtures, checks, and limits for six small engineering problems.
 
 ### Audit how complaint records become ranked problems
 
-Six synthetic complaint records become five deduplicated mentions and three ranked problems. Follow the calculation and the fixture-only selection boundary.
+Six synthetic complaint records become five deduplicated mentions and three ranked problems. Selection runs on fixture data only.
 
 - [Read the worked ranking guide](https://wtfashwin.github.io/Portfolio/complaint-ranking/)
 - [Run the fixture pipeline](https://github.com/wtfashwin/pain-pipeline/tree/03148aa9ae8579211081e9672108f13d7e502578)
@@ -33,7 +33,7 @@ Local examples of a retry and an explicit exception policy. A retry alone does n
 
 ### Keep meaning when reading a CSV
 
-A synthetic five-row batch preserves IDs, integer money units, missing values, and explicit timestamps. The notebook walks through the same boundaries.
+A synthetic five-row batch that keeps IDs, integer money units, missing values, and explicit timestamps intact. The notebook walks through the same cases.
 
 - [Run the CSV checks](https://gist.github.com/wtfashwin/aca8c85f3d6d3da1374c5f1e4945c075)
 - [Open the worked notebook](https://gist.github.com/wtfashwin/dce7ceedb2214464352997b427bff1fd)
@@ -52,7 +52,7 @@ Nine synthetic CSV records become seven retained records, with two exact repeats
 
 ### Read classification counts before the score
 
-Invented counts make precision, recall, and cutoff tradeoffs inspectable. This is arithmetic, not a model benchmark.
+Invented counts show how precision, recall, and the cutoff trade off. No model is involved.
 
 - [Run the toy count example](https://gist.github.com/wtfashwin/a082d9456219a0e2ef22d26870361ca7)
 
@@ -60,8 +60,8 @@ Invented counts make precision, recall, and cutoff tradeoffs inspectable. This i
 
 - [Invoice Followup](https://invoice-followup.zany-hippo-3715.chatgpt.site/): A free invoice queue and editable payment reminders. [Source code](https://github.com/wtfashwin/invoice-followup). Public validation prototype; production readiness and measured outcomes are not established.
 - [CSV Reporting Example](https://wtfashwin.github.io/Portfolio/reporting-example/): A synthetic campaign report from two fictional CSV files. [Source code](https://github.com/wtfashwin/csv-report-pilot). Synthetic example using fictional CSV inputs; no upload, live connector, customer results or production reporting service is established.
-- [Customer Support System](https://github.com/wtfashwin/Customer-Support-System): AI support workflows and retrieval. Public implementation; deployment and production outcomes are not asserted. Evidence checked 2026-10-27; [source commit 60f711e7d2bec62a0fcc9bf48515027965f071ef](https://github.com/wtfashwin/Customer-Support-System/tree/60f711e7d2bec62a0fcc9bf48515027965f071ef). [Merged database setup fix](https://github.com/wtfashwin/Customer-Support-System/pull/12); [CI: builds, API checks and fresh database setup](https://github.com/wtfashwin/Customer-Support-System/actions/runs/38647008014); [Python tests and dry fixture evaluation](https://github.com/wtfashwin/Customer-Support-System/actions/runs/38647007939). GitHub Actions passed on 14 Oct 2026: web/API builds and checks, fresh and repeated PostgreSQL 16 setup, Python tests, and dry fixture evaluation. Deployment, external-provider, authentication and live RAG paths remain unverified.
-- [Context Dock](https://github.com/wtfashwin/ContextDock): Native macOS developer tool. Public implementation; deployment and production outcomes are not asserted. Evidence checked 2026-10-27; [source commit f20c8fb871f1a89685ffc6e3222dcc14a9eec061](https://github.com/wtfashwin/ContextDock/tree/f20c8fb871f1a89685ffc6e3222dcc14a9eec061). [Swift package build and tests](https://github.com/wtfashwin/ContextDock/actions/runs/38643769670). GitHub Actions passed shell checks, package build and tests on 14 Oct 2026 at this pull-request commit. These checks do not establish native UI behavior, external CLI compatibility or end-user runtime outcomes.
+- [Customer Support System](https://github.com/wtfashwin/Customer-Support-System): AI support workflows and retrieval. Public implementation; deployment and production outcomes are not asserted. Evidence checked 2026-10-27; [source commit 60f711e7d2bec62a0fcc9bf48515027965f071ef](https://github.com/wtfashwin/Customer-Support-System/tree/60f711e7d2bec62a0fcc9bf48515027965f071ef). [Merged database setup fix](https://github.com/wtfashwin/Customer-Support-System/pull/12); [CI: builds, API checks and fresh database setup](https://github.com/wtfashwin/Customer-Support-System/actions/runs/38647008014); [Python tests and dry fixture evaluation](https://github.com/wtfashwin/Customer-Support-System/actions/runs/38647007939). GitHub Actions passed on 14 Oct 2026: web/API builds and checks, fresh and repeated PostgreSQL 16 setup, Python tests, and dry fixture evaluation. Deployment, external providers, authentication and live RAG paths are not covered.
+- [Context Dock](https://github.com/wtfashwin/ContextDock): Native macOS developer tool. Public implementation; deployment and production outcomes are not asserted. Evidence checked 2026-10-27; [source commit f20c8fb871f1a89685ffc6e3222dcc14a9eec061](https://github.com/wtfashwin/ContextDock/tree/f20c8fb871f1a89685ffc6e3222dcc14a9eec061). [Swift package build and tests](https://github.com/wtfashwin/ContextDock/actions/runs/38643769670). GitHub Actions passed shell checks, package build and tests on 14 Oct 2026 at this pull-request commit. They do not cover native UI behavior, external CLI compatibility or end-user runtime.
 - [Fraud Detection](https://github.com/wtfashwin/fraud-detection): Credit-card feature scoring and asynchronous explanations. Public implementation; deployment and production outcomes are not asserted.
 
 ## Selected accepted upstream changes
@@ -80,9 +80,14 @@ Checked 2026-10-12: 11 visible merged PRs across seven upstream repositories. Th
 
 - Professional experience is supplied by Ashwin. Employer code is private; implementation and runtime outcomes are not independently established by this page.
 - Interactive notebook flows are illustrative. Use the linked PRs to inspect accepted changes.
-- Platform statistics are dated snapshots, not live counters. Kaggle badge records were checked 2026-10-11; competition scores keep their individual check times. LeetCode records were checked 2026-10-08.
+- Platform statistics are dated snapshots, not live counters. Kaggle badge records were checked 2026-10-14; competition scores keep their individual check times. LeetCode records were checked 2026-10-08.
 - Credentials include professional certifications, course completion certificates, and job simulations. These are distinct categories; source URLs are in profile.json.
 - No ranking, speedup, business impact, production readiness, or employer endorsement should be inferred from accepted code or credential records.
+
+## Kaggle competitions
+
+- [LLM Classification Finetuning](https://www.kaggle.com/competitions/llm-classification-finetuning): validation Log loss 1.0525683147808185; public Log loss 1.04297; checked 2026-10-08T11:55:42.727668+00:00.
+- [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10): validation ROC AUC 0.9602769654320251; public ROC AUC 0.9596; checked 2026-10-14T20:36:56.285997+00:00.
 
 ## Additional profiles
 
@@ -164,28 +169,28 @@ Oct to Nov 2025. Supplied professional summary.
 
 ## Awarded Kaggle badge records
 
-- [1 Year on Kaggle](https://www.kaggle.com/certification/badges/ashwinupadhyay/49): awarded 2024-09-13; checked 2026-10-11T06:25:16.000Z.
-- [2 Years on Kaggle](https://www.kaggle.com/certification/badges/ashwinupadhyay/50): awarded 2025-06-01; checked 2026-10-11T06:25:16.000Z.
-- [Getting Started Competitor](https://www.kaggle.com/certification/badges/ashwinupadhyay/6): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Playground Competitor](https://www.kaggle.com/certification/badges/ashwinupadhyay/9): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Code Submitter](https://www.kaggle.com/certification/badges/ashwinupadhyay/13): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Python Coder](https://www.kaggle.com/certification/badges/ashwinupadhyay/30): awarded 2024-09-13; checked 2026-10-11T06:25:16.000Z.
-- [R Coder](https://www.kaggle.com/certification/badges/ashwinupadhyay/31): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [API Notebook Creator](https://www.kaggle.com/certification/badges/ashwinupadhyay/34): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Colab Coder](https://www.kaggle.com/certification/badges/ashwinupadhyay/36): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Code Tagger](https://www.kaggle.com/certification/badges/ashwinupadhyay/37): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Notebook Modeler](https://www.kaggle.com/certification/badges/ashwinupadhyay/39): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Dataset Creator](https://www.kaggle.com/certification/badges/ashwinupadhyay/17): awarded 2024-09-25; checked 2026-10-11T06:25:16.000Z.
-- [API Dataset Creator](https://www.kaggle.com/certification/badges/ashwinupadhyay/20): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Dataset Tagger](https://www.kaggle.com/certification/badges/ashwinupadhyay/22): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Competition Modeler](https://www.kaggle.com/certification/badges/ashwinupadhyay/29): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Kaggle Community Member](https://www.kaggle.com/certification/badges/ashwinupadhyay/101): awarded 2023-04-18; checked 2026-10-11T06:25:16.000Z.
-- [Collector](https://www.kaggle.com/certification/badges/ashwinupadhyay/42): awarded 2025-01-21; checked 2026-10-11T06:25:16.000Z.
-- [Bookmarker](https://www.kaggle.com/certification/badges/ashwinupadhyay/43): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Vampire](https://www.kaggle.com/certification/badges/ashwinupadhyay/44): awarded 2026-10-08; checked 2026-10-11T06:25:16.000Z.
-- [Stylish](https://www.kaggle.com/certification/badges/ashwinupadhyay/41): award date not recorded; checked 2026-10-11T06:25:16.000Z.
+- [1 Year on Kaggle](https://www.kaggle.com/certification/badges/ashwinupadhyay/49): awarded 2024-09-13; checked 2026-10-14T23:05:01.872Z.
+- [2 Years on Kaggle](https://www.kaggle.com/certification/badges/ashwinupadhyay/50): awarded 2025-06-01; checked 2026-10-14T23:05:01.872Z.
+- [Getting Started Competitor](https://www.kaggle.com/certification/badges/ashwinupadhyay/6): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Playground Competitor](https://www.kaggle.com/certification/badges/ashwinupadhyay/9): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Code Submitter](https://www.kaggle.com/certification/badges/ashwinupadhyay/13): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Python Coder](https://www.kaggle.com/certification/badges/ashwinupadhyay/30): awarded 2024-09-13; checked 2026-10-14T23:05:01.872Z.
+- [R Coder](https://www.kaggle.com/certification/badges/ashwinupadhyay/31): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [API Notebook Creator](https://www.kaggle.com/certification/badges/ashwinupadhyay/34): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Colab Coder](https://www.kaggle.com/certification/badges/ashwinupadhyay/36): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Code Tagger](https://www.kaggle.com/certification/badges/ashwinupadhyay/37): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Notebook Modeler](https://www.kaggle.com/certification/badges/ashwinupadhyay/39): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Dataset Creator](https://www.kaggle.com/certification/badges/ashwinupadhyay/17): awarded 2024-09-25; checked 2026-10-14T23:05:01.872Z.
+- [API Dataset Creator](https://www.kaggle.com/certification/badges/ashwinupadhyay/20): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Dataset Tagger](https://www.kaggle.com/certification/badges/ashwinupadhyay/22): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Competition Modeler](https://www.kaggle.com/certification/badges/ashwinupadhyay/29): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Kaggle Community Member](https://www.kaggle.com/certification/badges/ashwinupadhyay/101): awarded 2023-04-18; checked 2026-10-14T23:05:01.872Z.
+- [Collector](https://www.kaggle.com/certification/badges/ashwinupadhyay/42): awarded 2025-01-21; checked 2026-10-14T23:05:01.872Z.
+- [Bookmarker](https://www.kaggle.com/certification/badges/ashwinupadhyay/43): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Vampire](https://www.kaggle.com/certification/badges/ashwinupadhyay/44): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
+- [Stylish](https://www.kaggle.com/certification/badges/ashwinupadhyay/41): awarded 2026-10-08; checked 2026-10-14T23:05:01.872Z.
 
 ## Dated competition records
 
 - [LLM Classification Finetuning](https://www.kaggle.com/competitions/llm-classification-finetuning): validation Log loss 1.0525683147808185; public Log loss 1.04297; checked 2026-10-08T11:55:42.727668+00:00. Prompt-grouped development holdout (Kaggle execution; used for model selection)
-- [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10): validation ROC AUC 0.9593093506656138; public ROC AUC 0.95843; checked 2026-10-08T11:36:58.861865+00:00. Untouched holdout
+- [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10): validation ROC AUC 0.9602769654320251; public ROC AUC 0.9596; checked 2026-10-14T20:36:56.285997+00:00. Fixed 50/50 CPU/GPU blend selected from pooled development before scoring a 111,942-row fresh holdout. The holdout was part of the earlier development pool and is distinct from the public leaderboard.

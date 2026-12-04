@@ -141,6 +141,10 @@ ${openSource.map((entry) => `- [${entry.repo} ${entry.num}](${entry.url}): ${ent
 - Credentials include professional certifications, course completion certificates, and job simulations. These are distinct categories; source URLs are in profile.json.
 - No ranking, speedup, business impact, production readiness, or employer endorsement should be inferred from accepted code or credential records.
 
+## Kaggle competitions
+
+${kaggle.competitions.map(entry => `- [${entry.title}](${entry.url}): validation ${entry.validationMetric} ${entry.validationScore}; public ${entry.publicMetric} ${entry.scoreState === 'scored' ? entry.publicScore : 'not verified'}; checked ${entry.checkedAt}.`).join('\n')}
+
 ## Additional profiles
 
 - [Kaggle](${identity.links.kaggle})
