@@ -32,7 +32,6 @@
 .rx-panel { display: flex; flex-direction: column; min-inline-size: 0; }
 .rx-panel[hidden] { display: none; }
 .rx-panel .notebook-panel { flex: 1; }
-.rx-panel .notebook-header { border-block-end: 1px solid var(--notebook-line); }
 .rx-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 
 .rx-records {

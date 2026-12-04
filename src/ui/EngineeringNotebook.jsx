@@ -266,10 +266,10 @@ function MemoryExplanation({ state, dispatch, titleId }) {
     <>
       <div className="notebook-panel" role="region" aria-labelledby={titleId}>
         <div className="notebook-topic">dlt / SQL Server ingestion</div>
-        <h2 id={titleId}>A smaller memory boundary.</h2>
+        <h2 id={titleId}>Loading large tables in less memory.</h2>
         <p className="notebook-insight">
           A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container.
-          My first fix was merged; later measurements found a deeper cause. Choose a stage to compare.
+          My first fix was merged. Later measurements found the real cause. Pick a stage to compare.
         </p>
 
         <SegmentedChoice
@@ -348,7 +348,6 @@ function MemoryExplanation({ state, dispatch, titleId }) {
           >
             Reset
           </button>
-          <span className="notebook-action-note">Click through at your own pace.</span>
         </div>
       </div>
       <div className="notebook-footnote">
@@ -380,7 +379,7 @@ function ResultsExplanation({ state, dispatch, titleId, plotId }) {
     <>
       <div className="notebook-panel notebook-results" role="region" aria-labelledby={titleId}>
         <div className="notebook-topic">VictoriaMetrics / time-series queries</div>
-        <h2 id={titleId}>A result should stop with the data.</h2>
+        <h2 id={titleId}>Stopping a query at the last sample.</h2>
         <p className="notebook-insight">
           I fixed an integration query that kept adding area after a time series ended.
           When no later sample exists, the calculation now stops at the last observed point.
@@ -456,7 +455,7 @@ function ResultsExplanation({ state, dispatch, titleId, plotId }) {
         </div>
       </div>
       <div className="notebook-footnote">
-        <p>This toy series is not a production query result.</p>
+        <p>The chart uses sample values.</p>
         <a href="https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974" target="_blank" rel="noreferrer">
           Read the change <span className="notebook-source-id">VictoriaMetrics #10974</span><ExternalMark />
         </a>
@@ -471,7 +470,7 @@ export function AsyncExplanation({ state, dispatch, titleId }) {
     <>
       <div className="notebook-panel notebook-async" role="region" aria-labelledby={titleId}>
         <div className="notebook-topic">Fraud Detection / background jobs</div>
-        <h2 id={titleId}>A queued task needs a saved result.</h2>
+        <h2 id={titleId}>Saving the result of a background job.</h2>
         <p className="notebook-insight">
           The API saves a transaction before queuing its explanation. Prediction and explanation
           use the same saved preprocessing bundle, and the worker writes completion or failure
@@ -526,11 +525,10 @@ export function AsyncExplanation({ state, dispatch, titleId }) {
         <div className="notebook-actions">
           <button className="notebook-next" type="button" disabled={frame.finished} onClick={() => dispatch({ type: 'explanation-next' })}>Next step <span aria-hidden="true">→</span></button>
           <button className="notebook-reset" type="button" disabled={frame.step === 0} onClick={() => dispatch({ type: 'explanation-reset' })}>Reset</button>
-          <span className="notebook-action-note">Click through at your own pace.</span>
         </div>
       </div>
       <div className="notebook-footnote">
-        <p>Illustrative state flow. It does not measure fraud detection quality.</p>
+        <p>A simulated flow. It does not score real transactions.</p>
         <a href={fraudSource} target="_blank" rel="noreferrer">Read the implementation <span className="notebook-source-id">Fraud Detection</span><ExternalMark /></a>
       </div>
     </>
@@ -575,9 +573,6 @@ export default function EngineeringNotebook() {
 
   return (
     <section className="notebook" aria-label="Interactive explanations of engineering work">
-      <header className="notebook-header">
-        <span>Interactive explanation</span>
-      </header>
       <div className="notebook-scenarios" role="group" aria-label="Choose an engineering explanation">
         <button type="button" aria-pressed={state.scenario === 'memory'} onClick={() => interact({ type: 'scenario', scenario: 'memory' })}>
           Bounded memory
@@ -596,9 +591,8 @@ export default function EngineeringNotebook() {
       </div>
       <details id="integration-boundary" className="notebook-footnote">
         <summary>Read the integration boundary calculation</summary>
-        <p>Toy values 2, 4, 3 and 3 at 0–3 seconds give {integrationAfter.observedArea} value-seconds of observed step area. The query is at {integrationAfter.queryTime} seconds.</p>
+        <p>Sample values 2, 4, 3 and 3 at 0–3 seconds give {integrationAfter.observedArea} value-seconds of observed step area. The query is at {integrationAfter.queryTime} seconds.</p>
         <p>Before the fix, extending the last value beyond the final sample adds {integrationBefore.tailArea} unsupported value-seconds, making {integrationBefore.totalArea} value-seconds. The corrected calculation stops at the last observed point, leaving {integrationAfter.totalArea} value-seconds.</p>
-        <p>This toy series is not a production query result.</p>
         <p><a href="https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974" target="_blank" rel="noreferrer">Read the change <span className="notebook-source-id">VictoriaMetrics #10974</span><ExternalMark /></a></p>
         <a href="#integration-boundary">Link to this explanation</a>
       </details>
@@ -606,7 +600,7 @@ export default function EngineeringNotebook() {
         <div className="notebook-static-explanation">
           <h3>Async explanations</h3>
           <p>The API saves PENDING before dispatching an explanation. A worker saves COMPLETED with its result, or FAILED after retries. The explanation endpoint returns 202 while pending, 200 when complete, and 503 when failed.</p>
-          <p>This is a simulated flow. It does not measure fraud detection quality.</p>
+          <p>A simulated flow. It does not score real transactions.</p>
           <a href={fraudSource} target="_blank" rel="noreferrer">Read the Fraud Detection implementation</a>
         </div>
       </noscript>

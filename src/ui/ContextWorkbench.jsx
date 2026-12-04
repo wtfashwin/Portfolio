@@ -164,8 +164,8 @@ export function ContextWorkbench({ className = '' }) {
   }
 
   return <figure className={`pv-visual pwb pwb-context ${className}`} aria-label="Context Dock browser workbench">
-    <figcaption className="pwb-heading"><span>Context workbench</span><span className="pwb-label">Browser sketch</span></figcaption>
-    <div className="pwb-intro"><p>Capture a task. Keep it with its project.</p><span>Browser only; your notes stay local. No native macOS session.</span></div>
+    <figcaption className="pwb-heading"><span>Context Dock in the browser</span><span className="pwb-label">Saved locally</span></figcaption>
+    <div className="pwb-intro"><p>Write a task and file it under a project.</p><span>Notes save to this browser. The real app runs on macOS.</span></div>
     <noscript><p className="pwb-noscript">Enable JavaScript to capture and manage notes. The draft below illustrates task capture and project context; no notes are saved without JavaScript.</p></noscript>
     <div className="pwb-context-artifacts" aria-label="Current task and project preview">
       <div className="pwb-task-paper"><span className="pwb-artifact-label">{editingBase ? 'Note being edited' : 'Task draft'}</span><strong>{draft.title.trim() || 'Untitled task'}</strong><span className="pwb-paper-body">{draft.body.trim() || 'Add the detail you want to keep.'}</span></div>
@@ -189,8 +189,8 @@ export function ContextWorkbench({ className = '' }) {
     </div>
     {confirmClear && <div className="pwb-confirm" role="group" aria-label="Confirm clearing local notes"><p>Clear all {notes.length} saved notes from this browser?</p><div className="pwb-actions"><button className="pwb-danger" type="button" disabled={busy} onClick={clearNotes}>Clear all notes</button><button type="button" onClick={() => setConfirmClear(false)}>Cancel</button></div></div>}
     {selectedNote && <details className="pwb-export"><summary>Saved Markdown <span aria-hidden="true">+</span></summary><textarea aria-label="Saved note Markdown" readOnly rows={5} value={selectedMarkdown} /></details>}
-    <div className="pwb-status-row"><p role="status" aria-live="polite" aria-atomic="true">{status || (storage === 'loading' ? 'Loading local notes…' : storage === 'session' ? 'Browser storage unavailable. Notes last only in this open page.' : 'Notes stay in this browser. No external data calls.')}</p>{undo && <button type="button" disabled={busy} onClick={undoChange}>Undo</button>}</div>
-    <div className="pwb-footnote">{storage === 'session' ? 'Storage unavailable; notes exist only in this open page. Download them to keep a copy.' : 'Your browser stores up to ten notes. Download them to keep a separate copy.'}</div>
+    <div className="pwb-status-row"><p role="status" aria-live="polite" aria-atomic="true">{status || (storage === 'loading' ? 'Loading local notes…' : storage === 'session' ? 'Browser storage unavailable. Notes last only in this open page.' : 'Notes stay in this browser.')}</p>{undo && <button type="button" disabled={busy} onClick={undoChange}>Undo</button>}</div>
+    <div className="pwb-footnote">{storage === 'session' ? 'Storage unavailable; notes exist only in this open page. Download them to keep a copy.' : 'Holds up to ten notes. Download them to keep a copy.'}</div>
   </figure>
 }
 

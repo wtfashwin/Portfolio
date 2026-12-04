@@ -29,19 +29,17 @@ function Hero() {
         <p className="hero-role">AI systems & backend engineering</p>
         <h1 id="hero-title">I build AI applications<br />and the systems behind them.</h1>
         <div className="hero-bottom">
-          <p>Retrieval, APIs, data, and access controls,<br className="desktop-break" /> from the first idea to working software.</p>
+          <p>Founding AI engineer at Sylox. Eleven pull requests merged<br className="desktop-break" /> into dlt, Prefect, VictoriaMetrics, and four other projects.</p>
           <div className="hero-actions"><a href="#work" className="button button-light">Explore the work <span aria-hidden="true">↓</span></a><External href={links.github} className="text-link">GitHub</External></div>
         </div>
       </div>
       <div className="hero-workspace">
         <div className="workspace-side">
-          <div className="workspace-heading"><span className="work-symbol" aria-hidden="true"><i /><i /><i /></span><span>Engineering notebook</span></div>
-          <div className="workspace-index"><span className="index-label">In the notebook</span><p>Bounding memory in dlt.<br />Fixing an integration query.<br />Saving async results.</p></div>
-          <div className="workspace-foot"><span>Three short write-ups,<br />each with a small demo.</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 82C12 44 41 15 79 15M39 82C39 59 56 42 79 42M66 82C66 74 71 69 79 69" /><circle cx="79" cy="15" r="3" /><circle cx="79" cy="42" r="3" /><circle cx="79" cy="69" r="3" /></svg></div>
+          <div className="workspace-heading"><span>Engineering notebook</span></div>
+          <div className="workspace-index"><span className="index-label">Three problems, step by step</span><p>dlt running out of memory.<br />A query counting past its data.<br />Results from background jobs.</p></div>
         </div>
         <EngineeringNotebook />
       </div>
-      <div className="hero-caption"><span>Each demo has controls you can change.</span><span>{identity.location}</span></div>
     </section>
   )
 }
@@ -49,29 +47,29 @@ function Hero() {
 function Work() {
   return (
     <section id="work" className="section page-width" aria-labelledby="work-title">
-      <div className="section-intro"><h2 id="work-title">Selected work</h2><p>I work on the application and the services beneath it. Try the browser demos, change the inputs, and read the public code for each project.</p></div>
+      <div className="section-intro"><h2 id="work-title">Selected work</h2><p>Public projects, each linked to its source. The demos run in your browser on sample data.</p></div>
       <RunnableExamples />
       <article className="project-story" id="customer-support-system">
         <div className="project-copy">
           <p className="project-kind">Public project / AI applications</p><h3>Customer Support System</h3>
           <p className="project-lede">A support app with an AI service behind it.</p>
-          <p>A support application with document ingestion, retrieval, and tool workflows in a FastAPI AI service, plus a TypeScript application.</p>
+          <p>Document ingestion, retrieval, and tool workflows run in a FastAPI service. A TypeScript app sits in front of it.</p>
           <dl className="project-facts"><div><dt>The work</dt><dd>Streaming responses, authorization forwarding, request correlation, and readiness checks.</dd></div><div><dt>The stack</dt><dd>FastAPI, LangGraph, TypeScript</dd></div></dl>
           <External href="https://github.com/wtfashwin/Customer-Support-System" className="text-link accent-link">Explore the source</External>
-          <details className="project-detail"><summary>Read the engineering details <span aria-hidden="true">+</span></summary><div><p>Retrieval covers ingestion, embeddings, and search. The public code also does JWT verification and tracing at the API boundary.</p><p>The browser demo searches six project-summary passages by keyword. The real service uses ingestion, embeddings, and retrieval, as the source documents. I make no claims about deployment scale or business impact.</p><External href="https://github.com/wtfashwin/Customer-Support-System/blob/main/apps/aiml-service/README.md">Read the service documentation</External><ProjectVerification name="Customer Support System" /></div></details>
+          <details className="project-detail"><summary>Read the engineering details <span aria-hidden="true">+</span></summary><div><p>Retrieval covers ingestion, embeddings, and search. The public code also does JWT verification and tracing at the API boundary.</p><External href="https://github.com/wtfashwin/Customer-Support-System/blob/main/apps/aiml-service/README.md">Read the service documentation</External><ProjectVerification name="Customer Support System" /></div></details>
         </div>
-        <div className="project-stage"><ProjectExplorer kind="retrieval"><RetrievalVisual /></ProjectExplorer></div>
+        <div className="project-stage"><RetrievalVisual /></div>
       </article>
       <article className="project-story project-reverse" id="context-dock">
         <div className="project-copy">
           <p className="project-kind">Public project / Developer tools</p><h3>Context Dock</h3>
           <p className="project-lede">Task capture tied to project context.</p>
-          <p>A native macOS tool for capturing tasks and matching them to project context.</p>
+          <p>A native macOS app for writing down tasks and filing each one under its project.</p>
           <dl className="project-facts"><div><dt>The work</dt><dd>Local agent events, decision journaling, and atomic note writes.</dd></div><div><dt>The stack</dt><dd>Swift, SwiftUI, AppKit</dd></div></dl>
           <External href="https://github.com/wtfashwin/ContextDock" className="text-link accent-link">Explore the source</External>
-          <details className="project-detail"><summary>Read the engineering details <span aria-hidden="true">+</span></summary><div><p>The native UI handles task capture and project selection. Local event handling and atomic note writes are in the source.</p><p>The browser demo captures and exports real notes stored on this device. It is a separate sketch of the native app’s workflow.</p><External href="https://github.com/wtfashwin/ContextDock/blob/main/README.md">Read the setup and implementation</External><ProjectVerification name="Context Dock" /></div></details>
+          <details className="project-detail"><summary>Read the engineering details <span aria-hidden="true">+</span></summary><div><p>The native UI handles task capture and project selection. Local event handling and atomic note writes are in the source.</p><p>The browser demo is a small copy of the capture flow. It saves notes in your browser, not in the macOS app.</p><External href="https://github.com/wtfashwin/ContextDock/blob/main/README.md">Read the setup and implementation</External><ProjectVerification name="Context Dock" /></div></details>
         </div>
-        <div className="project-stage context-stage"><ProjectExplorer kind="context"><ContextVisual /></ProjectExplorer></div>
+        <div className="project-stage context-stage"><ProjectExplorer><ContextVisual /></ProjectExplorer></div>
       </article>
       <article className="project-story" id="fraud-detection">
         <div className="project-copy">
@@ -91,7 +89,7 @@ function Work() {
 function Proof() {
   return (
     <section id="proof" className="section page-width" aria-labelledby="proof-title">
-      <div className="section-intro"><h2 id="proof-title">Open source contributions</h2><p>Merged pull requests to tools other engineers use. Each link opens the pull request and its review.</p></div>
+      <div className="section-intro"><h2 id="proof-title">Open source contributions</h2><p>Fixes merged into open-source tools. Each row opens the pull request and its review.</p></div>
       <div className="proof-summary"><p><strong>11 merged pull requests</strong><span>across seven upstream projects</span></p><External href={links.oss} className="text-link">The complete record</External></div>
       <div className="contribution-list">{openSource.map((item) => <External key={item.num} href={item.url} className="contribution"><span className="contribution-project"><span className="merge-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6v12m0-8c0 0 12 0 12 8" /><circle cx="6" cy="4" r="2" /><circle cx="6" cy="20" r="2" /><circle cx="18" cy="20" r="2" /></svg></span><strong>{item.repo.split('/').pop()}</strong><span className="pr-number">{item.num}</span></span><span className="contribution-note">{item.note}</span><span className="merged-label">Merged</span></External>)}</div>
       <p className="record-note">Merge status as of October 12, 2026.</p>
@@ -101,7 +99,7 @@ function Proof() {
 
 function Practice() {
   const selected = [principles[0], principles[1], principles[3]]
-  return <section id="practice" className="practice-band" aria-labelledby="practice-title"><div className="page-width practice-inner"><div className="practice-heading"><p className="section-label">How I work</p><h2 id="practice-title">I start with<br />what can break.</h2><p>I decide how correctness, access, and recovery work before I write the implementation.</p></div><div className="principles">{selected.map((p) => <article key={p.k}><h3>{p.k}</h3><p>{p.v}</p></article>)}</div></div></section>
+  return <section id="practice" className="practice-band" aria-labelledby="practice-title"><div className="page-width practice-inner"><div className="practice-heading"><p className="section-label">How I work</p><h2 id="practice-title">I start with<br />what can break.</h2><p>Before writing code, I decide what happens on a timeout, a denied request, and a retry.</p></div><div className="principles">{selected.map((p) => <article key={p.k}><h3>{p.k}</h3><p>{p.v}</p></article>)}</div></div></section>
 }
 
 function Credentials() {
@@ -127,7 +125,7 @@ function About() {
 }
 
 function Contact() {
-  return <footer id="contact" className="contact-section"><div className="page-width"><div className="contact-main"><p className="section-label">Have a difficult problem?</p><h2>Send me<br />a message.</h2><a href={'mailto:' + identity.email} className="button button-light">Email me <span aria-hidden="true">↗</span></a><a className="contact-email" href={'mailto:' + identity.email}>{identity.email}</a></div><div className="footer-bottom"><p>Ashwin Upadhyay <span>{identity.location}</span></p><div>{profileLinks.filter(p => ['GitHub', 'LinkedIn', 'Medium'].includes(p.label)).map(p => <External key={p.label} href={p.url}>{p.label}</External>)}<a href="./llms.txt">For agents <span aria-hidden="true">↗</span></a></div><a href="#hero" className="back-top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer>
+  return <footer id="contact" className="contact-section"><div className="page-width"><div className="contact-main"><p className="section-label">Contact</p><h2>Send me<br />a message.</h2><a href={'mailto:' + identity.email} className="button button-light">Email me <span aria-hidden="true">↗</span></a><a className="contact-email" href={'mailto:' + identity.email}>{identity.email}</a></div><div className="footer-bottom"><p>Ashwin Upadhyay <span>{identity.location}</span></p><div>{profileLinks.filter(p => ['GitHub', 'LinkedIn', 'Medium'].includes(p.label)).map(p => <External key={p.label} href={p.url}>{p.label}</External>)}<a href="./llms.txt">For agents <span aria-hidden="true">↗</span></a></div><a href="#hero" className="back-top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer>
 }
 
 export default function Overlay() {

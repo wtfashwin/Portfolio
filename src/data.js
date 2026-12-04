@@ -292,11 +292,11 @@ export const experience = [
 export const principles = [
   {
     "k": "Make failures visible",
-    "v": "A timeout, authorization denial, and empty result need different handling. Avoid false success."
+    "v": "A timeout, a denied request, and an empty result each get their own response. None of them should look like success."
   },
   {
     "k": "Test the real boundary",
-    "v": "Check database migrations on a fresh database and verify results through the API."
+    "v": "I run migrations on a fresh database and check results through the API itself."
   },
   {
     "k": "Keep access explicit",
@@ -304,7 +304,7 @@ export const principles = [
   },
   {
     "k": "Design for retries",
-    "v": "A repeated request should preserve correctness. Recovery is part of the design."
+    "v": "Sending the same request twice should give the same result. I plan recovery before the happy path."
   },
   {
     "k": "Measure before claiming",

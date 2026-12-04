@@ -28,7 +28,6 @@
 .pv-visual svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .pv-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 51px; padding: 16px 22px; border-bottom: 1px solid var(--pv-line); font-size: 11px; line-height: 1.4; }
 .pv-heading-label { display: inline-flex; align-items: center; gap: 8px; color: #d4d0c3; }
-.pv-heading-mark { width: 7px; height: 7px; border: 1px solid var(--pv-muted); }
 .pv-heading-note { color: var(--pv-faint); text-align: right; }
 
 .pv-retrieval-board { padding: 28px 22px 24px; }

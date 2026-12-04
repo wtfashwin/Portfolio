@@ -31,7 +31,7 @@ export default function Nav() {
   return (
     <header className="site-header">
       <nav className="nav page-width" aria-label="Main navigation">
-        <a className="nav-name" href="#hero" aria-label="Ashwin Upadhyay, home">Ashwin Upadhyay<span className="identity-dot" aria-hidden="true" /></a>
+        <a className="nav-name" href="#hero" aria-label="Ashwin Upadhyay, home">Ashwin Upadhyay</a>
         <div className="nav-links">{sections.map(([id, label]) => <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{label}</a>)}</div>
         <CommandPalette />
         <a className="nav-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>

@@ -94,13 +94,12 @@ test('whole-file steps retain resident units instead of replaying file loading',
 
 test('the server-rendered notebook exposes its explanation, source, and correct heading level', () => {
   const html = renderToStaticMarkup(React.createElement(notebook.default));
-  assert.match(html, /Interactive explanation/);
   assert.match(html, /8 GB container/);
   assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/issues\/4713/);
   assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/issues\/3915/);
   assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/pull\/3947/);
   assert.match(html, /aria-pressed="true"/);
-  assert.match(html, /<h2[^>]*>A smaller memory boundary\.<\/h2>/);
+  assert.match(html, /<h2[^>]*>Loading large tables in less memory\.<\/h2>/);
   assert.doesNotMatch(html, /notebook-transfer-token/);
 
   const integrationNote = html.match(/<details\b[^>]*id="integration-boundary"[^>]*>([\s\S]*?)<\/details>/)?.[1];
@@ -109,8 +108,7 @@ test('the server-rendered notebook exposes its explanation, source, and correct 
   assert.match(noteText, /9 value-seconds/);
   assert.match(noteText, /6 unsupported value-seconds/);
   assert.match(noteText, /15 value-seconds/);
-  assert.match(noteText, /toy series/i);
-  assert.match(noteText, /not a production query result/i);
+  assert.match(noteText, /Sample values/);
   assert.match(integrationNote, /<a\b[^>]*href="https:\/\/github.com\/VictoriaMetrics\/VictoriaMetrics\/pull\/10974"/);
   assert.match(integrationNote, /<a\b[^>]*href="#integration-boundary"/);
   assert.match(html, /<button\b[^>]*aria-pressed="true"[^>]*>Bounded memory<\/button>/, 'the default interactive scenario must stay on memory');
@@ -176,12 +174,12 @@ test('the third notebook offers native buttons and explicit illustrative scope',
   const asyncHtml = renderToStaticMarkup(React.createElement(notebook.AsyncExplanation, {
     state: { ...initialNotebookState }, dispatch() {}, titleId: 'test-async-title',
   }));
-  assert.match(asyncHtml, /<h2 id="test-async-title">A queued task needs a saved result\.<\/h2>/);
+  assert.match(asyncHtml, /<h2 id="test-async-title">Saving the result of a background job\.<\/h2>/);
   assert.match(asyncHtml, /aria-label="Choose a worker outcome"/);
   assert.match(asyncHtml, /Worker failure/);
   assert.match(asyncHtml, /aria-live="polite"/);
-  assert.match(asyncHtml, /Illustrative state flow/);
-  assert.match(asyncHtml, /does not measure fraud detection quality/);
+  assert.match(asyncHtml, /A simulated flow/);
+  assert.match(asyncHtml, /does not score real transactions/);
   assert.match(asyncHtml, /Read the implementation/);
   assert.doesNotMatch(asyncHtml, /provisional/i);
   assert.equal(notebook.fraudSource, 'https://github.com/wtfashwin/fraud-detection/tree/5d201c8262af651eb0c75ca3fb4802faa9aade4c');

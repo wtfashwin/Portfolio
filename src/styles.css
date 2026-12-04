@@ -55,7 +55,6 @@ a:hover > .external-arrow { transform: translate(2px,-2px); }
 .site-header { position: sticky; top: 0; z-index: 100; background: #171610f5; border-bottom: 1px solid #2b2921; }
 .nav { display: flex; align-items: center; gap: 30px; min-height: 76px; }
 .nav-name { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; letter-spacing: -.025em; min-height: 44px; white-space: nowrap; }
-.identity-dot { width: 5px; height: 5px; background: #b6bdae; border-radius: 50%; }
 .nav-links { display: flex; gap: 26px; margin-inline: auto; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 14px; transition: color 140ms ease; }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
@@ -78,19 +77,10 @@ a:hover > .external-arrow { transform: translate(2px,-2px); }
 .hero-workspace { display: grid; grid-template-columns: minmax(250px,.7fr) minmax(0,1.3fr); gap: 0; padding: 25px; margin-top: 60px; background: #2a2820; border: 1px solid #3e3b30; border-radius: 6px; }
 .workspace-side { display: flex; flex-direction: column; min-width: 0; padding: 15px 36px 12px 12px; }
 .workspace-heading { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #c8c4b7; }
-.work-symbol { display: flex; gap: 3px; align-items: center; height: 20px; }
-.work-symbol i { display: block; width: 3px; height: 18px; background: #d5cfbd; transform: skewY(-25deg); }
-.work-symbol i:nth-child(2) { height: 13px; }
-.work-symbol i:nth-child(3) { height: 8px; }
 .workspace-index { margin-block: auto; padding-block: 65px; }
 .index-label { color: var(--ink); font-size: 28px; letter-spacing: -.04em; line-height: 1.2; }
 .workspace-index p { color: #b5b0a2; font-size: 17px; line-height: 1.7; margin-top: 22px; }
-.workspace-foot { display: flex; align-items: end; justify-content: space-between; gap: 15px; color: #aaa596; font-size: 12px; line-height: 1.6; }
-.workspace-foot svg { width: 120px; height: 120px; fill: #c8bda5; stroke: #827865; stroke-width: 1; }
-.workspace-foot svg path { fill: none; transition: stroke 220ms ease; }
-.hero-workspace:has(button:hover) .workspace-foot svg path { stroke: var(--accent); }
 .hero-workspace .notebook { max-inline-size: none; border-radius: 5px; box-shadow: 0 8px 24px #0002; }
-.hero-caption { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-top: 16px; font-size: 12px; color: var(--faint); }
 .project-story { display: grid; grid-template-columns: .83fr 1.17fr; background: var(--surface); border-radius: 5px; margin-block: 24px; overflow: clip; }
 .project-copy { padding: 42px 34px; align-self: center; min-width: 0; }
 .project-kind { font-size: 12px; color: var(--faint); margin-bottom: 25px; }
@@ -257,7 +247,6 @@ a:hover > .external-arrow { transform: translate(2px,-2px); }
   .workspace-side { padding-right: 24px; }
   .workspace-index p { font-size: 15px; }
   .index-label { font-size: 25px; }
-  .workspace-foot svg { width: 75px; height: 75px; }
   .project-copy { padding: 30px 25px; }
   .project-stage { padding: 22px; }
   .practice-inner, .about-section { gap: 64px; }
@@ -279,8 +268,7 @@ a:hover > .external-arrow { transform: translate(2px,-2px); }
   .workspace-heading { font-size: 12px; }
   .workspace-index { padding: 0; margin: 0; }
   .index-label { font-size: 17px; }
-  .workspace-index p, .workspace-foot { display: none; }
-  .hero-caption { align-items: start; font-size: 11px; }
+  .workspace-index p { display: none; }
   .section { padding-top: 80px; }
   .section-intro { grid-template-columns: 1fr; gap: 22px; margin-bottom: 35px; }
   .section-intro h2 { font-size: 32px; }
@@ -323,7 +311,6 @@ a:hover > .external-arrow { transform: translate(2px,-2px); }
   .workspace-side { padding: 6px 4px; gap: 6px; }
   .workspace-heading { gap: 9px; font-size: 11px; }
   .index-label { font-size: 13px; letter-spacing: -.015em; }
-  .hero-caption > span:last-child { white-space: nowrap; }
   .project-copy { padding: 29px 22px; }
   .project-stage { padding: 20px 12px; }
   .project-copy h3 { font-size: 26px; }

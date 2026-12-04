@@ -114,7 +114,7 @@ export default function FraudVisual() {
     setFeaturesJSON('')
     setInspection('response')
     setWorkspaceView('queue')
-    setFeedback('Browser session reset. No external data was changed.')
+    setFeedback('Simulation reset.')
     setPacket(null)
     lastPacket.current = 0
   }
@@ -125,11 +125,11 @@ export default function FraudVisual() {
 
   return <figure className="pv-visual fv-visual fv-workbench" ref={container} aria-label="Interactive fraud API browser simulation">
     <figcaption className="pv-heading fv-heading">
-      <span className="pv-heading-label"><span className="pv-heading-mark" aria-hidden="true" />Transaction workbench</span>
+      <span className="pv-heading-label">Job queue</span>
       <span className="fv-simulation-label">Browser simulation</span>
     </figcaption>
     <div className="fv-workbench-body">
-      <div className="fv-introduction"><p>Send a transaction. Follow its record.</p><span>No real model, API calls, risk scores, or feature contributions.</span></div>
+      <div className="fv-introduction"><p>Submit transactions and watch each job reach a saved result.</p><span>No model or API is called.</span></div>
       <div className="fv-workspace-tabs" role="group" aria-label="Choose a workbench view"><button type="button" aria-pressed={workspaceView === 'queue'} onClick={() => setWorkspaceView('queue')}>Queue & worker <span>{state.jobs.length}</span></button><button type="button" aria-pressed={workspaceView === 'input'} onClick={() => setWorkspaceView('input')}>Transaction input</button></div>
       {workspaceView === 'input' && <div className="fv-input-view"><form className="fv-composer" onSubmit={submit} noValidate aria-label="Create a simulated transaction">
         <div className="fv-input-row">
@@ -154,7 +154,7 @@ export default function FraudVisual() {
         <label className="fv-speed">Speed<select aria-label="Worker playback speed" value={state.speed} disabled={reduced} onChange={event => dispatch({ type: 'speed', value: Number(event.target.value) })}><option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option></select></label>
         <button className="fv-button fv-failure-button" type="button" disabled={failureArmed} aria-pressed={failureArmed} onClick={() => dispatch({ type: 'inject-failure' })}>{failureArmed ? 'Failure armed' : 'Fail one job'}</button>
       </div>
-      <div className="fv-worker-state"><span><i className={playbackActive ? 'is-playing' : ''} aria-hidden="true" />{workerLabel}</span><span>{reduced ? 'Reduced motion: use Process one step.' : 'Playback pauses offscreen and in hidden tabs.'}</span></div>
+      <div className="fv-worker-state"><span><i className={playbackActive ? 'is-playing' : ''} aria-hidden="true" />{workerLabel}</span><span>{reduced ? 'Reduced motion: use Process one step.' : ''}</span></div>
 
       <div className="fv-live-pipeline" aria-label="Current queue and record counts">
         <div className="fv-live-node"><span className="fv-node-kicker">Request</span><strong>{counts.queued}<small>queued</small></strong><span>POST /predict · queued</span></div>
@@ -178,7 +178,7 @@ export default function FraudVisual() {
             <h4 className="fv-selected-id">{selected.id}</h4>
             <p className="fv-selected-phase">{selected.phase === 'saved' ? `${selected.status} saved in this session.` : `${selected.phase === 'running' ? 'Running' : 'Queued'}; stored status is PENDING.`}{selected.replayOf && <span>Replays {selected.replayOf}. The original is preserved.</span>}{selected.shouldFail && selected.status === 'PENDING' && <span>One terminal failure is armed for this job.</span>}</p>
             <div className="fv-record-actions"><button className="fv-button fv-quiet" type="button" onClick={() => { dispatch({ type: 'read', id: selected.id }); setInspection('response') }}>Read explanation</button>{selected.status === 'FAILED' && <button className="fv-button fv-replay" type="button" onClick={() => { dispatch({ type: 'replay', id: selected.id }); setInspection('response') }}>Replay as new ID</button>}</div>
-          </> : <div className="fv-empty-inspector"><strong>The response is not the finish.</strong><p>A queued or running job reads 202. Completed records read 200; saved failures read 503.</p></div>}
+          </> : <div className="fv-empty-inspector"><strong>Select a job to see its record.</strong><p>GET /explain returns 202 while a job is queued or running, 200 once it completes, and 503 if it failed.</p></div>}
           <div className="fv-inspection-tabs" role="group" aria-label="Choose JSON to inspect">{[['response', 'Response'], ['input', 'Input'], ['events', 'Events']].map(([value, label]) => <button key={value} type="button" aria-pressed={inspection === value} onClick={() => setInspection(value)}>{label}</button>)}</div>
           <pre className="fv-json" tabIndex={0} aria-label={inspection === 'events' ? 'Last twelve simulation events JSON' : `${inspection} JSON for the selected job`}>{inspected ? JSON.stringify(inspected, null, 2) : '{\n  "simulation": true,\n  "note": "Submit a transaction to inspect it."\n}'}</pre>
           <div className="fv-receipt-actions"><button className="fv-button fv-quiet" type="button" disabled={!selected} onClick={copyReceipt}>Copy receipt</button><button className="fv-button fv-quiet" type="button" disabled={!selected} onClick={downloadReceipt}>Download receipt</button></div>
@@ -188,6 +188,6 @@ export default function FraudVisual() {
       <div className="fv-session-actions"><button className="fv-button fv-quiet" type="button" disabled={!counts.queued} onClick={() => dispatch({ type: 'clear-queue' })}>Clear queued jobs</button><button className="fv-button fv-quiet" type="button" onClick={resetSession}>Reset session</button><span>12 jobs · last 12 events</span></div>
       <p className="fv-feedback" role="status" aria-live="polite">{feedback}</p>
     </div>
-    <div className="fv-footnote"><p>All work happens in browser memory. Completion saves a workflow receipt, not a model explanation. Reset removes only this local simulation.</p><a href={sourceURL} target="_blank" rel="noreferrer">Inspect the API contract <span aria-hidden="true">↗</span></a></div>
+    <div className="fv-footnote"><p>Runs in browser memory. A completed job saves a receipt, not a real model explanation.</p><a href={sourceURL} target="_blank" rel="noreferrer">Inspect the API contract <span aria-hidden="true">↗</span></a></div>
   </figure>
 }

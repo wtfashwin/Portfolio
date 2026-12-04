@@ -240,7 +240,6 @@ export default function RunnableExamples() {
         const walk = walkthroughs[example.id]
         return (
           <article className="rx-panel" id={`${example.id}-panel`} key={example.id} hidden={active !== example.id} aria-labelledby={`${example.id}-title`}>
-            <header className="notebook-header"><span>Interactive explanation</span></header>
             <div className="notebook-panel">
               <div className="notebook-topic">{walk.kicker}</div>
               <p className="rx-title">{walk.title}</p>

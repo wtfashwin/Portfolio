@@ -5,53 +5,53 @@ const retrievalSteps = [
   {
     id: 'sources',
     label: 'Source documents',
-    detail: 'Start with source material',
-    description: 'Documents supply the knowledge for a support answer. The sheets here are illustrative, with no customer data.',
+    detail: 'Start from the documents',
+    description: 'Support documents hold the knowledge an answer draws on.',
   },
   {
     id: 'ingestion',
     label: 'Ingestion',
     detail: 'Prepare the knowledge',
-    description: 'An ingestion path prepares source content for retrieval. The diagram condenses that preparation into one step.',
+    description: 'The service ingests each document and stores its embeddings for search.',
   },
   {
     id: 'retrieval',
     label: 'Retrieval',
     detail: 'Find relevant context',
-    description: 'A support question is paired with relevant source context before an answer is composed.',
+    description: 'A customer question pulls the passages most relevant to it.',
   },
   {
     id: 'response',
     label: 'Grounded response',
     detail: 'Answer from context',
-    description: 'Retrieved material informs the response. This drawing explains the architecture; it is not an executed query or a quality benchmark.',
+    description: 'The answer is written from those passages and streamed back.',
   },
 ]
 
 const accessStep = {
   id: 'access',
-  detail: 'Keep the access boundary explicit',
-  description: 'The public implementation forwards authorization to the AI service. This boundary marks that request context; it does not imply a security audit.',
+  detail: 'Check who is asking',
+  description: 'The app forwards the user’s authorization to the AI service, which verifies the JWT before answering.',
 }
 
 const contextSteps = [
   {
     id: 'capture',
     label: 'Capture a task',
-    detail: 'Give the idea a place',
-    description: 'Capture a task idea in a native macOS interface. The task shown is a simple example, not recorded activity.',
+    detail: 'Write it down',
+    description: 'Type a task into a native macOS panel.',
   },
   {
     id: 'project',
     label: 'Select project context',
-    detail: 'Keep the right project nearby',
-    description: 'Match the task with its project context. The folder represents that choice, rather than a live file browser.',
+    detail: 'Pick the project',
+    description: 'Attach the task to the project it belongs to.',
   },
   {
     id: 'note',
     label: 'Keep a local note',
-    detail: 'Carry the context forward',
-    description: 'Task and project context come together in a local note. This conceptual flow does not capture, inspect, or write files.',
+    detail: 'Save a note',
+    description: 'The app writes the task and its project to a local note file.',
   },
 ]
 
@@ -150,8 +150,8 @@ export function RetrievalVisual({ className = '' }) {
   return (
     <figure className={`pv-visual pv-retrieval ${className}`} aria-label="Customer Support System architecture illustration">
       <figcaption className="pv-heading">
-        <span className="pv-heading-label"><span className="pv-heading-mark" aria-hidden="true" />Architecture illustration</span>
-        <span className="pv-heading-note">Explore each step</span>
+        <span className="pv-heading-label">Architecture</span>
+        <span className="pv-heading-note">Select a step</span>
       </figcaption>
       <div className="pv-retrieval-board">
         <div className="pv-retrieval-grid" role="group" aria-label="Retrieval architecture steps">
@@ -237,8 +237,8 @@ export function ContextVisual({ className = '' }) {
   return (
     <figure className={`pv-visual pv-context ${className}`} aria-label="Context Dock conceptual flow">
       <figcaption className="pv-heading">
-        <span className="pv-heading-label"><span className="pv-heading-mark" aria-hidden="true" />Conceptual flow</span>
-        <span className="pv-heading-note">No live app session</span>
+        <span className="pv-heading-label">How it works</span>
+        <span className="pv-heading-note">Select a step</span>
       </figcaption>
       <div className="pv-context-board" role="group" aria-label="Context Dock task flow">
         <span className="pv-context-rail" aria-hidden="true" />

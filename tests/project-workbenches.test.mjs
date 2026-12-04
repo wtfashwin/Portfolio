@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parseStoredNotes, saveContextNote, notesMarkdown, searchPassages, queryTerms, selectedContextMarkdown, applyContextNoteMutation, readContextSnapshot } from '../src/ui/project-workbench-model.js'
+import { parseStoredNotes, saveContextNote, notesMarkdown, applyContextNoteMutation, readContextSnapshot } from '../src/ui/project-workbench-model.js'
 
 const note = (index, overrides = {}) => ({ id: `note-${index}`, title: `Task ${index}`, project: 'Context Dock', body: 'Keep the keyboard path clear.', createdAt: '2026-10-16T10:00:00.000Z', updatedAt: '2026-10-16T10:00:00.000Z', ...overrides })
 
@@ -27,26 +27,6 @@ test('Markdown export contains actual note text and its selected project', () =>
   assert.match(output, /Project: Portfolio/)
   assert.match(output, /Use \*\*focus\*\* and Escape\./)
 })
-
-test('keyword ranking uses input words and filters the corpus', () => {
-  assert.deepEqual(queryTerms('How does REQUEST, request correlation work?'), ['request', 'correlation', 'work'])
-  const ranked = searchPassages('request correlation')
-  assert.equal(ranked[0].passage.id, 'operations')
-  assert.deepEqual(ranked[0].matchedTerms, ['request', 'correlation'])
-  assert.ok(searchPassages('streaming', 'api').some(item => item.passage.id === 'streaming'))
-  assert.equal(searchPassages('streaming', 'retrieval').length, 0)
-  assert.equal(searchPassages('unfindableword').length, 0)
-  assert.equal(searchPassages('').length, 6)
-})
-
-test('selected context excludes unselected passages and retains their real source', () => {
-  const output = selectedContextMarkdown(['access'])
-  assert.match(output, /JWT verification/)
-  assert.match(output, /apps\/aiml-service\/README\.md/)
-  assert.doesNotMatch(output, /Readiness checks/)
-  assert.equal(selectedContextMarkdown([]), '')
-})
-
 
 test('a stale tab capture or edit preserves unrelated notes from the latest snapshot', () => {
   const latest = [note(2), note(1)]

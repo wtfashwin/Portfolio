@@ -122,7 +122,7 @@ export function createReceipt(job) {
   if (!job) return null
   return {
     simulation: true, model_executed: false,
-    scope: 'In-browser queue and response lifecycle. No API or model was called.',
+    scope: 'Browser simulation. No API or model was called.',
     transaction_id: job.id, replay_of: job.replayOf,
     input: { feature_order: [...featureOrder], features: [...job.features] },
     worker: { phase: job.phase, progress_steps: job.progress / 25, total_steps: 4 },
