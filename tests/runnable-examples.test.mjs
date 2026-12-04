@@ -84,3 +84,28 @@ test('search finds all six runnable examples and reaches their visible headings'
     await server.close()
   }
 })
+
+test('every walkthrough highlight points at a record that exists', async () => {
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
+  try {
+    const { runnableExamples } = await server.ssrLoadModule('/src/data.js')
+    const { walkthroughs } = await server.ssrLoadModule('/src/ui/RunnableExamples.jsx')
+    for (const { id } of runnableExamples) {
+      const walk = walkthroughs[id]
+      assert.ok(walk, `No walkthrough for ${id}`)
+      const sets = walk.scenarios ?? [{ records: walk.records, steps: walk.steps ?? walk.options }]
+      for (const { records, steps } of sets) {
+        const known = new Set(records.map(record => record.id))
+        assert.ok(steps.length > 1, `${id} needs more than one view`)
+        for (const view of steps) {
+          assert.ok(view.note, `${id} view without a note`)
+          for (const key of [...Object.keys(view.marks ?? {}), ...Object.keys(view.badges ?? {})]) {
+            assert.ok(known.has(key), `${id} highlights unknown record ${key}`)
+          }
+        }
+      }
+    }
+  } finally {
+    await server.close()
+  }
+})
