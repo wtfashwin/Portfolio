@@ -90,29 +90,29 @@ export function getMemoryFrame(state) {
     completed: state.step,
     active: state.step < 6 ? state.step : null,
     resident: state.step === 6 ? 0 : state.memoryMode === 'whole-file' ? 6 : 1,
-    // The first fix committed after every row group; the merged fix commits once per file.
-    commits: state.memoryMode === 'commit-each' ? state.step : state.step === 6 ? 1 : 0,
+    commits: state.step === 6 ? 1 : 0,
   };
 }
 
-// Sources: dlt issue #3915 (reporter's 8 GB container, exit 137, monkey-patch) and
-// the review thread of dlt #3947 (commit moved out of the loop before merge).
+// Sources: dlt issue #3915 (reporter's 8 GB container, exit 137, patch), the review
+// thread of dlt #3947 (commit moved out of the loop), and dlt issue #4713 (later
+// diagnosis and peak RSS measurements; the stream fix there is proposed, not merged).
 export const memoryStages = {
   'whole-file': {
     label: 'Before',
-    story: 'dlt sent every row group in one adbc_ingest stream, and the SQL Server driver buffers that whole stream. Smaller Parquet files did not help; the reporter hard-coded a patch that looped over row groups.',
-    running: 'The whole stream stays in the driver buffer.',
+    story: 'dlt handed a Python generator of row groups to one adbc_ingest call. Smaller Parquet files did not help, so the reporter hard-coded a patch that looped over row groups.',
+    running: 'The whole file is held in memory before the driver sees a row.',
     done: 'This file fit. A larger table would hit the 8 GB limit and be killed before it got here.',
   },
-  'commit-each': {
-    label: 'First fix',
-    story: 'My first patch moved that loop into dlt: SQL Server opts in to one adbc_ingest call per row group. It also committed after each row group, so memory was bounded but one file became several transactions.',
-    running: 'One group is resident, and each group is committed on its own.',
-  },
   'row-group': {
-    label: 'Merged',
-    story: 'Review showed the driver flushes on every adbc_ingest call, so I moved the commit out of the loop: one row group in memory, one commit per file. Postgres and SQLAlchemy keep their streaming path, and there is no new setting.',
-    running: 'One group is resident. Earlier groups have been released.',
+    label: '#3947, merged',
+    story: 'My first fix made that loop part of dlt for SQL Server: one adbc_ingest call per row group. Review moved the commit out of the loop, so each file stays one transaction. It only helps when a file has several row groups.',
+    running: 'One row group is held. A file with one large row group would still be held whole.',
+  },
+  stream: {
+    label: '#4713, latest',
+    story: 'Measuring later showed the real cause: adbc_driver_manager does not stream a generator, it builds a pyarrow Table and decodes the whole file first, on Postgres and SQLAlchemy too. Passing a RecordBatchReader streams batch by batch. On 6M rows, peak memory fell from 1,612 MB to about 300 MB in my SQL Server test. Proposed in #4713, not merged yet.',
+    running: 'One batch is held. Memory stays flat whatever the row-group layout.',
   },
 };
 
@@ -269,7 +269,7 @@ function MemoryExplanation({ state, dispatch, titleId }) {
         <h2 id={titleId}>A smaller memory boundary.</h2>
         <p className="notebook-insight">
           A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container.
-          Choose a stage below to compare them.
+          My first fix was merged; later measurements found a deeper cause. Choose a stage to compare.
         </p>
 
         <SegmentedChoice
@@ -283,7 +283,7 @@ function MemoryExplanation({ state, dispatch, titleId }) {
         <div className="notebook-memory-visual" ref={visual} aria-hidden="true">
           <div className="notebook-rail-label">
             <span>Parquet file</span>
-            <span>Six row groups, simplified</span>
+            <span>{state.memoryMode === 'stream' ? 'Six record batches, simplified' : 'Six row groups, simplified'}</span>
           </div>
           <div className="notebook-file-groups">
             {Array.from({ length: 6 }, (_, index) => (
@@ -352,12 +352,15 @@ function MemoryExplanation({ state, dispatch, titleId }) {
         </div>
       </div>
       <div className="notebook-footnote">
-        <p>What I learned: the memory problem was in the ingest call, so one transaction per file stayed possible. Merged 29 May 2026.</p>
+        <p>What I learned: measure peak memory before naming the cause. #3947 (merged 29 May 2026) fixed a symptom for one driver; the stream proposed in #4713 fixes it for all three.</p>
         <a href="https://github.com/dlt-hub/dlt/issues/3915" target="_blank" rel="noreferrer">
           Read the report <span className="notebook-source-id">dlt #3915</span><ExternalMark />
         </a>
         <a href="https://github.com/dlt-hub/dlt/pull/3947" target="_blank" rel="noreferrer">
           Read the change <span className="notebook-source-id">dlt #3947</span><ExternalMark />
+        </a>
+        <a href="https://github.com/dlt-hub/dlt/issues/4713" target="_blank" rel="noreferrer">
+          Read the follow-up <span className="notebook-source-id">dlt #4713</span><ExternalMark />
         </a>
       </div>
     </>

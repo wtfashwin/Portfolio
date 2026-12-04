@@ -96,6 +96,7 @@ test('the server-rendered notebook exposes its explanation, source, and correct 
   const html = renderToStaticMarkup(React.createElement(notebook.default));
   assert.match(html, /Interactive explanation/);
   assert.match(html, /8 GB container/);
+  assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/issues\/4713/);
   assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/issues\/3915/);
   assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/pull\/3947/);
   assert.match(html, /aria-pressed="true"/);
@@ -209,18 +210,18 @@ test('the static notebook retains the async explanation and its immutable source
   assert.doesNotMatch(html, /provisional/i);
 });
 
-test('the first fix commits per row group; the merged fix commits once per file', () => {
-  const commitsFor = mode => {
+test('every memory stage keeps one commit per file and the latest stage streams', () => {
+  for (const mode of ['whole-file', 'row-group', 'stream']) {
     let state = notebookReducer({ ...initialNotebookState }, { type: 'memory-mode', mode });
-    const commits = [];
+    const commits = []
     for (let step = 0; step <= 6; step++) {
       commits.push(getMemoryFrame(state).commits);
       state = notebookReducer(state, { type: 'next' });
     }
-    return commits;
-  };
-  assert.deepEqual(commitsFor('commit-each'), [0, 1, 2, 3, 4, 5, 6]);
-  assert.deepEqual(commitsFor('row-group'), [0, 0, 0, 0, 0, 0, 1]);
-  assert.deepEqual(commitsFor('whole-file'), [0, 0, 0, 0, 0, 0, 1]);
-  assert.deepEqual(Object.keys(notebook.memoryStages), ['whole-file', 'commit-each', 'row-group']);
+    assert.deepEqual(commits, [0, 0, 0, 0, 0, 0, 1], mode);
+  }
+  const stream = notebookReducer({ ...initialNotebookState }, { type: 'memory-mode', mode: 'stream' });
+  assert.equal(getMemoryFrame(stream).resident, 1);
+  assert.deepEqual(Object.keys(notebook.memoryStages), ['whole-file', 'row-group', 'stream']);
+  assert.match(notebook.memoryStages.stream.story, /not merged/);
 });
