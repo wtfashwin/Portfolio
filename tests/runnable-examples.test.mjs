@@ -30,7 +30,7 @@ test('Work exposes all nine teaching links before existing project entries', asy
     }
     const work = html.indexOf('id="work"')
     const examples = html.indexOf('id="runnable-examples"')
-    const firstProject = html.indexOf('id="invoice-followup"')
+    const firstProject = html.indexOf('id="customer-support-system"')
     assert.ok(work >= 0 && examples > work && firstProject > examples,
       'Visitors following Work must reach the example block before existing projects')
   } finally {

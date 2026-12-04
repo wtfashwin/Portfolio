@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T16:40:32.149Z",
+  "generatedAt": "2026-12-04T16:59:50.047Z",
   "canonicalUrl": "https://wtfashwin.github.io/Portfolio/",
   "identity": {
     "name": "Ashwin Upadhyay",
@@ -149,53 +149,6 @@
     }
   ],
   "publicProjects": [
-    {
-      "name": "Invoice Followup",
-      "role": "Creator",
-      "focus": "A free invoice queue and editable payment reminders",
-      "summary": [
-        "Review invoices, prepare a reminder draft and import or export a CSV in the browser.",
-        "No account or automatic sending. Optional browser saving is unencrypted; the tool does not verify payments."
-      ],
-      "technologies": [
-        "JavaScript",
-        "CSV",
-        "Browser storage"
-      ],
-      "sourceUrl": "https://github.com/wtfashwin/invoice-followup",
-      "kind": "public-tool",
-      "liveUrl": "https://invoice-followup.zany-hippo-3715.chatgpt.site/",
-      "evidenceType": "public source and live validation prototype",
-      "evidence": {
-        "checkedAt": "2026-10-22",
-        "sourceCommit": "3ac76427da6fd60fc2199a9b24f27f49a839b98b",
-        "scope": "Public browser-local validation prototype. No paying users, collection improvement, traffic or rankings are established."
-      }
-    },
-    {
-      "name": "CSV Reporting Example",
-      "role": "Creator",
-      "focus": "A synthetic campaign report from two fictional CSV files",
-      "summary": [
-        "Six metrics with their formulas, plus a JSON calculation receipt, all generated from fictional CSV inputs.",
-        "No upload or live connector. The inputs are fictional."
-      ],
-      "technologies": [
-        "Python",
-        "CSV",
-        "HTML",
-        "Decimal"
-      ],
-      "sourceUrl": "https://github.com/wtfashwin/csv-report-pilot",
-      "kind": "public-example",
-      "liveUrl": "https://wtfashwin.github.io/Portfolio/reporting-example/",
-      "evidenceType": "public source and synthetic reporting example",
-      "evidence": {
-        "checkedAt": "2026-10-23",
-        "sourceCommit": "86065ea65e7b2e55453281e36b6fe06aa9c8fc04",
-        "scope": "Synthetic reporting example using fictional CSV inputs. No upload, live connector, customer results or production reporting service is established."
-      }
-    },
     {
       "name": "Customer Support System",
       "role": "Creator",

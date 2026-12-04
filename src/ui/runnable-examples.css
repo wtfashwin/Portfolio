@@ -87,18 +87,6 @@
 .rx-matrix dt { color: var(--notebook-faint); font-size: 12px; }
 .rx-matrix dd { margin: 4px 0 0; font-size: 20px; font-variant-numeric: tabular-nums; animation: rx-pop 320ms cubic-bezier(.2, .8, .2, 1); }
 
-.rx-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-block-end: 56px; }
-.rx-tools .rx-tool {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0;
-  margin: 0;
-  border: 1px solid #48443a;
-  border-radius: 13px;
-  background: #211f1a;
-}
-
 @media (max-width: 760px) {
   .notebook.rx { grid-template-columns: 1fr; }
   .rx-index { border-inline-end: 0; border-block-end: 1px solid var(--notebook-line); }
