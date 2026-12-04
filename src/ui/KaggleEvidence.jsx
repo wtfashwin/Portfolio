@@ -13,7 +13,7 @@ export default function KaggleEvidence({ snapshot = evidence }) {
       <div className="kaggle-heading">
         <div>
           <div className="float-label">Kaggle · experiments & competition entries</div>
-          <h2 id="kaggle-heading">Kaggle benchmarks</h2>
+          <h2 id="kaggle-heading">Kaggle entries</h2>
         </div>
         <a className="ghost" href={snapshot.profile.url} target="_blank" rel="noreferrer">View Kaggle profile ↗</a>
       </div>
@@ -41,7 +41,7 @@ export default function KaggleEvidence({ snapshot = evidence }) {
           </article>
         ))}
       </div>
-      <p className="kaggle-note">Badge records checked {checkedDate(snapshot.generatedAt)}. Competition scores show their own check times; validation and public scores use different samples.</p>
+      <p className="kaggle-note">Badges as of {checkedDate(snapshot.generatedAt)}. Validation and public scores come from different samples.</p>
     </aside>
   )
 }

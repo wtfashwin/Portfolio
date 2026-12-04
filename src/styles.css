@@ -203,7 +203,7 @@ a:hover > .external-arrow { transform: translate(2px,-2px); }
 .kaggle-badge-record { display: flex; flex-direction: column; justify-content: center; min-height: 58px; padding-block: 8px; font-size: 13px; color: var(--ink); }
 .kaggle-badge-record time, .badge-date-note { color: var(--faint); font-size: 11px; margin-top: 6px; }
 .kaggle-badge-record:hover { color: var(--accent); }
-.kaggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.kaggle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
 .kaggle-card { padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
 .kaggle-card h3 { font-size: 18px; line-height: 1.4; }
 .kaggle-card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
