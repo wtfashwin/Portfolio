@@ -22,15 +22,14 @@ test('Hashnode records the checked public profile without inventing published wr
   assert.equal(directory.writing.filter(entry => entry.platform === 'Hashnode').length, 0)
 })
 
-test('visible profile note and reader exports agree with the dated Hashnode evidence', async () => {
+test('visible profiles stay link-only while reader exports keep the dated Hashnode evidence', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
   try {
     const { default: OnlineProfiles } = await server.ssrLoadModule('/src/ui/OnlineProfiles.jsx')
     const html = renderToStaticMarkup(createElement(OnlineProfiles))
     assert.doesNotMatch(html, /profile content has not been independently verified/)
-    assert.ok(html.includes('Hashnode profile checked'))
-    assert.ok(html.includes(`dateTime="${hashnode.checkedAt}"`))
-    assert.ok(html.includes(hashnode.verificationScope))
+    assert.ok(html.includes(`href="${profileUrl}"`))
+    assert.doesNotMatch(html, /profile checked|retain their own check dates/)
     for (const file of ['profile.json', 'portfolio.json']) {
       const profile = JSON.parse(await readFile(new URL(`../public/${file}`, import.meta.url), 'utf8'))
       assert.deepEqual(profile.directory.profiles.find(entry => entry.platform === 'Hashnode'), hashnode)

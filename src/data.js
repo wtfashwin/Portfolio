@@ -39,7 +39,7 @@ export const runnableExamples = [
   {
     id: 'complaint-ranking',
     problem: 'Audit how complaint records become ranked problems',
-    scope: 'Six synthetic complaint records become five deduplicated mentions and three ranked problems. Follow the calculation and the fixture-only selection boundary.',
+    scope: 'Six synthetic complaint records become five deduplicated mentions and three ranked problems. Selection runs on fixture data only.',
     links: [
       { label: 'Read the worked ranking guide', url: 'https://wtfashwin.github.io/Portfolio/complaint-ranking/' },
       { label: 'Run the fixture pipeline', url: 'https://github.com/wtfashwin/pain-pipeline/tree/03148aa9ae8579211081e9672108f13d7e502578' },
@@ -57,7 +57,7 @@ export const runnableExamples = [
   {
     id: 'csv-meaning',
     problem: 'Keep meaning when reading a CSV',
-    scope: 'A synthetic five-row batch preserves IDs, integer money units, missing values, and explicit timestamps. The notebook walks through the same boundaries.',
+    scope: 'A synthetic five-row batch that keeps IDs, integer money units, missing values, and explicit timestamps intact. The notebook walks through the same cases.',
     links: [
       { label: 'Run the CSV checks', url: 'https://gist.github.com/wtfashwin/aca8c85f3d6d3da1374c5f1e4945c075' },
       { label: 'Open the worked notebook', url: 'https://gist.github.com/wtfashwin/dce7ceedb2214464352997b427bff1fd' },
@@ -82,7 +82,7 @@ export const runnableExamples = [
   {
     id: 'classification-counts',
     problem: 'Read classification counts before the score',
-    scope: 'Invented counts make precision, recall, and cutoff tradeoffs inspectable. This is arithmetic, not a model benchmark.',
+    scope: 'Invented counts show how precision, recall, and the cutoff trade off. No model is involved.',
     links: [
       { label: 'Run the toy count example', url: 'https://gist.github.com/wtfashwin/a082d9456219a0e2ef22d26870361ca7' },
     ],
@@ -231,8 +231,8 @@ export const experience = [
     "flagship": "A synthetic campaign report from two fictional CSV files",
     "blurb": "Synthetic reporting example",
     "points": [
-      "Inspect six illustrative metrics, their formulas and a JSON calculation receipt generated from fictional CSV inputs.",
-      "No upload or live connector. This example does not establish customer results or a production reporting service."
+      "Six metrics with their formulas, plus a JSON calculation receipt, all generated from fictional CSV inputs.",
+      "No upload or live connector. The inputs are fictional."
     ],
     "tags": ["Python", "CSV", "HTML", "Decimal"],
     "url": "https://github.com/wtfashwin/csv-report-pilot",
@@ -253,7 +253,7 @@ export const experience = [
     "points": [
       "FastAPI AI service with retrieval and LangGraph tool workflows, alongside a TypeScript application.",
       "Streaming responses, authorization forwarding, request correlation, and readiness checks.",
-      "Public implementation and review history available on GitHub."
+      "Source and review history are on GitHub."
     ],
     "tags": [
       "LangGraph",
@@ -270,7 +270,7 @@ export const experience = [
         { "label": "CI: builds, API checks and fresh database setup", "url": "https://github.com/wtfashwin/Customer-Support-System/actions/runs/38647008014" },
         { "label": "Python tests and dry fixture evaluation", "url": "https://github.com/wtfashwin/Customer-Support-System/actions/runs/38647007939" }
       ],
-      "scope": "GitHub Actions passed on 14 Oct 2026: web/API builds and checks, fresh and repeated PostgreSQL 16 setup, Python tests, and dry fixture evaluation. Deployment, external-provider, authentication and live RAG paths remain unverified."
+      "scope": "GitHub Actions passed on 14 Oct 2026: web/API builds and checks, fresh and repeated PostgreSQL 16 setup, Python tests, and dry fixture evaluation. Deployment, external providers, authentication and live RAG paths are not covered."
     }
   },
   {
@@ -283,7 +283,7 @@ export const experience = [
     "points": [
       "Swift, SwiftUI, and AppKit interface for capturing task ideas and matching project context.",
       "Local agent events, decision journaling, and atomic note writes.",
-      "Public source and setup instructions available on GitHub."
+      "Source and setup instructions are on GitHub."
     ],
     "tags": [
       "Swift",
@@ -298,7 +298,7 @@ export const experience = [
       "verificationLinks": [
         { "label": "Swift package build and tests", "url": "https://github.com/wtfashwin/ContextDock/actions/runs/38643769670" }
       ],
-      "scope": "GitHub Actions passed shell checks, package build and tests on 14 Oct 2026 at this pull-request commit. These checks do not establish native UI behavior, external CLI compatibility or end-user runtime outcomes."
+      "scope": "GitHub Actions passed shell checks, package build and tests on 14 Oct 2026 at this pull-request commit. They do not cover native UI behavior, external CLI compatibility or end-user runtime."
     }
   },
   {
@@ -352,7 +352,7 @@ export const principles = [
   },
   {
     "k": "Measure before claiming",
-    "v": "Keep a prototype, a passing test, and a deployed result distinct. State what the evidence proves."
+    "v": "Keep prototypes, passing tests, and deployed results separate, and say which one you have."
   },
   {
     "k": "Own the whole change",
