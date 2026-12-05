@@ -6,9 +6,9 @@ const files = {
   PyPI: 'pypi.svg', RemoteOK: 'remoteok.png',
 }
 
-export default function PlatformLogo({ platform }) {
+export default function PlatformLogo({ platform, fallback = false }) {
   const file = files[platform]
-  if (!file) return null
+  if (!file) return fallback ? <span className="platform-logo platform-logo-initial" aria-hidden="true">{platform.charAt(0)}</span> : null
   const source = `./platform-logos/${file}`
   const monochrome = file.endsWith('.svg') || file === 'twine.png'
   return (

@@ -218,6 +218,16 @@ a:hover > .external-arrow { transform: translate(2px,-2px); }
 .contact-main h2 { font-size: clamp(46px,5.3vw,72px); line-height: 1.06; letter-spacing: -.055em; margin-block: 24px 32px; }
 .contact-email { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--muted); margin-left: 22px; }
 .contact-email:hover { color: var(--ink); }
+.connect { padding-bottom: 96px; }
+.connect-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.connect-grid a { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; border: 1px solid #403b30; border-radius: 6px; background: #26241c; transition: border-color 140ms ease, background 140ms ease; }
+.connect-grid a:hover { border-color: #706652; background: #2c2a21; }
+.connect-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.connect-name strong { font-size: 15px; font-weight: 400; color: var(--ink); }
+.connect-name span { font-size: 12px; color: var(--faint); overflow-wrap: anywhere; }
+.connect-arrow { margin-left: auto; color: var(--faint); transition: color 140ms ease; }
+.connect-grid a:hover .connect-arrow { color: var(--ink); }
+.platform-logo-initial { border-radius: 4px; background: #3a372d; color: var(--ink); font-size: 12px; font-weight: 600; }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 25px; padding-top: 24px; border-top: 1px solid #403b30; font-size: 12px; color: var(--muted); }
 .footer-bottom > p > span { margin-left: 16px; color: var(--faint); }
 .footer-bottom > div { display: flex; gap: 22px; }

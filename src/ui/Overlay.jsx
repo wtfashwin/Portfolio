@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { identity, experience, openSource, credentialGroups, profileLinks, principles, skills } from '../data.js'
+import { identity, experience, openSource, credentialGroups, principles, skills } from '../data.js'
 import EngineeringNotebook from './EngineeringNotebook.jsx'
 import FraudVisual from './FraudVisual.jsx'
 import ProjectExplorer from './ProjectExplorer.jsx'
 import { filterCredentialGroups } from './portfolio-search.js'
 import { RetrievalVisual, ContextVisual } from './ProjectVisuals.jsx'
 import KaggleEvidence from './KaggleEvidence.jsx'
-import OnlineProfiles from './OnlineProfiles.jsx'
+import OnlineProfiles, { ConnectProfiles } from './OnlineProfiles.jsx'
 import RunnableExamples from './RunnableExamples.jsx'
 import QLearning from './QLearning.jsx'
 
@@ -126,7 +126,7 @@ function About() {
 }
 
 function Contact() {
-  return <footer id="contact" className="contact-section"><div className="page-width"><div className="contact-main"><p className="section-label">Contact</p><h2>Send me<br />a message.</h2><a href={'mailto:' + identity.email} className="button button-light">Email me <span aria-hidden="true">↗</span></a><a className="contact-email" href={'mailto:' + identity.email}>{identity.email}</a></div><div className="footer-bottom"><p>Ashwin Upadhyay <span>{identity.location}</span></p><div>{profileLinks.filter(p => ['GitHub', 'LinkedIn', 'Medium'].includes(p.label)).map(p => <External key={p.label} href={p.url}>{p.label}</External>)}<a href="./llms.txt">For agents <span aria-hidden="true">↗</span></a></div><a href="#hero" className="back-top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer>
+  return <footer id="contact" className="contact-section"><div className="page-width"><div className="contact-main"><p className="section-label">Contact</p><h2>Send me<br />a message.</h2><a href={'mailto:' + identity.email} className="button button-light">Email me <span aria-hidden="true">↗</span></a><a className="contact-email" href={'mailto:' + identity.email}>{identity.email}</a></div><div className="footer-bottom"><p>Ashwin Upadhyay <span>{identity.location}</span></p><div><a href="./llms.txt">For agents <span aria-hidden="true">↗</span></a></div><a href="#hero" className="back-top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer>
 }
 
 export default function Overlay() {
@@ -145,5 +145,5 @@ export default function Overlay() {
     window.addEventListener('hashchange', revealHash)
     return () => window.removeEventListener('hashchange', revealHash)
   }, [])
-  return <><main id="main" tabIndex={-1}><Hero /><Work /><QLearning /><Proof /><Practice /><Credentials /><About /></main><Contact /></>
+  return <><main id="main" tabIndex={-1}><Hero /><Work /><QLearning /><Proof /><Practice /><Credentials /><About /><ConnectProfiles /></main><Contact /></>
 }
