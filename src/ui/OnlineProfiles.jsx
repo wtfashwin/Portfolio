@@ -9,7 +9,7 @@ export default function OnlineProfiles() {
 
 export function ConnectProfiles() {
   return <section className="section page-width connect" id="profiles" aria-labelledby="connect-title">
-    <div className="section-intro"><h2 id="connect-title">Connect with me</h2><p>Every public profile in one place: code, writing, experiments, and freelance work.</p></div>
+    <div className="section-intro"><h2 id="connect-title">Connect with me</h2></div>
     <div className="connect-grid">{directory.profiles.map(profile => <a key={profile.platform} href={profile.url} target="_blank" rel="noreferrer">
       <PlatformLogo platform={profile.platform} fallback />
       <span className="connect-name"><strong>{profile.platform}</strong><span>{profile.kind}</span></span>
