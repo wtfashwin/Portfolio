@@ -95,8 +95,8 @@ export function getMemoryFrame(state) {
 }
 
 // Sources: dlt issue #3915 (reporter's 8 GB container, exit 137, patch), the review
-// thread of dlt #3947 (commit moved out of the loop), and dlt issue #4713 (later
-// diagnosis and peak RSS measurements; the stream fix there is proposed, not merged).
+// thread of dlt #3947 (commit moved out of the loop), dlt issue #4713 (later
+// diagnosis and peak RSS measurements), and dlt #4739 (the stream fix, merged 10 Dec 2026).
 export const memoryStages = {
   'whole-file': {
     label: 'Before',
@@ -110,8 +110,8 @@ export const memoryStages = {
     running: 'One row group is held. A file with one large row group would still be held whole.',
   },
   stream: {
-    label: '#4713, latest',
-    story: 'Measuring later showed the real cause: adbc_driver_manager does not stream a generator, it builds a pyarrow Table and decodes the whole file first, on Postgres and SQLAlchemy too. Passing a RecordBatchReader streams batch by batch. On 6M rows, peak memory fell from 1,612 MB to about 300 MB in my SQL Server test. Proposed in #4713, not merged yet.',
+    label: '#4739, merged',
+    story: 'Measuring later showed the real cause: adbc_driver_manager does not stream a generator, it builds a pyarrow Table and decodes the whole file first, on Postgres and SQLAlchemy too. Passing a RecordBatchReader streams batch by batch. On 6M rows, peak memory fell from 1,612 MB to about 300 MB in my SQL Server test. Merged as #4739 on 10 Dec 2026; it replaced the per-row-group path from #3947.',
     running: 'One batch is held. Memory stays flat whatever the row-group layout.',
   },
 };
@@ -351,7 +351,7 @@ function MemoryExplanation({ state, dispatch, titleId }) {
         </div>
       </div>
       <div className="notebook-footnote">
-        <p>What I learned: measure peak memory before naming the cause. #3947 (merged 29 May 2026) fixed a symptom for one driver; the stream proposed in #4713 fixes it for all three.</p>
+        <p>What I learned: measure peak memory before naming the cause. #3947 (merged 29 May 2026) fixed a symptom for one driver; the stream in #4739 (merged 10 Dec 2026) fixes it for all three.</p>
         <a href="https://github.com/dlt-hub/dlt/issues/3915" target="_blank" rel="noreferrer">
           Read the report <span className="notebook-source-id">dlt #3915</span><ExternalMark />
         </a>
@@ -360,6 +360,9 @@ function MemoryExplanation({ state, dispatch, titleId }) {
         </a>
         <a href="https://github.com/dlt-hub/dlt/issues/4713" target="_blank" rel="noreferrer">
           Read the follow-up <span className="notebook-source-id">dlt #4713</span><ExternalMark />
+        </a>
+        <a href="https://github.com/dlt-hub/dlt/pull/4739" target="_blank" rel="noreferrer">
+          Read the stream fix <span className="notebook-source-id">dlt #4739</span><ExternalMark />
         </a>
       </div>
     </>

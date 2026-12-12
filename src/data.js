@@ -574,6 +574,14 @@ export const openSource = [
   },
   {
     "repo": "dlt-hub/dlt",
+    "num": "#4739",
+    "title": "fix(destinations): stream parquet files to adbc_ingest to bound memory",
+    "note": "Stream Parquet batches into ADBC loads so memory stays flat whatever the row-group layout.",
+    "domain": "Bounded memory",
+    "url": "https://github.com/dlt-hub/dlt/pull/4739"
+  },
+  {
+    "repo": "dlt-hub/dlt",
     "num": "#3947",
     "title": "fix(mssql): ingest parquet row-groups individually to bound ADBC driver   memory",
     "note": "Load Parquet row groups individually to limit SQL Server ingestion memory.",
@@ -704,7 +712,7 @@ export const scenes = {
   "proof": {
     "kicker": "Open source & achievements",
     "h": "Open-source contributions",
-    "sub": "11 merged PRs across seven projects, covering memory use, calculation correctness, safer defaults, and compatibility."
+    "sub": "12 merged PRs across seven projects, covering memory use, calculation correctness, safer defaults, and compatibility."
   },
   "contact": {
     "kicker": "Contact",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T16:59:50.047Z",
+  "generatedAt": "2026-12-12T15:41:59.450Z",
   "canonicalUrl": "https://wtfashwin.github.io/Portfolio/",
   "identity": {
     "name": "Ashwin Upadhyay",
@@ -243,11 +243,11 @@
     }
   ],
   "upstreamContributions": {
-    "checkedAt": "2026-10-12",
+    "checkedAt": "2026-12-12",
     "verifiedMergedTotal": 11,
     "verifiedRepositoryTotal": 7,
-    "selectedCount": 7,
-    "scope": "11 visible merged upstream PRs authored by wtfashwin across seven repositories were checked on this date. The selected records below are a subset, not the full inventory or a lifetime census. Accepted changes do not imply endorsement or measured production impact.",
+    "selectedCount": 8,
+    "scope": "12 visible merged upstream PRs authored by wtfashwin across seven repositories were checked on this date. The selected records below are a subset, not the full inventory or a lifetime census. Accepted changes do not imply endorsement or measured production impact.",
     "fullRecordUrl": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
     "selected": [
       {
@@ -259,7 +259,18 @@
         "url": "https://github.com/PrefectHQ/prefect/pull/22035",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-10-12"
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "repository": "dlt-hub/dlt",
+        "pullRequest": "#4739",
+        "title": "fix(destinations): stream parquet files to adbc_ingest to bound memory",
+        "summary": "Stream Parquet batches into ADBC loads so memory stays flat whatever the row-group layout.",
+        "area": "Bounded memory",
+        "url": "https://github.com/dlt-hub/dlt/pull/4739",
+        "author": "wtfashwin",
+        "status": "merged",
+        "checkedAt": "2026-12-12"
       },
       {
         "repository": "dlt-hub/dlt",
@@ -270,7 +281,7 @@
         "url": "https://github.com/dlt-hub/dlt/pull/3947",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-10-12"
+        "checkedAt": "2026-12-12"
       },
       {
         "repository": "VictoriaMetrics/VictoriaMetrics",
@@ -281,7 +292,7 @@
         "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-10-12"
+        "checkedAt": "2026-12-12"
       },
       {
         "repository": "unslothai/unsloth",
@@ -292,7 +303,7 @@
         "url": "https://github.com/unslothai/unsloth/pull/5551",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-10-12"
+        "checkedAt": "2026-12-12"
       },
       {
         "repository": "langfuse/langfuse-python",
@@ -303,7 +314,7 @@
         "url": "https://github.com/langfuse/langfuse-python/pull/1664",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-10-12"
+        "checkedAt": "2026-12-12"
       },
       {
         "repository": "TracecatHQ/tracecat",
@@ -314,7 +325,7 @@
         "url": "https://github.com/TracecatHQ/tracecat/pull/2715",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-10-12"
+        "checkedAt": "2026-12-12"
       },
       {
         "repository": "ParisNeo/lollms-webui",
@@ -325,7 +336,7 @@
         "url": "https://github.com/ParisNeo/lollms-webui/pull/690",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-10-12"
+        "checkedAt": "2026-12-12"
       }
     ]
   },

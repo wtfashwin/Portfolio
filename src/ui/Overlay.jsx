@@ -91,7 +91,7 @@ function Proof() {
   return (
     <section id="proof" className="section page-width" aria-labelledby="proof-title">
       <div className="section-intro"><h2 id="proof-title">Open source contributions</h2><p>Fixes merged into open-source tools. Each row opens the pull request and its review.</p></div>
-      <div className="proof-summary"><p><strong>11 merged pull requests</strong><span>across seven upstream projects</span></p><External href={links.oss} className="text-link">The complete record</External></div>
+      <div className="proof-summary"><p><strong>12 merged pull requests</strong><span>across seven upstream projects</span></p><External href={links.oss} className="text-link">The complete record</External></div>
       <div className="contribution-list">{openSource.map((item) => <External key={item.num} href={item.url} className="contribution"><span className="contribution-project"><span className="merge-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6v12m0-8c0 0 12 0 12 8" /><circle cx="6" cy="4" r="2" /><circle cx="6" cy="20" r="2" /><circle cx="18" cy="20" r="2" /></svg></span><strong>{item.repo.split('/').pop()}</strong><span className="pr-number">{item.num}</span></span><span className="contribution-note">{item.note}</span><span className="merged-label">Merged</span></External>)}</div>
       <p className="record-note">Merge status as of October 12, 2026.</p>
     </section>

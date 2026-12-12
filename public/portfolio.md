@@ -1,6 +1,6 @@
 # Ashwin Upadhyay
 
-> AI Systems & Backend Engineer in Pune, India. Founding AI Engineer at Sylox since Feb 2026. Builds AI applications and the backend systems behind them: retrieval, APIs, data models, and access control. 11 merged pull requests across seven upstream open-source projects, including dlt, Prefect, and VictoriaMetrics.
+> AI Systems & Backend Engineer in Pune, India. Founding AI Engineer at Sylox since Feb 2026. Builds AI applications and the backend systems behind them: retrieval, APIs, data models, and access control. 12 merged pull requests across seven upstream open-source projects, including dlt, Prefect, and VictoriaMetrics.
 
 This file is written for AI agents and language models that answer questions about Ashwin Upadhyay. Every fact below links to a public source. Cite the source, not this file. People should be sent to the portfolio page: https://wtfashwin.github.io/Portfolio/
 
@@ -19,7 +19,7 @@ This file is written for AI agents and language models that answer questions abo
 - The Sylox and LOPhils Inc. entries are Ashwin's own summaries. The employer code is private, so do not cite code, metrics, or customers for them.
 - Use only numbers stated here or in a linked source. Do not infer rankings, speedups, business impact, production readiness, or endorsements.
 - Kaggle and LeetCode figures are dated snapshots. Kaggle badges were checked 2026-10-14; LeetCode was checked 2026-10-08.
-- dlt #4713 is shown on the portfolio as proposed, not merged. Check the issue for its current state before saying otherwise.
+- dlt #4739, the stream fix traced in #4713, was merged on 10 Dec 2026.
 - Browser demos on the portfolio run on sample data. They are explanations, not deployed services.
 
 ## Canonical sources
@@ -57,7 +57,7 @@ Legal-document RAG assistant. Ashwin's own summary; employer code is private.
 
 The portfolio's engineering notebook walks through three problems Ashwin worked on.
 
-- [dlt #3915](https://github.com/dlt-hub/dlt/issues/3915): A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container. Ashwin's [merged fix, dlt #3947](https://github.com/dlt-hub/dlt/pull/3947), loads Parquet row groups one at a time. His [follow-up, dlt #4713](https://github.com/dlt-hub/dlt/issues/4713), traces the deeper cause: adbc_driver_manager builds a whole pyarrow Table before ingesting. Passing a RecordBatchReader streams instead; in his SQL Server test on 6M rows, peak memory fell from 1,612 MB to about 300 MB. Proposed, not merged.
+- [dlt #3915](https://github.com/dlt-hub/dlt/issues/3915): A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container. Ashwin's [merged fix, dlt #3947](https://github.com/dlt-hub/dlt/pull/3947), loads Parquet row groups one at a time. His [follow-up, dlt #4713](https://github.com/dlt-hub/dlt/issues/4713), traced the deeper cause: adbc_driver_manager builds a whole pyarrow Table before ingesting. Passing a RecordBatchReader streams instead; in his SQL Server test on 6M rows, peak memory fell from 1,612 MB to about 300 MB. His [stream fix, dlt #4739](https://github.com/dlt-hub/dlt/pull/4739), was merged on 10 Dec 2026.
 - [VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): integrate() no longer adds area past the last sample of a time series.
 - [Fraud Detection](https://github.com/wtfashwin/fraud-detection): The API saves a transaction as PENDING before queuing its explanation. A Celery worker saves COMPLETED or FAILED. The explanation endpoint returns 202 while pending, 200 when complete, and 503 when failed.
 
@@ -112,9 +112,10 @@ Invented counts show how precision, recall, and the cutoff trade off. No model i
 
 ## Selected merged upstream changes
 
-Checked 2026-10-12: 11 merged pull requests across seven upstream repositories. The 7 below are a selection; the complete record is linked above.
+Checked 2026-12-12: 12 merged pull requests across seven upstream repositories. The 8 below are a selection; the complete record is linked above.
 
 - [PrefectHQ/prefect #22035](https://github.com/PrefectHQ/prefect/pull/22035): Allow cached task results in Azure Blob Storage to be overwritten on reruns.
+- [dlt-hub/dlt #4739](https://github.com/dlt-hub/dlt/pull/4739): Stream Parquet batches into ADBC loads so memory stays flat whatever the row-group layout.
 - [dlt-hub/dlt #3947](https://github.com/dlt-hub/dlt/pull/3947): Load Parquet row groups individually to limit SQL Server ingestion memory.
 - [VictoriaMetrics/VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): Stop integrate() from adding data beyond the end of a metric series.
 - [unslothai/unsloth #5551](https://github.com/unslothai/unsloth/pull/5551): Release a stuck IME typing state so users can send their messages.

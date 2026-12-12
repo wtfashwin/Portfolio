@@ -96,6 +96,7 @@ test('the server-rendered notebook exposes its explanation, source, and correct 
   const html = renderToStaticMarkup(React.createElement(notebook.default));
   assert.match(html, /8 GB container/);
   assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/issues\/4713/);
+  assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/pull\/4739/);
   assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/issues\/3915/);
   assert.match(html, /https:\/\/github.com\/dlt-hub\/dlt\/pull\/3947/);
   assert.match(html, /aria-pressed="true"/);
@@ -221,5 +222,5 @@ test('every memory stage keeps one commit per file and the latest stage streams'
   const stream = notebookReducer({ ...initialNotebookState }, { type: 'memory-mode', mode: 'stream' });
   assert.equal(getMemoryFrame(stream).resident, 1);
   assert.deepEqual(Object.keys(notebook.memoryStages), ['whole-file', 'row-group', 'stream']);
-  assert.match(notebook.memoryStages.stream.story, /not merged/);
+  assert.match(notebook.memoryStages.stream.story, /Merged as #4739/);
 });
