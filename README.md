@@ -7,7 +7,7 @@ A portfolio for AI systems and backend engineering, with source-linked projects,
 ## What it does
 
 - Presents public projects, accepted upstream changes, profiles, and technical writing.
-- Uses React and Three.js for the interface and background visuals.
+- Uses React for the interface and background visuals.
 - Pre-renders the React application so work and contact links are present in the initial HTML.
 - Generates `profile.json`, its `portfolio.json` alias, `portfolio.md`, and `llms.txt` for readers and crawlers.
 - Includes an engineering notebook and project diagrams that explain the work.
@@ -41,7 +41,7 @@ The build generates the public exports, builds with Vite, pre-renders the applic
 - `src/data.js` — identity, experience, projects, and contribution records.
 - `src/platforms.json` — public profiles and writing links.
 - `src/kaggle-evidence.json` — dated Kaggle evidence.
-- `src/ui/` and `src/three/` — interface and visual components.
+- `src/ui/` — interface and visual components.
 - `scripts/generate-profile.mjs` and `scripts/prerender.mjs` — text/JSON exports and initial HTML.
 - `tests/` and `scripts/refresh-work.test.mjs` — available tests.
 
