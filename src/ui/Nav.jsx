@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { identity } from '../data.js'
 import CommandPalette from './CommandPalette.jsx'
 
-const sections = [['work', 'Work'], ['proof', 'Open source'], ['practice', 'Approach'], ['about', 'About']]
+const sections = [['proof', 'Open source'], ['work', 'Work'], ['practice', 'Approach'], ['about', 'About']]
 
 export default function Nav() {
   const [active, setActive] = useState('')

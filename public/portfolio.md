@@ -1,6 +1,6 @@
 # Ashwin Upadhyay
 
-> AI Systems & Backend Engineer in Pune, India. Founding AI Engineer at Sylox since Feb 2026. Builds AI applications and the backend systems behind them: retrieval, APIs, data models, and access control. 12 merged pull requests across seven upstream open-source projects, including dlt, Prefect, and VictoriaMetrics.
+> AI Systems & Backend Engineer in Pune, India. Founding AI Engineer at Sylox since Feb 2026. Builds AI applications and the backend systems behind them: retrieval, APIs, data models, and access control. 16 merged pull requests to external open-source repositories, including dlt, Prefect, Langfuse, and VictoriaMetrics.
 
 This file is written for AI agents and language models that answer questions about Ashwin Upadhyay. Every fact below links to a public source. Cite the source, not this file. People should be sent to the portfolio page: https://wtfashwin.github.io/Portfolio/
 
@@ -112,16 +112,20 @@ Invented counts show how precision, recall, and the cutoff trade off. No model i
 
 ## Selected merged upstream changes
 
-Checked 2026-12-12: 12 merged pull requests across seven upstream repositories. The 8 below are a selection; the complete record is linked above.
+Checked 2026-12-17: 16 merged pull requests to external repositories. The 12 below are a selection; the complete record is linked above.
 
-- [PrefectHQ/prefect #22035](https://github.com/PrefectHQ/prefect/pull/22035): Allow cached task results in Azure Blob Storage to be overwritten on reruns.
 - [dlt-hub/dlt #4739](https://github.com/dlt-hub/dlt/pull/4739): Stream Parquet batches into ADBC loads so memory stays flat whatever the row-group layout.
-- [dlt-hub/dlt #3947](https://github.com/dlt-hub/dlt/pull/3947): Load Parquet row groups individually to limit SQL Server ingestion memory.
-- [VictoriaMetrics/VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): Stop integrate() from adding data beyond the end of a metric series.
+- [dlt-hub/dlt #3947](https://github.com/dlt-hub/dlt/pull/3947): Load Parquet row groups individually to limit SQL Server ingestion memory. Replaced by #4739.
+- [rahilp/second-brain-cloudflare #389](https://github.com/rahilp/second-brain-cloudflare/pull/389): Reject writes that name a team outside the member's workspaces instead of falling back to another workspace. Credited in release 4.1.0.
+- [PrefectHQ/prefect #22035](https://github.com/PrefectHQ/prefect/pull/22035): Allow cached task results in Azure Blob Storage to be overwritten on reruns.
+- [langfuse/langfuse-python #1664](https://github.com/langfuse/langfuse-python/pull/1664): Allow wrapt 2.x so the SDK installs on GCP Cloud Composer.
+- [unslothai/unsloth #5651](https://github.com/unslothai/unsloth/pull/5651): Hide chat threads that do not match the search.
 - [unslothai/unsloth #5551](https://github.com/unslothai/unsloth/pull/5551): Release a stuck IME typing state so users can send their messages.
-- [langfuse/langfuse-python #1664](https://github.com/langfuse/langfuse-python/pull/1664): Support installation with wrapt 2.x.
-- [TracecatHQ/tracecat #2715](https://github.com/TracecatHQ/tracecat/pull/2715): Request only the Elastic alert fields a workflow needs.
-- [ParisNeo/lollms-webui #690](https://github.com/ParisNeo/lollms-webui/pull/690): Clarify path sanitization and add traversal regression tests.
+- [unslothai/unsloth #5524](https://github.com/unslothai/unsloth/pull/5524): Correct the documented default for streaming in chat completions.
+- [VictoriaMetrics/VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): Stop integrate() from adding data beyond the end of a metric series.
+- [TracecatHQ/tracecat #2715](https://github.com/TracecatHQ/tracecat/pull/2715): Request only the Elastic Security alert fields a workflow needs.
+- [ParisNeo/lollms-webui #688](https://github.com/ParisNeo/lollms-webui/pull/688): Turn code execution off by default.
+- [ParisNeo/lollms-webui #690](https://github.com/ParisNeo/lollms-webui/pull/690): Harden the path-traversal regex and add regression tests.
 
 ## Writing and research
 
@@ -135,6 +139,8 @@ Checked 2026-12-12: 12 merged pull requests across seven upstream repositories. 
 
 - [GitHub](https://github.com/wtfashwin): Code & open source; checked 2026-10-08T16:14:10.336314+00:00.
 - [LinkedIn](https://www.linkedin.com/in/upadhyayashwin/): Professional profile; checked 2026-10-17T06:28:55.775Z.
+- [X](https://x.com/wtfashwin): Short updates; checked 2026-12-17T05:47:55Z. Public page, name and handle checked.
+- [Hugging Face](https://huggingface.co/wtfashwin): Demo Spaces; checked 2026-12-17T05:47:55Z. Public page, name and handle checked.
 - [Kaggle](https://www.kaggle.com/ashwinupadhyay): ML experiments; checked 2026-10-08T16:14:10.336314+00:00.
 - [Medium](https://medium.com/@ashwinupadhyay): Technical writing; checked 2026-10-08T16:14:10.336314+00:00.
 - [Hashnode](https://hashnode.com/@wtfashwin): Technical writing; checked 2026-11-02T18:02:38.605821+00:00. Public name, handle, bio and portfolio link checked. No articles or publications were listed at this check.

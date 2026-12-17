@@ -24,12 +24,13 @@ const person = {
   name: identity.name,
   url: canonicalUrl,
   jobTitle: identity.role,
-  description: identity.bio,
+  description: identity.page.description,
+  knowsAbout: identity.knowsAbout,
   email: `mailto:${identity.email}`,
   image: `${canonicalUrl}social-card.png`,
   address: { '@type': 'PostalAddress', addressLocality: identity.location.split(',')[0].trim(), addressCountry: 'IN' },
   homeLocation: { '@type': 'Place', name: identity.location },
-  sameAs: ['github', 'linkedin', 'kaggle', 'leetcode', 'credly', 'geeksforgeeks', 'medium', 'hashnode'].map((key) => identity.links[key]).filter(Boolean),
+  sameAs: ['github', 'linkedin', 'kaggle', 'leetcode', 'credly', 'geeksforgeeks', 'medium', 'hashnode', 'x', 'huggingface'].map((key) => identity.links[key]).filter(Boolean),
 }
 const kaggle = profile.platformRecords.kaggle
 const site = {
@@ -47,8 +48,8 @@ const site = {
     },
   ],
 }
-const title = escapeHtml(`${identity.name} · ${identity.role}`)
-const description = escapeHtml(identity.bio)
+const title = escapeHtml(identity.page.title)
+const description = escapeHtml(identity.page.description)
 const metadata = `
     <title>${title}</title>
     <meta name="description" content="${description}" />

@@ -32,6 +32,40 @@
       }
     },
     {
+      "platform": "X",
+      "kind": "Short updates",
+      "handle": "wtfashwin",
+      "url": "https://x.com/wtfashwin",
+      "status": "verified",
+      "checkedAt": "2026-12-17T05:47:55Z",
+      "suppliedAt": "2026-12-17",
+      "ownershipMethod": "user-confirmed",
+      "evidenceUrls": [
+        "https://x.com/wtfashwin"
+      ],
+      "refresh": {
+        "type": "manual"
+      },
+      "verificationScope": "Public page, name and handle checked."
+    },
+    {
+      "platform": "Hugging Face",
+      "kind": "Demo Spaces",
+      "handle": "wtfashwin",
+      "url": "https://huggingface.co/wtfashwin",
+      "status": "verified",
+      "checkedAt": "2026-12-17T05:47:55Z",
+      "suppliedAt": "2026-12-17",
+      "ownershipMethod": "user-confirmed",
+      "evidenceUrls": [
+        "https://huggingface.co/wtfashwin"
+      ],
+      "refresh": {
+        "type": "manual"
+      },
+      "verificationScope": "Public page, name and handle checked."
+    },
+    {
       "platform": "Kaggle",
       "kind": "ML experiments",
       "handle": "ashwinupadhyay",

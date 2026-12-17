@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T15:41:59.450Z",
+  "generatedAt": "2026-12-17T05:48:27.229Z",
   "canonicalUrl": "https://wtfashwin.github.io/Portfolio/",
   "identity": {
     "name": "Ashwin Upadhyay",
@@ -20,8 +20,25 @@
       "oss": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
       "medium": "https://medium.com/@ashwinupadhyay",
       "hashnode": "https://hashnode.com/@wtfashwin",
-      "paper": "https://www.tijer.org/paper/TIJER2505180"
-    }
+      "paper": "https://www.tijer.org/paper/TIJER2505180",
+      "x": "https://x.com/wtfashwin",
+      "huggingface": "https://huggingface.co/wtfashwin"
+    },
+    "page": {
+      "title": "Ashwin Upadhyay · AI & Backend Engineer · RAG, PII, Data Pipelines",
+      "description": "AI and backend engineer in Pune, India. I build PII detection, RAG and data pipelines with Python, FastAPI, Airflow and Azure. 16 merged open-source PRs."
+    },
+    "knowsAbout": [
+      "PII detection",
+      "Retrieval-augmented generation",
+      "Data pipelines",
+      "Backend engineering",
+      "Python",
+      "FastAPI",
+      "Apache Airflow",
+      "Microsoft Azure",
+      "Open-source software"
+    ]
   },
   "evidenceNotes": {
     "generation": "Generated from the portfolio editorial source. Generation time is not an evidence verification time.",
@@ -243,24 +260,12 @@
     }
   ],
   "upstreamContributions": {
-    "checkedAt": "2026-12-12",
-    "verifiedMergedTotal": 11,
-    "verifiedRepositoryTotal": 7,
-    "selectedCount": 8,
-    "scope": "12 visible merged upstream PRs authored by wtfashwin across seven repositories were checked on this date. The selected records below are a subset, not the full inventory or a lifetime census. Accepted changes do not imply endorsement or measured production impact.",
+    "checkedAt": "2026-12-17",
+    "mergedTotal": 16,
+    "selectedCount": 12,
+    "scope": "16 merged pull requests by wtfashwin to external repositories. The selected records below are a subset; each was checked as merged on GitHub on this date. Accepted changes do not imply endorsement or measured production impact.",
     "fullRecordUrl": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
     "selected": [
-      {
-        "repository": "PrefectHQ/prefect",
-        "pullRequest": "#22035",
-        "title": "Fix Azure blob result storage to overwrite on rewrite (#19411)",
-        "summary": "Allow cached task results in Azure Blob Storage to be overwritten on reruns.",
-        "area": "Reliable storage",
-        "url": "https://github.com/PrefectHQ/prefect/pull/22035",
-        "author": "wtfashwin",
-        "status": "merged",
-        "checkedAt": "2026-12-12"
-      },
       {
         "repository": "dlt-hub/dlt",
         "pullRequest": "#4739",
@@ -270,29 +275,62 @@
         "url": "https://github.com/dlt-hub/dlt/pull/4739",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-12-12"
+        "checkedAt": "2026-12-17"
       },
       {
         "repository": "dlt-hub/dlt",
         "pullRequest": "#3947",
-        "title": "fix(mssql): ingest parquet row-groups individually to bound ADBC driver   memory",
-        "summary": "Load Parquet row groups individually to limit SQL Server ingestion memory.",
+        "title": "fix(mssql): ingest parquet row-groups individually to bound ADBC driver memory",
+        "summary": "Load Parquet row groups individually to limit SQL Server ingestion memory. Replaced by #4739.",
         "area": "Bounded memory",
         "url": "https://github.com/dlt-hub/dlt/pull/3947",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-12-12"
+        "checkedAt": "2026-12-17"
       },
       {
-        "repository": "VictoriaMetrics/VictoriaMetrics",
-        "pullRequest": "#10974",
-        "title": "app/vmselect/promql: stop integrate() from extrapolating past series end",
-        "summary": "Stop integrate() from adding data beyond the end of a metric series.",
-        "area": "Correct calculations",
-        "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974",
+        "repository": "rahilp/second-brain-cloudflare",
+        "pullRequest": "#389",
+        "title": "Reject writes to unjoined teams",
+        "summary": "Reject writes that name a team outside the member's workspaces instead of falling back to another workspace. Credited in release 4.1.0.",
+        "area": "Access control",
+        "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-12-12"
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "PrefectHQ/prefect",
+        "pullRequest": "#22035",
+        "title": "Fix Azure blob result storage to overwrite on rewrite (#19411)",
+        "summary": "Allow cached task results in Azure Blob Storage to be overwritten on reruns.",
+        "area": "Reliable storage",
+        "url": "https://github.com/PrefectHQ/prefect/pull/22035",
+        "author": "wtfashwin",
+        "status": "merged",
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "langfuse/langfuse-python",
+        "pullRequest": "#1664",
+        "title": "fix(deps): support wrapt 2.x (closes #1561)",
+        "summary": "Allow wrapt 2.x so the SDK installs on GCP Cloud Composer.",
+        "area": "Compatibility",
+        "url": "https://github.com/langfuse/langfuse-python/pull/1664",
+        "author": "wtfashwin",
+        "status": "merged",
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "unslothai/unsloth",
+        "pullRequest": "#5651",
+        "title": "studio/chat: hide non-matching threads in chat search (#5572)",
+        "summary": "Hide chat threads that do not match the search.",
+        "area": "Search",
+        "url": "https://github.com/unslothai/unsloth/pull/5651",
+        "author": "wtfashwin",
+        "status": "merged",
+        "checkedAt": "2026-12-17"
       },
       {
         "repository": "unslothai/unsloth",
@@ -303,40 +341,62 @@
         "url": "https://github.com/unslothai/unsloth/pull/5551",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-12-12"
+        "checkedAt": "2026-12-17"
       },
       {
-        "repository": "langfuse/langfuse-python",
-        "pullRequest": "#1664",
-        "title": "fix(deps): support wrapt 2.x (closes #1561)",
-        "summary": "Support installation with wrapt 2.x.",
-        "area": "Compatibility",
-        "url": "https://github.com/langfuse/langfuse-python/pull/1664",
+        "repository": "unslothai/unsloth",
+        "pullRequest": "#5524",
+        "title": "studio/openai: align chat completions docstring with stream=false default (closes #5047)",
+        "summary": "Correct the documented default for streaming in chat completions.",
+        "area": "Documentation",
+        "url": "https://github.com/unslothai/unsloth/pull/5524",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-12-12"
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "VictoriaMetrics/VictoriaMetrics",
+        "pullRequest": "#10974",
+        "title": "app/vmselect/promql: stop integrate() from extrapolating past series end",
+        "summary": "Stop integrate() from adding data beyond the end of a metric series.",
+        "area": "Correct calculations",
+        "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974",
+        "author": "wtfashwin",
+        "status": "merged",
+        "checkedAt": "2026-12-17"
       },
       {
         "repository": "TracecatHQ/tracecat",
         "pullRequest": "#2715",
         "title": "feat(elastic_security): add _source field filter to list_detection_signals",
-        "summary": "Request only the Elastic alert fields a workflow needs.",
+        "summary": "Request only the Elastic Security alert fields a workflow needs.",
         "area": "Security workflows",
         "url": "https://github.com/TracecatHQ/tracecat/pull/2715",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-12-12"
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "ParisNeo/lollms-webui",
+        "pullRequest": "#688",
+        "title": "security: disable code execution by default in shipped config",
+        "summary": "Turn code execution off by default.",
+        "area": "Safer defaults",
+        "url": "https://github.com/ParisNeo/lollms-webui/pull/688",
+        "author": "wtfashwin",
+        "status": "merged",
+        "checkedAt": "2026-12-17"
       },
       {
         "repository": "ParisNeo/lollms-webui",
         "pullRequest": "#690",
         "title": "security: harden sanitize_path regex against #641 traversal class + regression tests",
-        "summary": "Clarify path sanitization and add traversal regression tests.",
+        "summary": "Harden the path-traversal regex and add regression tests.",
         "area": "Path safety",
         "url": "https://github.com/ParisNeo/lollms-webui/pull/690",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-12-12"
+        "checkedAt": "2026-12-17"
       }
     ]
   },
@@ -416,6 +476,40 @@
         "refresh": {
           "type": "manual"
         }
+      },
+      {
+        "platform": "X",
+        "kind": "Short updates",
+        "handle": "wtfashwin",
+        "url": "https://x.com/wtfashwin",
+        "status": "verified",
+        "checkedAt": "2026-12-17T05:47:55Z",
+        "suppliedAt": "2026-12-17",
+        "ownershipMethod": "user-confirmed",
+        "evidenceUrls": [
+          "https://x.com/wtfashwin"
+        ],
+        "refresh": {
+          "type": "manual"
+        },
+        "verificationScope": "Public page, name and handle checked."
+      },
+      {
+        "platform": "Hugging Face",
+        "kind": "Demo Spaces",
+        "handle": "wtfashwin",
+        "url": "https://huggingface.co/wtfashwin",
+        "status": "verified",
+        "checkedAt": "2026-12-17T05:47:55Z",
+        "suppliedAt": "2026-12-17",
+        "ownershipMethod": "user-confirmed",
+        "evidenceUrls": [
+          "https://huggingface.co/wtfashwin"
+        ],
+        "refresh": {
+          "type": "manual"
+        },
+        "verificationScope": "Public page, name and handle checked."
       },
       {
         "platform": "Kaggle",

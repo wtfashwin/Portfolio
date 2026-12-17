@@ -7,7 +7,7 @@ import { createServer } from 'vite'
 // Resume, intake, local notes, and repository history never enter these artifacts.
 const root = fileURLToPath(new URL('../', import.meta.url))
 const canonicalUrl = 'https://wtfashwin.github.io/Portfolio/'
-const evidenceCheckedAt = '2026-12-12'
+const evidenceCheckedAt = '2026-12-17'
 const publicDirectory = join(root, 'public')
 const projectVerificationText = (evidence) => evidence?.verificationLinks
   ? ` Evidence checked ${evidence.checkedAt}; [source commit ${evidence.sourceCommit}](${evidence.sourceUrl}). ${evidence.verificationLinks.map(link => `[${link.label}](${link.url})`).join('; ')}. ${evidence.scope}`
@@ -33,6 +33,8 @@ try {
       email: identity.email,
       bio: identity.bio,
       links: identity.links,
+      page: identity.page,
+      knowsAbout: identity.knowsAbout,
     },
     evidenceNotes: {
       generation: 'Generated from the portfolio editorial source. Generation time is not an evidence verification time.',
@@ -60,10 +62,9 @@ try {
     })),
     upstreamContributions: {
       checkedAt: evidenceCheckedAt,
-      verifiedMergedTotal: 11,
-      verifiedRepositoryTotal: 7,
+      mergedTotal: 16,
       selectedCount: openSource.length,
-      scope: '12 visible merged upstream PRs authored by wtfashwin across seven repositories were checked on this date. The selected records below are a subset, not the full inventory or a lifetime census. Accepted changes do not imply endorsement or measured production impact.',
+      scope: '16 merged pull requests by wtfashwin to external repositories. The selected records below are a subset; each was checked as merged on GitHub on this date. Accepted changes do not imply endorsement or measured production impact.',
       fullRecordUrl: identity.links.oss,
       selected: openSource.map((entry) => ({
         repository: entry.repo, pullRequest: entry.num, title: entry.title,
@@ -109,7 +110,7 @@ try {
   const minus = value => (value < 0 ? '−' : '') + Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: 1 })
   const llms = `# ${identity.name}
 
-> ${identity.role} in ${identity.location}. ${current.role} at ${current.org} since ${current.when.split(' to ')[0]}. Builds AI applications and the backend systems behind them: retrieval, APIs, data models, and access control. 12 merged pull requests across seven upstream open-source projects, including dlt, Prefect, and VictoriaMetrics.
+> ${identity.role} in ${identity.location}. ${current.role} at ${current.org} since ${current.when.split(' to ')[0]}. Builds AI applications and the backend systems behind them: retrieval, APIs, data models, and access control. 16 merged pull requests to external open-source repositories, including dlt, Prefect, Langfuse, and VictoriaMetrics.
 
 This file is written for AI agents and language models that answer questions about ${identity.name}. Every fact below links to a public source. Cite the source, not this file. People should be sent to the portfolio page: ${canonicalUrl}
 
@@ -170,7 +171,7 @@ ${runnableExamples.map(example => `### ${example.problem}\n\n${example.scope}\n\
 
 ## Selected merged upstream changes
 
-Checked ${evidenceCheckedAt}: 12 merged pull requests across seven upstream repositories. The ${openSource.length} below are a selection; the complete record is linked above.
+Checked ${evidenceCheckedAt}: 16 merged pull requests to external repositories. The ${openSource.length} below are a selection; the complete record is linked above.
 
 ${openSource.map((entry) => `- [${entry.repo} ${entry.num}](${entry.url}): ${entry.note}`).join('\n')}
 

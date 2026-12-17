@@ -27,8 +27,19 @@ export const identity = {
     "oss": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
     "medium": "https://medium.com/@ashwinupadhyay",
     "hashnode": "https://hashnode.com/@wtfashwin",
-    "paper": "https://www.tijer.org/paper/TIJER2505180"
+    "paper": "https://www.tijer.org/paper/TIJER2505180",
+    "x": "https://x.com/wtfashwin",
+    "huggingface": "https://huggingface.co/wtfashwin"
   },
+  // Search results and link previews. Keep the description under 155 characters.
+  "page": {
+    "title": "Ashwin Upadhyay · AI & Backend Engineer · RAG, PII, Data Pipelines",
+    "description": "AI and backend engineer in Pune, India. I build PII detection, RAG and data pipelines with Python, FastAPI, Airflow and Azure. 16 merged open-source PRs."
+  },
+  "knowsAbout": [
+    "PII detection", "Retrieval-augmented generation", "Data pipelines", "Backend engineering",
+    "Python", "FastAPI", "Apache Airflow", "Microsoft Azure", "Open-source software"
+  ],
   "bio": "I build AI applications and the backend systems behind them: retrieval, secure APIs, data models, and reliable workflows."
 }
 
@@ -565,14 +576,6 @@ export const achievements = [
 // Real PRs/issues into notable AI, security, data & infra projects.
 export const openSource = [
   {
-    "repo": "PrefectHQ/prefect",
-    "num": "#22035",
-    "title": "Fix Azure blob result storage to overwrite on rewrite (#19411)",
-    "note": "Allow cached task results in Azure Blob Storage to be overwritten on reruns.",
-    "domain": "Reliable storage",
-    "url": "https://github.com/PrefectHQ/prefect/pull/22035"
-  },
-  {
     "repo": "dlt-hub/dlt",
     "num": "#4739",
     "title": "fix(destinations): stream parquet files to adbc_ingest to bound memory",
@@ -583,18 +586,42 @@ export const openSource = [
   {
     "repo": "dlt-hub/dlt",
     "num": "#3947",
-    "title": "fix(mssql): ingest parquet row-groups individually to bound ADBC driver   memory",
-    "note": "Load Parquet row groups individually to limit SQL Server ingestion memory.",
+    "title": "fix(mssql): ingest parquet row-groups individually to bound ADBC driver memory",
+    "note": "Load Parquet row groups individually to limit SQL Server ingestion memory. Replaced by #4739.",
     "domain": "Bounded memory",
     "url": "https://github.com/dlt-hub/dlt/pull/3947"
   },
   {
-    "repo": "VictoriaMetrics/VictoriaMetrics",
-    "num": "#10974",
-    "title": "app/vmselect/promql: stop integrate() from extrapolating past series end",
-    "note": "Stop integrate() from adding data beyond the end of a metric series.",
-    "domain": "Correct calculations",
-    "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974"
+    "repo": "rahilp/second-brain-cloudflare",
+    "num": "#389",
+    "title": "Reject writes to unjoined teams",
+    "note": "Reject writes that name a team outside the member's workspaces instead of falling back to another workspace. Credited in release 4.1.0.",
+    "domain": "Access control",
+    "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389"
+  },
+  {
+    "repo": "PrefectHQ/prefect",
+    "num": "#22035",
+    "title": "Fix Azure blob result storage to overwrite on rewrite (#19411)",
+    "note": "Allow cached task results in Azure Blob Storage to be overwritten on reruns.",
+    "domain": "Reliable storage",
+    "url": "https://github.com/PrefectHQ/prefect/pull/22035"
+  },
+  {
+    "repo": "langfuse/langfuse-python",
+    "num": "#1664",
+    "title": "fix(deps): support wrapt 2.x (closes #1561)",
+    "note": "Allow wrapt 2.x so the SDK installs on GCP Cloud Composer.",
+    "domain": "Compatibility",
+    "url": "https://github.com/langfuse/langfuse-python/pull/1664"
+  },
+  {
+    "repo": "unslothai/unsloth",
+    "num": "#5651",
+    "title": "studio/chat: hide non-matching threads in chat search (#5572)",
+    "note": "Hide chat threads that do not match the search.",
+    "domain": "Search",
+    "url": "https://github.com/unslothai/unsloth/pull/5651"
   },
   {
     "repo": "unslothai/unsloth",
@@ -605,29 +632,93 @@ export const openSource = [
     "url": "https://github.com/unslothai/unsloth/pull/5551"
   },
   {
-    "repo": "langfuse/langfuse-python",
-    "num": "#1664",
-    "title": "fix(deps): support wrapt 2.x (closes #1561)",
-    "note": "Support installation with wrapt 2.x.",
-    "domain": "Compatibility",
-    "url": "https://github.com/langfuse/langfuse-python/pull/1664"
+    "repo": "unslothai/unsloth",
+    "num": "#5524",
+    "title": "studio/openai: align chat completions docstring with stream=false default (closes #5047)",
+    "note": "Correct the documented default for streaming in chat completions.",
+    "domain": "Documentation",
+    "url": "https://github.com/unslothai/unsloth/pull/5524"
+  },
+  {
+    "repo": "VictoriaMetrics/VictoriaMetrics",
+    "num": "#10974",
+    "title": "app/vmselect/promql: stop integrate() from extrapolating past series end",
+    "note": "Stop integrate() from adding data beyond the end of a metric series.",
+    "domain": "Correct calculations",
+    "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974"
   },
   {
     "repo": "TracecatHQ/tracecat",
     "num": "#2715",
     "title": "feat(elastic_security): add _source field filter to list_detection_signals",
-    "note": "Request only the Elastic alert fields a workflow needs.",
+    "note": "Request only the Elastic Security alert fields a workflow needs.",
     "domain": "Security workflows",
     "url": "https://github.com/TracecatHQ/tracecat/pull/2715"
   },
   {
     "repo": "ParisNeo/lollms-webui",
+    "num": "#688",
+    "title": "security: disable code execution by default in shipped config",
+    "note": "Turn code execution off by default.",
+    "domain": "Safer defaults",
+    "url": "https://github.com/ParisNeo/lollms-webui/pull/688"
+  },
+  {
+    "repo": "ParisNeo/lollms-webui",
     "num": "#690",
     "title": "security: harden sanitize_path regex against #641 traversal class + regression tests",
-    "note": "Clarify path sanitization and add traversal regression tests.",
+    "note": "Harden the path-traversal regex and add regression tests.",
     "domain": "Path safety",
     "url": "https://github.com/ParisNeo/lollms-webui/pull/690"
   }
+]
+
+// One card per project in the Open source section. Each `prs` entry must also
+// be in openSource above, which feeds the text and JSON exports.
+// Keep result + how under 40 words, result first.
+export const openSourceProjects = [
+  {
+    org: 'dlt-hub', name: 'dlt',
+    result: 'Cut peak SQL Server load memory on 6M rows from 1,612 MB to ~300 MB.',
+    how: 'Parquet streams to ADBC in batches instead of being decoded whole. Postgres fell from 1,614 MB to ~313 MB. Load time unchanged.',
+    tags: ['Python', 'PyArrow', 'ADBC', 'Parquet'],
+    prs: ['#4739', '#3947'],
+  },
+  {
+    org: 'rahilp', name: 'Second Brain',
+    result: 'Writes to a team outside your workspaces are now rejected.',
+    how: 'Before, they could fall back to another workspace. Credited in release 4.1.0 of this ~900-star MCP memory layer.',
+    tags: ['TypeScript', 'MCP', 'Cloudflare Workers'],
+    prs: ['#389'],
+  },
+  {
+    org: 'PrefectHQ', name: 'Prefect',
+    result: 'Refreshing a cached result in Azure Blob Storage no longer crashes.',
+    how: 'Result storage raised ResourceExistsError on refresh. It now overwrites the old result.',
+    tags: ['Python', 'Azure Blob Storage'],
+    prs: ['#22035'],
+  },
+  {
+    org: 'langfuse', name: 'Langfuse',
+    result: 'The Python SDK now installs on GCP Cloud Composer.',
+    how: 'Allowed wrapt 2.x after confirming that OpenTelemetry had lifted its version cap upstream.',
+    tags: ['Python', 'OpenTelemetry', 'GCP'],
+    prs: ['#1664'],
+  },
+  {
+    org: 'unslothai', name: 'Unsloth Studio',
+    result: 'Chat search hides threads that don’t match, and Send no longer gets stuck.',
+    how: 'The Send bug followed CJK keyboard input in Chrome on WSL. Also merged: a docs fix.',
+    tags: ['TypeScript', 'Chat UI'],
+    prs: ['#5651', '#5551', '#5524'],
+  },
+  {
+    org: 'VictoriaMetrics', name: 'VictoriaMetrics',
+    result: 'PromQL integrate() no longer over-counts after a series ends.',
+    how: 'It stops at the end of the data instead of extrapolating past it.',
+    tags: ['Go', 'PromQL'],
+    prs: ['#10974'],
+  },
 ]
 
 // ── Skills (used in Capabilities scene chips) ───────────────────────────────
@@ -712,7 +803,7 @@ export const scenes = {
   "proof": {
     "kicker": "Open source & achievements",
     "h": "Open-source contributions",
-    "sub": "12 merged PRs across seven projects, covering memory use, calculation correctness, safer defaults, and compatibility."
+    "sub": "16 merged PRs to external repositories, covering memory use, calculation correctness, safer defaults, and compatibility."
   },
   "contact": {
     "kicker": "Contact",
