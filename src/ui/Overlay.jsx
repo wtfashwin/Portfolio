@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { identity, experience, openSource, openSourceProjects, credentialGroups, principles, skills } from '../data.js'
+import { identity, experience, openSource, openSourceProjects, mergedRecord, credentialGroups, principles, skills } from '../data.js'
 import EngineeringNotebook from './EngineeringNotebook.jsx'
 import FraudVisual from './FraudVisual.jsx'
 import ProjectExplorer from './ProjectExplorer.jsx'
@@ -11,6 +11,7 @@ import RunnableExamples from './RunnableExamples.jsx'
 import QLearning from './QLearning.jsx'
 
 const { links } = identity
+const caseStudyUrl = openSourceProjects.find(project => project.caseStudy).caseStudy
 const External = ({ href, children, className = '' }) => <a className={className} href={href} target="_blank" rel="noreferrer">{children}<span className="external-arrow" aria-hidden="true">↗</span></a>
 
 const findPr = (org, num) => openSource.find(pr => pr.repo.startsWith(org + '/') && pr.num === num)
@@ -32,11 +33,11 @@ function Hero() {
   return (
     <section id="hero" className="hero page-width" aria-labelledby="hero-title">
       <div className="hero-intro">
-        <p className="hero-role">AI and backend engineer · Python, FastAPI, Airflow, Azure</p>
-        <h1 id="hero-title">I build PII detection, RAG<br />and the data pipelines behind them.</h1>
+        <p className="hero-role">Python, FastAPI, PostgreSQL · Open-source contributor to dlt, Prefect and VictoriaMetrics</p>
+        <h1 id="hero-title">Ashwin Upadhyay<br /><span className="hero-title-role">{identity.role}</span></h1>
         <div className="hero-bottom">
-          <p>Founding AI engineer at Sylox. 16 pull requests merged<br className="desktop-break" /> into dlt, Prefect, Langfuse, and other open-source projects.</p>
-          <div className="hero-actions"><a href="#proof" className="button button-light">See open-source work <span aria-hidden="true">↓</span></a><External href={links.github} className="text-link">GitHub</External></div>
+          <p>{identity.bio}</p>
+          <div className="hero-actions"><a href={caseStudyUrl} className="button button-light">Read my dlt case study</a><a href="./resume/backend/" className="text-link">View backend resume</a><a href="#contact" className="text-link">Contact me</a></div>
         </div>
       </div>
       <div className="hero-workspace">
@@ -96,17 +97,17 @@ function Proof() {
   return (
     <section id="proof" className="section page-width" aria-labelledby="proof-title">
       <div className="section-intro"><h2 id="proof-title">Open source</h2><p>Fixes merged into projects I don’t own. Each link opens the pull request and its review.</p></div>
-      <div className="proof-summary"><p><strong>16 merged pull requests</strong><span>to external repositories</span></p><External href={links.oss} className="text-link">The complete record</External></div>
+      <div className="proof-summary"><p><strong>{mergedRecord.total} merged pull requests</strong><span>to {mergedRecord.repositories} repositories I don’t own</span></p><a href="./open-source/" className="text-link">The complete record</a></div>
       <div className="oss-grid">{openSourceProjects.map(project => <article className="oss-card" key={project.name}>
         <p className="oss-org">{project.org} / {project.name}</p>
         <h3>{project.result}</h3>
         <p className="oss-how">{project.how}</p>
         <ul className="oss-tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-        <div className="oss-links">{project.prs.map(num => { const pr = findPr(project.org, num); return <External key={num} href={pr.url} className="text-link accent-link"><MergeSymbol />PR {num}</External> })}</div>
+        <div className="oss-links">{project.prs.map(num => { const pr = findPr(project.org, num); return <External key={num} href={pr.url} className="text-link accent-link"><MergeSymbol />PR {num}</External> })}{project.caseStudy && <a href={project.caseStudy} className="text-link accent-link">Read the case study</a>}</div>
       </article>)}</div>
       <h3 className="oss-more">Also merged</h3>
       <div className="contribution-list">{otherContributions.map(item => <External key={item.url} href={item.url} className="contribution"><span className="contribution-project"><MergeSymbol /><strong>{item.repo.split('/').pop()}</strong><span className="pr-number">{item.num}</span></span><span className="contribution-note">{item.note}</span><span className="merged-label">Merged</span></External>)}</div>
-      <p className="record-note">Merge status as of December 17, 2026.</p>
+      <p className="record-note">Merge status checked on <time dateTime={mergedRecord.checkedAt}>{mergedRecord.checkedAt}</time>. These are contributions, not employment.</p>
     </section>
   )
 }
@@ -135,7 +136,7 @@ function Credentials() {
 }
 
 function About() {
-  return <section id="about" className="section page-width about-section" aria-labelledby="about-title"><div className="about-intro"><p className="section-label">Ashwin Upadhyay</p><h2 id="about-title">About me</h2><p>I build AI applications and the backend systems behind them. Day to day that means retrieval, APIs, data models, interfaces, and tests.</p><p>Based in Pune, India. B.E. Information Technology, SPPU, 8.53 CGPA.</p><External href={links.linkedin} className="text-link accent-link">Connect on LinkedIn</External></div><div className="experience-list"><p className="section-label">Professional experience</p>{experience.filter(x => !x.url).map((x) => <article key={x.org}><div><h3>{x.org}</h3><span>{x.when}</span></div><h4>{x.role}</h4><p>{x.flagship}</p><ul>{x.points.map(p => <li key={p}>{p}</li>)}</ul></article>)}</div></section>
+  return <section id="about" className="section page-width about-section" aria-labelledby="about-title"><div className="about-intro"><p className="section-label">Ashwin Upadhyay</p><h2 id="about-title">About me</h2><p>I build backend services and the AI features that depend on them. Day to day that means APIs, data models, background jobs, retrieval and tests.</p><p>Based in Pune, India. B.E. Information Technology, SPPU, 8.53 CGPA.</p><p><a href="./resume/backend/" className="text-link accent-link">View backend resume</a></p><External href={links.linkedin} className="text-link accent-link">Connect on LinkedIn</External></div><div className="experience-list"><p className="section-label">Professional experience</p>{experience.filter(x => !x.url).map((x) => <article key={x.org}><div><h3>{x.org}</h3><span>{x.when}</span></div>{x.role && <h4>{x.role}</h4>}<p>{x.flagship}</p><ul>{x.points.map(p => <li key={p}>{p}</li>)}</ul></article>)}</div></section>
 }
 
 function Contact() {
@@ -158,5 +159,5 @@ export default function Overlay() {
     window.addEventListener('hashchange', revealHash)
     return () => window.removeEventListener('hashchange', revealHash)
   }, [])
-  return <><main id="main" tabIndex={-1}><Hero /><Proof /><Work /><QLearning /><Practice /><Credentials /><About /><ConnectProfiles /></main><Contact /></>
+  return <><main id="main" tabIndex={-1}><Hero /><Proof /><About /><Work /><Practice /><QLearning /><Credentials /><ConnectProfiles /></main><Contact /></>
 }

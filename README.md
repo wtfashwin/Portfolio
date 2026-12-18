@@ -1,6 +1,6 @@
 # Ashwin Upadhyay — Portfolio
 
-A portfolio for AI systems and backend engineering, with source-linked projects, upstream contributions, professional experience, and dated credential records.
+A portfolio for backend and applied AI engineering, with source-linked projects, upstream contributions, professional experience, and dated credential records.
 
 [View the portfolio](https://wtfashwin.github.io/Portfolio/)
 
@@ -9,6 +9,7 @@ A portfolio for AI systems and backend engineering, with source-linked projects,
 - Presents public projects, accepted upstream changes, profiles, and technical writing.
 - Uses React for the interface and background visuals.
 - Pre-renders the React application so work and contact links are present in the initial HTML.
+- Publishes standalone pages that need no JavaScript: the [dlt #4739 case study](https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/), the [merged pull request record](https://wtfashwin.github.io/Portfolio/open-source/) and a [backend resume](https://wtfashwin.github.io/Portfolio/resume/backend/).
 - Generates `profile.json`, its `portfolio.json` alias, `portfolio.md`, and `llms.txt` for readers and crawlers.
 - Includes an engineering notebook and project diagrams that explain the work.
 
@@ -38,7 +39,10 @@ The build generates the public exports, builds with Vite, pre-renders the applic
 
 ## Content and source guide
 
-- `src/data.js` — identity, experience, projects, and contribution records.
+- `src/data.js` — identity, experience, and projects. The employer title is left out of every page while `role` is `null`.
+- `src/contributions.json` — every merged pull request outside this account. Counts on the site and in the exports come from this list. GitHub search can miss records, so check with the GraphQL `user.pullRequests` query.
+- `docs/claims.json` — sourced wording, with scope and check date. A test fails if a page drops or changes the wording.
+- `scripts/pages.mjs` and `public/pages.css` — the standalone pages. Update a page’s `updated` date only when its content changes; the sitemap uses it.
 - `src/platforms.json` — public profiles and writing links.
 - `src/kaggle-evidence.json` — dated Kaggle evidence.
 - `src/ui/` — interface and visual components.
@@ -63,7 +67,9 @@ Update public claims against their linked sources and retain the original eviden
 
 Credential and platform records are dated snapshots. Automatic activity feeds are excluded. The earlier scroll-theme utilities remain in source but are not mounted by the current fixed-palette design.
 
-Crawler rules need an origin-level `/robots.txt` to govern crawling. A file at `/Portfolio/robots.txt` is informational for this project path.
+Crawler rules need an origin-level `/robots.txt` to govern crawling. A file at `/Portfolio/robots.txt` is informational for this project path. The effective file is in the `wtfashwin.github.io` repository. On 2026-12-17 it returned 200, allowed all paths and listed this sitemap.
+
+`social-card.png` and `case-study-dlt.png` are 1200 by 630 renders of the generated SVG files. Render them again when the SVG text changes.
 
 ## License and attribution
 

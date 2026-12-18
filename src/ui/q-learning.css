@@ -75,3 +75,4 @@
   .ql-copy p { font-size: 15px; }
   .ql-formula { font-size: 16px; }
 }
+.ql-strip dd a { text-decoration: underline; text-underline-offset: .18em; }

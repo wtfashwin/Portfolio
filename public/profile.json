@@ -1,13 +1,13 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2026-12-17T05:48:27.229Z",
+  "schemaVersion": 3,
+  "generatedAt": "2026-12-18T07:32:54.727Z",
   "canonicalUrl": "https://wtfashwin.github.io/Portfolio/",
   "identity": {
     "name": "Ashwin Upadhyay",
-    "role": "AI Systems & Backend Engineer",
+    "role": "Backend & Applied AI Engineer",
     "location": "Pune, India",
     "email": "ashwinupadhyay09@gmail.com",
-    "bio": "I build AI applications and the backend systems behind them: retrieval, secure APIs, data models, and reliable workflows.",
+    "bio": "I build reliable Python APIs, data pipelines and secure AI workflows. My open-source work addresses memory usage, query correctness and failure recovery.",
     "links": {
       "github": "https://github.com/wtfashwin",
       "linkedin": "https://www.linkedin.com/in/upadhyayashwin/",
@@ -17,7 +17,7 @@
       "geeksforgeeks": "https://www.geeksforgeeks.org/profile/wtfashwin",
       "credly": "https://www.credly.com/users/ashwin-upadhyay.d80bc5d2/badges/credly",
       "achievements": "https://github.com/wtfashwin/wtfashwin/blob/main/ACHIEVEMENTS.md",
-      "oss": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
+      "oss": "https://wtfashwin.github.io/Portfolio/open-source/",
       "medium": "https://medium.com/@ashwinupadhyay",
       "hashnode": "https://hashnode.com/@wtfashwin",
       "paper": "https://www.tijer.org/paper/TIJER2505180",
@@ -25,16 +25,17 @@
       "huggingface": "https://huggingface.co/wtfashwin"
     },
     "page": {
-      "title": "Ashwin Upadhyay · AI & Backend Engineer · RAG, PII, Data Pipelines",
-      "description": "AI and backend engineer in Pune, India. I build PII detection, RAG and data pipelines with Python, FastAPI, Airflow and Azure. 16 merged open-source PRs."
+      "title": "Ashwin Upadhyay · Backend & Applied AI Engineer · Python, FastAPI",
+      "description": "Backend and applied AI engineer in Pune, India. Python APIs, data pipelines and secure AI workflows. Merged fixes in dlt, Prefect and VictoriaMetrics."
     },
     "knowsAbout": [
-      "PII detection",
-      "Retrieval-augmented generation",
-      "Data pipelines",
       "Backend engineering",
+      "Data pipelines",
+      "Retrieval-augmented generation",
+      "PII detection",
       "Python",
       "FastAPI",
+      "PostgreSQL",
       "Apache Airflow",
       "Microsoft Azure",
       "Open-source software"
@@ -50,20 +51,22 @@
   },
   "professionalExperience": [
     {
-      "role": "Founding AI Engineer",
       "organization": "Sylox",
       "period": "Feb 2026 to Present",
-      "focus": "Data privacy and AI backend platforms",
+      "focus": "Backend and applied AI work on a data privacy platform",
       "summary": [
-        "Owned IRIS feature delivery across FastAPI, React/TypeScript, and PostgreSQL, from requirements through review and release.",
-        "Rebuilt sensitive-data classification and repaired tests, migrations, and authentication failures.",
-        "Built secure integrations and provider-agnostic AI verification services; proposed customer-hosted scanning architecture."
+        "Built Microsoft 365 and Google Workspace integrations with encrypted credentials, API authorization and rate limits per tenant.",
+        "Implemented verification services with FastAPI, Celery and Redis, with role-based access, audit logs and PostgreSQL-backed tests.",
+        "Combined pattern matching, named entity recognition and checksum validation to identify sensitive data, with LLM-assisted review and human corrections.",
+        "Designed job dispatch with persistent status, duplicate prevention, retries and cancellation across worker queues.",
+        "Repaired failing tests, token refresh and fresh-database migrations, and added CI checks that fail closed."
       ],
       "technologies": [
         "FastAPI",
         "PostgreSQL",
-        "React",
-        "Data privacy"
+        "Celery",
+        "Redis",
+        "React"
       ],
       "evidenceType": "supplied professional summary"
     },
@@ -259,66 +262,190 @@
       }
     }
   ],
+  "caseStudies": [
+    {
+      "title": "Why a Python generator still loaded the whole Parquet file",
+      "url": "https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/",
+      "publishedAt": "2026-12-17",
+      "pullRequest": "https://github.com/dlt-hub/dlt/pull/4739"
+    }
+  ],
+  "resumeUrl": "https://wtfashwin.github.io/Portfolio/resume/backend/",
+  "workObservations": [
+    {
+      "observation": "Measured peak memory before and after a fix, and reported load time as unchanged.",
+      "state": "reported-measurement",
+      "stateMeaning": "A measurement posted in the linked source. Not rerun for this site.",
+      "checkedAt": "2026-12-18",
+      "evidence": [
+        {
+          "source": "https://github.com/dlt-hub/dlt/issues/4713",
+          "wording": "In my PostgreSQL test with 6 million rows, peak memory fell from 1,614 MB to about 313 MB.",
+          "page": "https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/"
+        }
+      ]
+    },
+    {
+      "observation": "Corrected an earlier assumption in public after measuring, and traced the shared cause.",
+      "state": "reported-measurement",
+      "stateMeaning": "A measurement posted in the linked source. Not rerun for this site.",
+      "checkedAt": "2026-12-18",
+      "evidence": [
+        {
+          "source": "https://github.com/dlt-hub/dlt/issues/4713",
+          "wording": "Both were wrong.",
+          "page": "https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/"
+        }
+      ]
+    },
+    {
+      "observation": "Shipped fixes with regression tests.",
+      "state": "merged",
+      "stateMeaning": "Accepted upstream and readable in the linked source.",
+      "checkedAt": "2026-12-18",
+      "evidence": [
+        {
+          "source": "https://github.com/PrefectHQ/prefect/pull/22035",
+          "wording": "Added a regression test that writes twice to the same key.",
+          "page": "https://wtfashwin.github.io/Portfolio/resume/backend/"
+        },
+        {
+          "source": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974",
+          "wording": "Added regression coverage for queries after a series ends.",
+          "page": "https://wtfashwin.github.io/Portfolio/resume/backend/"
+        },
+        {
+          "source": "https://github.com/ParisNeo/lollms-webui/pull/690",
+          "wording": "with the same matching behaviour, and add 80 regression cases.",
+          "page": "https://wtfashwin.github.io/Portfolio/open-source/"
+        }
+      ]
+    },
+    {
+      "observation": "States what tests and measurements do not show.",
+      "state": "merged",
+      "stateMeaning": "Accepted upstream and readable in the linked source.",
+      "checkedAt": "2026-12-18",
+      "evidence": [
+        {
+          "source": "https://github.com/dlt-hub/dlt/pull/4739",
+          "wording": "They do not measure memory.",
+          "page": "https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/"
+        }
+      ]
+    },
+    {
+      "observation": "Separates own work from maintainers’ work when describing a merged change.",
+      "state": "merged",
+      "stateMeaning": "Accepted upstream and readable in the linked source.",
+      "checkedAt": "2026-12-18",
+      "evidence": [
+        {
+          "source": "https://github.com/dlt-hub/dlt/pull/4739",
+          "wording": "invited the pull request for #4739",
+          "page": "https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/"
+        }
+      ]
+    }
+  ],
   "upstreamContributions": {
     "checkedAt": "2026-12-17",
-    "mergedTotal": 16,
+    "method": "GitHub GraphQL user.pullRequests(states: MERGED) for wtfashwin, excluding repositories owned by wtfashwin. Each record was then read from the pull request API.",
+    "mergedTotal": 17,
+    "repositoryCount": 10,
     "selectedCount": 12,
-    "scope": "16 merged pull requests by wtfashwin to external repositories. The selected records below are a subset; each was checked as merged on GitHub on this date. Accepted changes do not imply endorsement or measured production impact.",
-    "fullRecordUrl": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
-    "selected": [
+    "scope": "Merged pull requests by wtfashwin to repositories owned by other people. These are contributions, not employment. Accepted changes do not imply endorsement or measured production impact.",
+    "fullRecordUrl": "https://wtfashwin.github.io/Portfolio/open-source/",
+    "records": [
       {
         "repository": "dlt-hub/dlt",
         "pullRequest": "#4739",
         "title": "fix(destinations): stream parquet files to adbc_ingest to bound memory",
-        "summary": "Stream Parquet batches into ADBC loads so memory stays flat whatever the row-group layout.",
+        "summary": "Stream Parquet batches into one ADBC ingest call instead of decoding the whole file first.",
         "area": "Bounded memory",
         "url": "https://github.com/dlt-hub/dlt/pull/4739",
         "author": "wtfashwin",
         "status": "merged",
+        "mergedAt": "2026-12-10T13:53:33Z",
+        "selected": true,
         "checkedAt": "2026-12-17"
       },
       {
         "repository": "dlt-hub/dlt",
         "pullRequest": "#3947",
         "title": "fix(mssql): ingest parquet row-groups individually to bound ADBC driver memory",
-        "summary": "Load Parquet row groups individually to limit SQL Server ingestion memory. Replaced by #4739.",
+        "summary": "Load Parquet row groups one at a time for SQL Server. Replaced by #4739.",
         "area": "Bounded memory",
         "url": "https://github.com/dlt-hub/dlt/pull/3947",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-12-17"
-      },
-      {
-        "repository": "rahilp/second-brain-cloudflare",
-        "pullRequest": "#389",
-        "title": "Reject writes to unjoined teams",
-        "summary": "Reject writes that name a team outside the member's workspaces instead of falling back to another workspace. Credited in release 4.1.0.",
-        "area": "Access control",
-        "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389",
-        "author": "wtfashwin",
-        "status": "merged",
+        "mergedAt": "2026-05-29T08:20:53Z",
+        "selected": true,
         "checkedAt": "2026-12-17"
       },
       {
         "repository": "PrefectHQ/prefect",
         "pullRequest": "#22035",
         "title": "Fix Azure blob result storage to overwrite on rewrite (#19411)",
-        "summary": "Allow cached task results in Azure Blob Storage to be overwritten on reruns.",
+        "summary": "Let a refreshed task result overwrite the existing Azure blob, with a regression test that writes the same key twice.",
         "area": "Reliable storage",
         "url": "https://github.com/PrefectHQ/prefect/pull/22035",
         "author": "wtfashwin",
         "status": "merged",
+        "mergedAt": "2026-05-20T17:45:45Z",
+        "selected": true,
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "VictoriaMetrics/VictoriaMetrics",
+        "pullRequest": "#10974",
+        "title": "app/vmselect/promql: stop integrate() from extrapolating past series end",
+        "summary": "Stop integrate() from adding area beyond the last observation of a series that has ended.",
+        "area": "Correct calculations",
+        "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974",
+        "author": "wtfashwin",
+        "status": "merged",
+        "mergedAt": "2026-06-01T12:34:43Z",
+        "selected": true,
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "rahilp/second-brain-cloudflare",
+        "pullRequest": "#389",
+        "title": "Reject writes to unjoined teams",
+        "summary": "Reject writes that name a team the member has not joined instead of falling back to another workspace. Named in the project's 4.0.2 changelog.",
+        "area": "Access control",
+        "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389",
+        "author": "wtfashwin",
+        "status": "merged",
+        "mergedAt": "2026-10-30T01:12:14Z",
+        "selected": true,
         "checkedAt": "2026-12-17"
       },
       {
         "repository": "langfuse/langfuse-python",
         "pullRequest": "#1664",
         "title": "fix(deps): support wrapt 2.x (closes #1561)",
-        "summary": "Allow wrapt 2.x so the SDK installs on GCP Cloud Composer.",
+        "summary": "Allow wrapt 2.x so the SDK installs where it is already pinned, such as GCP Cloud Composer.",
         "area": "Compatibility",
         "url": "https://github.com/langfuse/langfuse-python/pull/1664",
         "author": "wtfashwin",
         "status": "merged",
+        "mergedAt": "2026-06-15T11:35:48Z",
+        "selected": true,
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "TracecatHQ/tracecat",
+        "pullRequest": "#2715",
+        "title": "feat(elastic_security): add _source field filter to list_detection_signals",
+        "summary": "Add an optional source-field filter so a workflow can request only the Elastic Security alert fields it needs.",
+        "area": "Security workflows",
+        "url": "https://github.com/TracecatHQ/tracecat/pull/2715",
+        "author": "wtfashwin",
+        "status": "merged",
+        "mergedAt": "2026-06-12T19:02:09Z",
+        "selected": true,
         "checkedAt": "2026-12-17"
       },
       {
@@ -330,72 +457,125 @@
         "url": "https://github.com/unslothai/unsloth/pull/5651",
         "author": "wtfashwin",
         "status": "merged",
+        "mergedAt": "2026-06-03T12:04:01Z",
+        "selected": true,
         "checkedAt": "2026-12-17"
       },
       {
         "repository": "unslothai/unsloth",
         "pullRequest": "#5551",
         "title": "studio/chat: release stuck IME flag when compositionend never fires",
-        "summary": "Release a stuck IME typing state so users can send their messages.",
+        "summary": "Re-enable Send when the browser never reports the end of IME text input.",
         "area": "Input handling",
         "url": "https://github.com/unslothai/unsloth/pull/5551",
         "author": "wtfashwin",
         "status": "merged",
+        "mergedAt": "2026-05-18T13:30:38Z",
+        "selected": true,
         "checkedAt": "2026-12-17"
       },
       {
         "repository": "unslothai/unsloth",
         "pullRequest": "#5524",
         "title": "studio/openai: align chat completions docstring with stream=false default (closes #5047)",
-        "summary": "Correct the documented default for streaming in chat completions.",
+        "summary": "Correct the documented streaming default for chat completions.",
         "area": "Documentation",
         "url": "https://github.com/unslothai/unsloth/pull/5524",
         "author": "wtfashwin",
         "status": "merged",
-        "checkedAt": "2026-12-17"
-      },
-      {
-        "repository": "VictoriaMetrics/VictoriaMetrics",
-        "pullRequest": "#10974",
-        "title": "app/vmselect/promql: stop integrate() from extrapolating past series end",
-        "summary": "Stop integrate() from adding data beyond the end of a metric series.",
-        "area": "Correct calculations",
-        "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974",
-        "author": "wtfashwin",
-        "status": "merged",
-        "checkedAt": "2026-12-17"
-      },
-      {
-        "repository": "TracecatHQ/tracecat",
-        "pullRequest": "#2715",
-        "title": "feat(elastic_security): add _source field filter to list_detection_signals",
-        "summary": "Request only the Elastic Security alert fields a workflow needs.",
-        "area": "Security workflows",
-        "url": "https://github.com/TracecatHQ/tracecat/pull/2715",
-        "author": "wtfashwin",
-        "status": "merged",
+        "mergedAt": "2026-05-17T21:19:50Z",
+        "selected": true,
         "checkedAt": "2026-12-17"
       },
       {
         "repository": "ParisNeo/lollms-webui",
         "pullRequest": "#688",
         "title": "security: disable code execution by default in shipped config",
-        "summary": "Turn code execution off by default.",
+        "summary": "Ship with code execution turned off by default.",
         "area": "Safer defaults",
         "url": "https://github.com/ParisNeo/lollms-webui/pull/688",
         "author": "wtfashwin",
         "status": "merged",
+        "mergedAt": "2026-08-13T09:07:50Z",
+        "selected": true,
         "checkedAt": "2026-12-17"
       },
       {
         "repository": "ParisNeo/lollms-webui",
         "pullRequest": "#690",
         "title": "security: harden sanitize_path regex against #641 traversal class + regression tests",
-        "summary": "Harden the path-traversal regex and add regression tests.",
-        "area": "Path safety",
+        "summary": "Rewrite a path-check regex so its limit is easier to read, with the same matching behaviour, and add 80 regression cases.",
+        "area": "Regression tests",
         "url": "https://github.com/ParisNeo/lollms-webui/pull/690",
         "author": "wtfashwin",
         "status": "merged",
+        "mergedAt": "2026-08-13T09:10:26Z",
+        "selected": true,
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "ParisNeo/lollms-webui",
+        "pullRequest": "#689",
+        "title": "docs: fix unfilled placeholders in CONTRIBUTING.md",
+        "summary": "Fill in leftover placeholders in the contributing guide.",
+        "area": "Documentation",
+        "url": "https://github.com/ParisNeo/lollms-webui/pull/689",
+        "author": "wtfashwin",
+        "status": "merged",
+        "mergedAt": "2026-08-13T09:08:40Z",
+        "selected": false,
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "talosprotocol/talos-sdk-py",
+        "pullRequest": "#3",
+        "title": "fix: accept unspaced SSE fields and skip empty data",
+        "summary": "Accept server-sent event fields without a space after the colon and skip empty data.",
+        "area": "Streaming",
+        "url": "https://github.com/talosprotocol/talos-sdk-py/pull/3",
+        "author": "wtfashwin",
+        "status": "merged",
+        "mergedAt": "2026-10-24T08:32:26Z",
+        "selected": false,
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "talosprotocol/talos-sdk-py",
+        "pullRequest": "#5",
+        "title": "ci: restore standalone SDK lint and test setup",
+        "summary": "Restore the standalone SDK lint and test setup.",
+        "area": "CI",
+        "url": "https://github.com/talosprotocol/talos-sdk-py/pull/5",
+        "author": "wtfashwin",
+        "status": "merged",
+        "mergedAt": "2026-10-24T08:30:22Z",
+        "selected": false,
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "Andyy0007/insta-collab-expensse-tracker",
+        "pullRequest": "#1",
+        "title": "fix: favicon 404, friendly auth/429 errors, and dead demo-row actions",
+        "summary": "Fix a missing favicon, unclear sign-in and rate-limit errors, and demo-row buttons that did nothing.",
+        "area": "Web app",
+        "url": "https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/1",
+        "author": "wtfashwin",
+        "status": "merged",
+        "mergedAt": "2026-10-15T03:17:53Z",
+        "selected": false,
+        "checkedAt": "2026-12-17"
+      },
+      {
+        "repository": "Andyy0007/insta-collab-expensse-tracker",
+        "pullRequest": "#2",
+        "title": "feat: CSV export, sortable table, and accessibility",
+        "summary": "Add CSV export, a sortable table and accessibility improvements.",
+        "area": "Web app",
+        "url": "https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/2",
+        "author": "wtfashwin",
+        "status": "merged",
+        "mergedAt": "2026-10-15T03:18:30Z",
+        "selected": false,
         "checkedAt": "2026-12-17"
       }
     ]

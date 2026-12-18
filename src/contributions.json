@@ -1,0 +1,193 @@
+{
+  "checkedAt": "2026-12-17",
+  "method": "GitHub GraphQL user.pullRequests(states: MERGED) for wtfashwin, excluding repositories owned by wtfashwin. Each record was then read from the pull request API.",
+  "records": [
+    {
+      "repository": "dlt-hub/dlt",
+      "number": 4739,
+      "title": "fix(destinations): stream parquet files to adbc_ingest to bound memory",
+      "author": "wtfashwin",
+      "mergedAt": "2026-12-10T13:53:33Z",
+      "url": "https://github.com/dlt-hub/dlt/pull/4739",
+      "area": "Bounded memory",
+      "note": "Stream Parquet batches into one ADBC ingest call instead of decoding the whole file first.",
+      "selected": true
+    },
+    {
+      "repository": "dlt-hub/dlt",
+      "number": 3947,
+      "title": "fix(mssql): ingest parquet row-groups individually to bound ADBC driver memory",
+      "author": "wtfashwin",
+      "mergedAt": "2026-05-29T08:20:53Z",
+      "url": "https://github.com/dlt-hub/dlt/pull/3947",
+      "area": "Bounded memory",
+      "note": "Load Parquet row groups one at a time for SQL Server. Replaced by #4739.",
+      "selected": true
+    },
+    {
+      "repository": "PrefectHQ/prefect",
+      "number": 22035,
+      "title": "Fix Azure blob result storage to overwrite on rewrite (#19411)",
+      "author": "wtfashwin",
+      "mergedAt": "2026-05-20T17:45:45Z",
+      "url": "https://github.com/PrefectHQ/prefect/pull/22035",
+      "area": "Reliable storage",
+      "note": "Let a refreshed task result overwrite the existing Azure blob, with a regression test that writes the same key twice.",
+      "selected": true
+    },
+    {
+      "repository": "VictoriaMetrics/VictoriaMetrics",
+      "number": 10974,
+      "title": "app/vmselect/promql: stop integrate() from extrapolating past series end",
+      "author": "wtfashwin",
+      "mergedAt": "2026-06-01T12:34:43Z",
+      "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974",
+      "area": "Correct calculations",
+      "note": "Stop integrate() from adding area beyond the last observation of a series that has ended.",
+      "selected": true
+    },
+    {
+      "repository": "rahilp/second-brain-cloudflare",
+      "number": 389,
+      "title": "Reject writes to unjoined teams",
+      "author": "wtfashwin",
+      "mergedAt": "2026-10-30T01:12:14Z",
+      "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389",
+      "area": "Access control",
+      "note": "Reject writes that name a team the member has not joined instead of falling back to another workspace. Named in the project's 4.0.2 changelog.",
+      "selected": true
+    },
+    {
+      "repository": "langfuse/langfuse-python",
+      "number": 1664,
+      "title": "fix(deps): support wrapt 2.x (closes #1561)",
+      "author": "wtfashwin",
+      "mergedAt": "2026-06-15T11:35:48Z",
+      "url": "https://github.com/langfuse/langfuse-python/pull/1664",
+      "area": "Compatibility",
+      "note": "Allow wrapt 2.x so the SDK installs where it is already pinned, such as GCP Cloud Composer.",
+      "selected": true
+    },
+    {
+      "repository": "TracecatHQ/tracecat",
+      "number": 2715,
+      "title": "feat(elastic_security): add _source field filter to list_detection_signals",
+      "author": "wtfashwin",
+      "mergedAt": "2026-06-12T19:02:09Z",
+      "url": "https://github.com/TracecatHQ/tracecat/pull/2715",
+      "area": "Security workflows",
+      "note": "Add an optional source-field filter so a workflow can request only the Elastic Security alert fields it needs.",
+      "selected": true
+    },
+    {
+      "repository": "unslothai/unsloth",
+      "number": 5651,
+      "title": "studio/chat: hide non-matching threads in chat search (#5572)",
+      "author": "wtfashwin",
+      "mergedAt": "2026-06-03T12:04:01Z",
+      "url": "https://github.com/unslothai/unsloth/pull/5651",
+      "area": "Search",
+      "note": "Hide chat threads that do not match the search.",
+      "selected": true
+    },
+    {
+      "repository": "unslothai/unsloth",
+      "number": 5551,
+      "title": "studio/chat: release stuck IME flag when compositionend never fires",
+      "author": "wtfashwin",
+      "mergedAt": "2026-05-18T13:30:38Z",
+      "url": "https://github.com/unslothai/unsloth/pull/5551",
+      "area": "Input handling",
+      "note": "Re-enable Send when the browser never reports the end of IME text input.",
+      "selected": true
+    },
+    {
+      "repository": "unslothai/unsloth",
+      "number": 5524,
+      "title": "studio/openai: align chat completions docstring with stream=false default (closes #5047)",
+      "author": "wtfashwin",
+      "mergedAt": "2026-05-17T21:19:50Z",
+      "url": "https://github.com/unslothai/unsloth/pull/5524",
+      "area": "Documentation",
+      "note": "Correct the documented streaming default for chat completions.",
+      "selected": true
+    },
+    {
+      "repository": "ParisNeo/lollms-webui",
+      "number": 688,
+      "title": "security: disable code execution by default in shipped config",
+      "author": "wtfashwin",
+      "mergedAt": "2026-08-13T09:07:50Z",
+      "url": "https://github.com/ParisNeo/lollms-webui/pull/688",
+      "area": "Safer defaults",
+      "note": "Ship with code execution turned off by default.",
+      "selected": true
+    },
+    {
+      "repository": "ParisNeo/lollms-webui",
+      "number": 690,
+      "title": "security: harden sanitize_path regex against #641 traversal class + regression tests",
+      "author": "wtfashwin",
+      "mergedAt": "2026-08-13T09:10:26Z",
+      "url": "https://github.com/ParisNeo/lollms-webui/pull/690",
+      "area": "Regression tests",
+      "note": "Rewrite a path-check regex so its limit is easier to read, with the same matching behaviour, and add 80 regression cases.",
+      "selected": true
+    },
+    {
+      "repository": "ParisNeo/lollms-webui",
+      "number": 689,
+      "title": "docs: fix unfilled placeholders in CONTRIBUTING.md",
+      "author": "wtfashwin",
+      "mergedAt": "2026-08-13T09:08:40Z",
+      "url": "https://github.com/ParisNeo/lollms-webui/pull/689",
+      "area": "Documentation",
+      "note": "Fill in leftover placeholders in the contributing guide.",
+      "selected": false
+    },
+    {
+      "repository": "talosprotocol/talos-sdk-py",
+      "number": 3,
+      "title": "fix: accept unspaced SSE fields and skip empty data",
+      "author": "wtfashwin",
+      "mergedAt": "2026-10-24T08:32:26Z",
+      "url": "https://github.com/talosprotocol/talos-sdk-py/pull/3",
+      "area": "Streaming",
+      "note": "Accept server-sent event fields without a space after the colon and skip empty data.",
+      "selected": false
+    },
+    {
+      "repository": "talosprotocol/talos-sdk-py",
+      "number": 5,
+      "title": "ci: restore standalone SDK lint and test setup",
+      "author": "wtfashwin",
+      "mergedAt": "2026-10-24T08:30:22Z",
+      "url": "https://github.com/talosprotocol/talos-sdk-py/pull/5",
+      "area": "CI",
+      "note": "Restore the standalone SDK lint and test setup.",
+      "selected": false
+    },
+    {
+      "repository": "Andyy0007/insta-collab-expensse-tracker",
+      "number": 1,
+      "title": "fix: favicon 404, friendly auth/429 errors, and dead demo-row actions",
+      "author": "wtfashwin",
+      "mergedAt": "2026-10-15T03:17:53Z",
+      "url": "https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/1",
+      "area": "Web app",
+      "note": "Fix a missing favicon, unclear sign-in and rate-limit errors, and demo-row buttons that did nothing.",
+      "selected": false
+    },
+    {
+      "repository": "Andyy0007/insta-collab-expensse-tracker",
+      "number": 2,
+      "title": "feat: CSV export, sortable table, and accessibility",
+      "author": "wtfashwin",
+      "mergedAt": "2026-10-15T03:18:30Z",
+      "url": "https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/2",
+      "area": "Web app",
+      "note": "Add CSV export, a sortable table and accessibility improvements.",
+      "selected": false
+    }
+  ]
+}

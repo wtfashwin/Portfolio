@@ -38,6 +38,7 @@ export default function CommandPalette() {
  },[open])
  useEffect(()=>{if(open)document.getElementById(`${listId}-option-${selected}`)?.scrollIntoView({block:'nearest'})},[open,selected,listId])
  const navigate=entry=>{
+  if(entry.href){window.location.assign(entry.href);return}
   dialog.current.close()
   setOpen(false)
   const target=document.getElementById(entry.target)

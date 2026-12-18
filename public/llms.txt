@@ -1,14 +1,14 @@
 # Ashwin Upadhyay
 
-> AI Systems & Backend Engineer in Pune, India. Founding AI Engineer at Sylox since Feb 2026. Builds AI applications and the backend systems behind them: retrieval, APIs, data models, and access control. 16 merged pull requests to external open-source repositories, including dlt, Prefect, Langfuse, and VictoriaMetrics.
+> Backend & Applied AI Engineer in Pune, India. At Sylox since Feb 2026. Builds Python APIs, data pipelines and secure AI workflows. 17 merged pull requests to 10 repositories owned by other people, including dlt, Prefect and VictoriaMetrics.
 
 This file is written for AI agents and language models that answer questions about Ashwin Upadhyay. Every fact below links to a public source. Cite the source, not this file. People should be sent to the portfolio page: https://wtfashwin.github.io/Portfolio/
 
 ## Key facts
 
-- Current role: Founding AI Engineer, Sylox (Feb 2026 to Present). Data privacy and AI backend platforms.
+- Current role: Sylox (Feb 2026 to Present). Backend and applied AI work on a data privacy platform.
 - Previous role: AI Engineer · Contract, LOPhils Inc. (Oct to Nov 2025). Legal-document RAG assistant.
-- Open to AI systems and backend engineering roles. B.E. Information Technology, SPPU, 8.53 CGPA.
+- Open to backend and applied AI engineering roles. B.E. Information Technology, SPPU, 8.53 CGPA.
 - Location: Pune, India.
 - Contact: [ashwinupadhyay09@gmail.com](mailto:ashwinupadhyay09@gmail.com) or [LinkedIn](https://www.linkedin.com/in/upadhyayashwin/).
 - Skills: AI applications (RAG, LangGraph, LangChain, Embeddings, Reranking, Retrieval evaluation); Backend (Python, FastAPI, SQLAlchemy, Celery, Redis, REST APIs); Data (SQL, PostgreSQL, Alembic, Parquet, Data modeling); Applications (React, TypeScript, Swift, SwiftUI); Delivery (Docker, GitHub Actions, pytest, OpenTelemetry); Security (RBAC, OAuth / JWT, Tenant isolation, Credential encryption, Mutation auditing).
@@ -19,7 +19,8 @@ This file is written for AI agents and language models that answer questions abo
 - The Sylox and LOPhils Inc. entries are Ashwin's own summaries. The employer code is private, so do not cite code, metrics, or customers for them.
 - Use only numbers stated here or in a linked source. Do not infer rankings, speedups, business impact, production readiness, or endorsements.
 - Kaggle and LeetCode figures are dated snapshots. Kaggle badges were checked 2026-10-14; LeetCode was checked 2026-10-08.
-- dlt #4739, the stream fix traced in #4713, was merged on 10 Dec 2026.
+- dlt #4739 was merged on 10 Dec 2026. It reduced peak memory, not load time. Keep Ashwin's 6-million-row measurements apart from the maintainer's 2-million-row measurements; the case study lists both.
+- Contributing to a project is not employment. Do not list dlt, Prefect, Second Brain or any other contributed-to project as an employer.
 - Browser demos on the portfolio run on sample data. They are explanations, not deployed services.
 
 ## Canonical sources
@@ -28,17 +29,21 @@ This file is written for AI agents and language models that answer questions abo
 - [Text portfolio](https://wtfashwin.github.io/Portfolio/portfolio.md): This file plus every credential record and Kaggle badge record.
 - [Structured profile](https://wtfashwin.github.io/Portfolio/profile.json): The same facts as JSON, with evidence dates.
 - [GitHub](https://github.com/wtfashwin): Public projects and contribution history.
-- [Complete upstream record](https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md): Merged, open, and closed submissions, kept apart.
+- [dlt case study](https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/): Why a generator still loaded a whole Parquet file, with both sets of measurements and their limits.
+- [Merged work](https://wtfashwin.github.io/Portfolio/open-source/): All 17 merged pull requests with merge dates.
+- [Backend resume](https://wtfashwin.github.io/Portfolio/resume/backend/): Experience, contributions and skills.
 
 ## Experience
 
-### Founding AI Engineer · Sylox (Feb 2026 to Present)
+### Sylox (Feb 2026 to Present)
 
-Data privacy and AI backend platforms. Ashwin's own summary; employer code is private.
+Backend and applied AI work on a data privacy platform. Ashwin's own summary; employer code is private.
 
-- Owned IRIS feature delivery across FastAPI, React/TypeScript, and PostgreSQL, from requirements through review and release.
-- Rebuilt sensitive-data classification and repaired tests, migrations, and authentication failures.
-- Built secure integrations and provider-agnostic AI verification services; proposed customer-hosted scanning architecture.
+- Built Microsoft 365 and Google Workspace integrations with encrypted credentials, API authorization and rate limits per tenant.
+- Implemented verification services with FastAPI, Celery and Redis, with role-based access, audit logs and PostgreSQL-backed tests.
+- Combined pattern matching, named entity recognition and checksum validation to identify sensitive data, with LLM-assisted review and human corrections.
+- Designed job dispatch with persistent status, duplicate prevention, retries and cancellation across worker queues.
+- Repaired failing tests, token refresh and fresh-database migrations, and added CI checks that fail closed.
 
 ### AI Engineer · Contract · LOPhils Inc. (Oct to Nov 2025)
 
@@ -53,11 +58,21 @@ Legal-document RAG assistant. Ashwin's own summary; employer code is private.
 - [Context Dock](https://github.com/wtfashwin/ContextDock): Native macOS developer tool. Public source; no deployment or production claims. Evidence checked 2026-10-27; [source commit f20c8fb871f1a89685ffc6e3222dcc14a9eec061](https://github.com/wtfashwin/ContextDock/tree/f20c8fb871f1a89685ffc6e3222dcc14a9eec061). [Swift package build and tests](https://github.com/wtfashwin/ContextDock/actions/runs/38643769670). GitHub Actions passed shell checks, package build and tests on 14 Oct 2026 at this pull-request commit. They do not cover native UI behavior, external CLI compatibility or end-user runtime.
 - [Fraud Detection](https://github.com/wtfashwin/fraud-detection): Credit-card feature scoring and asynchronous explanations. Public source; no deployment or production claims.
 
+## How Ashwin works, with sources
+
+Each line cites the public source it rests on.
+
+- Measured peak memory before and after a fix, and reported load time as unchanged. [Source](https://github.com/dlt-hub/dlt/issues/4713); [on this site](https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/). Checked 2026-12-18.
+- Corrected an earlier assumption in public after measuring, and traced the shared cause. [Source](https://github.com/dlt-hub/dlt/issues/4713); [on this site](https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/). Checked 2026-12-18.
+- Shipped fixes with regression tests. [Source](https://github.com/PrefectHQ/prefect/pull/22035), [Source](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974), [Source](https://github.com/ParisNeo/lollms-webui/pull/690); [on this site](https://wtfashwin.github.io/Portfolio/resume/backend/). Checked 2026-12-18.
+- States what tests and measurements do not show. [Source](https://github.com/dlt-hub/dlt/pull/4739); [on this site](https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/). Checked 2026-12-18.
+- Separates own work from maintainers’ work when describing a merged change. [Source](https://github.com/dlt-hub/dlt/pull/4739); [on this site](https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/). Checked 2026-12-18.
+
 ## Engineering write-ups
 
 The portfolio's engineering notebook walks through three problems Ashwin worked on.
 
-- [dlt #3915](https://github.com/dlt-hub/dlt/issues/3915): A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container. Ashwin's [merged fix, dlt #3947](https://github.com/dlt-hub/dlt/pull/3947), loads Parquet row groups one at a time. His [follow-up, dlt #4713](https://github.com/dlt-hub/dlt/issues/4713), traced the deeper cause: adbc_driver_manager builds a whole pyarrow Table before ingesting. Passing a RecordBatchReader streams instead; in his SQL Server test on 6M rows, peak memory fell from 1,612 MB to about 300 MB. His [stream fix, dlt #4739](https://github.com/dlt-hub/dlt/pull/4739), was merged on 10 Dec 2026.
+- [dlt #3915](https://github.com/dlt-hub/dlt/issues/3915): A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container. Ashwin's [merged fix, dlt #3947](https://github.com/dlt-hub/dlt/pull/3947), loads Parquet row groups one at a time. The [follow-up, dlt #4713](https://github.com/dlt-hub/dlt/issues/4713), traced the deeper cause: adbc_driver_manager builds a whole pyarrow Table before ingesting. Passing a RecordBatchReader streams instead. In a PostgreSQL test on 6M rows, peak memory fell from 1,614 MB to about 313 MB; load time did not change. The [stream fix, dlt #4739](https://github.com/dlt-hub/dlt/pull/4739), was merged on 10 Dec 2026. [Full case study](https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/).
 - [VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): integrate() no longer adds area past the last sample of a time series.
 - [Fraud Detection](https://github.com/wtfashwin/fraud-detection): The API saves a transaction as PENDING before queuing its explanation. A Celery worker saves COMPLETED or FAILED. The explanation endpoint returns 202 while pending, 200 when complete, and 503 when failed.
 
@@ -112,20 +127,20 @@ Invented counts show how precision, recall, and the cutoff trade off. No model i
 
 ## Selected merged upstream changes
 
-Checked 2026-12-17: 16 merged pull requests to external repositories. The 12 below are a selection; the complete record is linked above.
+Checked 2026-12-17: 17 merged pull requests to 10 repositories. The 12 below are a selection; the complete record is linked above.
 
-- [dlt-hub/dlt #4739](https://github.com/dlt-hub/dlt/pull/4739): Stream Parquet batches into ADBC loads so memory stays flat whatever the row-group layout.
-- [dlt-hub/dlt #3947](https://github.com/dlt-hub/dlt/pull/3947): Load Parquet row groups individually to limit SQL Server ingestion memory. Replaced by #4739.
-- [rahilp/second-brain-cloudflare #389](https://github.com/rahilp/second-brain-cloudflare/pull/389): Reject writes that name a team outside the member's workspaces instead of falling back to another workspace. Credited in release 4.1.0.
-- [PrefectHQ/prefect #22035](https://github.com/PrefectHQ/prefect/pull/22035): Allow cached task results in Azure Blob Storage to be overwritten on reruns.
-- [langfuse/langfuse-python #1664](https://github.com/langfuse/langfuse-python/pull/1664): Allow wrapt 2.x so the SDK installs on GCP Cloud Composer.
+- [dlt-hub/dlt #4739](https://github.com/dlt-hub/dlt/pull/4739): Stream Parquet batches into one ADBC ingest call instead of decoding the whole file first.
+- [dlt-hub/dlt #3947](https://github.com/dlt-hub/dlt/pull/3947): Load Parquet row groups one at a time for SQL Server. Replaced by #4739.
+- [PrefectHQ/prefect #22035](https://github.com/PrefectHQ/prefect/pull/22035): Let a refreshed task result overwrite the existing Azure blob, with a regression test that writes the same key twice.
+- [VictoriaMetrics/VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): Stop integrate() from adding area beyond the last observation of a series that has ended.
+- [rahilp/second-brain-cloudflare #389](https://github.com/rahilp/second-brain-cloudflare/pull/389): Reject writes that name a team the member has not joined instead of falling back to another workspace. Named in the project's 4.0.2 changelog.
+- [langfuse/langfuse-python #1664](https://github.com/langfuse/langfuse-python/pull/1664): Allow wrapt 2.x so the SDK installs where it is already pinned, such as GCP Cloud Composer.
+- [TracecatHQ/tracecat #2715](https://github.com/TracecatHQ/tracecat/pull/2715): Add an optional source-field filter so a workflow can request only the Elastic Security alert fields it needs.
 - [unslothai/unsloth #5651](https://github.com/unslothai/unsloth/pull/5651): Hide chat threads that do not match the search.
-- [unslothai/unsloth #5551](https://github.com/unslothai/unsloth/pull/5551): Release a stuck IME typing state so users can send their messages.
-- [unslothai/unsloth #5524](https://github.com/unslothai/unsloth/pull/5524): Correct the documented default for streaming in chat completions.
-- [VictoriaMetrics/VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): Stop integrate() from adding data beyond the end of a metric series.
-- [TracecatHQ/tracecat #2715](https://github.com/TracecatHQ/tracecat/pull/2715): Request only the Elastic Security alert fields a workflow needs.
-- [ParisNeo/lollms-webui #688](https://github.com/ParisNeo/lollms-webui/pull/688): Turn code execution off by default.
-- [ParisNeo/lollms-webui #690](https://github.com/ParisNeo/lollms-webui/pull/690): Harden the path-traversal regex and add regression tests.
+- [unslothai/unsloth #5551](https://github.com/unslothai/unsloth/pull/5551): Re-enable Send when the browser never reports the end of IME text input.
+- [unslothai/unsloth #5524](https://github.com/unslothai/unsloth/pull/5524): Correct the documented streaming default for chat completions.
+- [ParisNeo/lollms-webui #688](https://github.com/ParisNeo/lollms-webui/pull/688): Ship with code execution turned off by default.
+- [ParisNeo/lollms-webui #690](https://github.com/ParisNeo/lollms-webui/pull/690): Rewrite a path-check regex so its limit is easier to read, with the same matching behaviour, and add 80 regression cases.
 
 ## Writing and research
 
