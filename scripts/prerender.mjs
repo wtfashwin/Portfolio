@@ -30,6 +30,11 @@ const person = {
   image: `${canonicalUrl}social-card.png`,
   address: { '@type': 'PostalAddress', addressLocality: identity.location.split(',')[0].trim(), addressCountry: 'IN' },
   homeLocation: { '@type': 'Place', name: identity.location },
+  // Proof of work: the case study and the merged-PR record are about this person.
+  subjectOf: [
+    ...profile.caseStudies.map((entry) => ({ '@type': 'Article', '@id': `${entry.url}#article`, headline: entry.title, url: entry.url })),
+    { '@type': 'CollectionPage', '@id': `${profile.upstreamContributions.fullRecordUrl}#page`, name: 'Merged open-source pull requests', url: profile.upstreamContributions.fullRecordUrl },
+  ],
   sameAs: ['github', 'linkedin', 'kaggle', 'leetcode', 'credly', 'geeksforgeeks', 'medium', 'hashnode', 'x', 'huggingface'].map((key) => identity.links[key]).filter(Boolean),
 }
 const kaggle = profile.platformRecords.kaggle
@@ -41,6 +46,42 @@ const site = {
       '@type': 'ProfilePage', '@id': `${canonicalUrl}#profilepage`, url: canonicalUrl, name: `${identity.name} · ${identity.role}`,
       inLanguage: 'en', isPartOf: { '@id': `${canonicalUrl}#website` }, mainEntity: { '@id': `${canonicalUrl}#person` },
       primaryImageOfPage: { '@type': 'ImageObject', url: `${canonicalUrl}social-card.png`, width: 1200, height: 630 },
+    },
+    {
+      '@type': 'ItemList', '@id': `${canonicalUrl}#public-projects`, name: `Public projects by ${identity.name}`,
+      itemListElement: profile.publicProjects.map((entry, index) => ({
+        '@type': 'ListItem', position: index + 1,
+        item: {
+          '@type': 'SoftwareSourceCode', '@id': entry.sourceUrl, name: entry.name, description: entry.summary[0],
+          codeRepository: entry.sourceUrl, keywords: entry.technologies, creator: { '@id': `${canonicalUrl}#person` },
+          ...(entry.evidence ? {
+            dateModified: entry.evidence.checkedAt,
+            ...(entry.evidence.sourceCommit ? { version: entry.evidence.sourceCommit, sameAs: entry.evidence.sourceUrl } : {}),
+            ...(entry.evidence.verificationLinks ? { subjectOf: entry.evidence.verificationLinks.map((link) => ({ '@type': 'WebPage', name: link.label, url: link.url })) } : {}),
+          } : {}),
+        },
+      })),
+    },
+    {
+      '@type': 'ItemList', '@id': `${canonicalUrl}#writing`, name: `Writing by ${identity.name}`,
+      itemListElement: profile.writing.map((entry, index) => ({
+        '@type': 'ListItem', position: index + 1,
+        item: {
+          '@type': entry.platform === 'Medium' ? 'BlogPosting' : 'ScholarlyArticle', '@id': entry.url, headline: entry.title, url: entry.url,
+          datePublished: String(entry.publishedAt).slice(0, 10), publisher: { '@type': 'Organization', name: entry.platform },
+          author: { '@id': `${canonicalUrl}#person` },
+        },
+      })),
+    },
+    {
+      '@type': 'ItemList', '@id': `${canonicalUrl}#work-observations`, name: `How ${identity.name} works, with sources`,
+      itemListElement: profile.workObservations.map((entry, index) => ({
+        '@type': 'ListItem', position: index + 1,
+        item: {
+          '@type': 'Claim', text: entry.observation, about: { '@id': `${canonicalUrl}#person` }, dateModified: entry.checkedAt,
+          appearance: [...new Set(entry.evidence.map((item) => item.page))], citation: entry.evidence.map((item) => item.source),
+        },
+      })),
     },
     {
       '@type': 'ItemList', '@id': `${canonicalUrl}#kaggle-competitions`, name: `Kaggle competition records for ${identity.name}`,

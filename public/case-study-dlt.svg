@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Case study: why a Python generator still loaded the whole Parquet file. dlt #4739.</title>
+  <rect width="1200" height="630" fill="#171613"/>
+  <path d="M0 50h1200" stroke="#4b463b"/>
+  <circle cx="80" cy="102" r="6" fill="#bd765a"/>
+  <text x="102" y="110" fill="#b1ada1" font-family="Arial, sans-serif" font-size="24">Ashwin Upadhyay · dlt #4739 case study</text>
+  <text x="76" y="236" fill="#edece7" font-family="Arial, sans-serif" font-size="60" letter-spacing="-2">Why a Python generator</text>
+  <text x="76" y="310" fill="#edece7" font-family="Arial, sans-serif" font-size="60" letter-spacing="-2">still loaded the whole file</text>
+  <path d="M80 366h80" stroke="#bd765a" stroke-width="3"/>
+  <text x="80" y="424" fill="#bdb8aa" font-family="Arial, sans-serif" font-size="28">Peak memory, 6M rows, PostgreSQL: 1,614 MB to about 313 MB.</text>
+  <text x="80" y="464" fill="#bdb8aa" font-family="Arial, sans-serif" font-size="28">Load time did not change.</text>
+  <text x="80" y="564" fill="#8f8a7c" font-family="monospace" font-size="21">wtfashwin.github.io/Portfolio</text>
+</svg>

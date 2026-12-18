@@ -1,0 +1,179 @@
+{
+  "about": "Wording on the public pages that depends on a source. Merged pull requests are recorded one by one in src/contributions.json and are not repeated here. tests/standalone-pages.test.mjs checks that each wording is still on its page.",
+  "states": {
+    "merged": "Accepted upstream and readable in the linked source.",
+    "reported-measurement": "A measurement posted in the linked source. Not rerun for this site.",
+    "source-code": "Read directly in the linked code.",
+    "self-reported": "Ashwin's own summary. No public source."
+  },
+  "claims": [
+    {
+      "id": "merged-total",
+      "wording": "17 pull requests I wrote, merged into 10 repositories I don’t own.",
+      "page": "open-source/index.html",
+      "source": "https://api.github.com/graphql",
+      "checkedAt": "2026-12-17",
+      "scope": "GraphQL user.pullRequests(states: MERGED) for wtfashwin, without repositories owned by wtfashwin. The search API returned 16 on the same day because it left out rahilp/second-brain-cloudflare#389.",
+      "publication": "public source",
+      "state": "merged"
+    },
+    {
+      "id": "dlt-postgres-6m",
+      "wording": "In my PostgreSQL test with 6 million rows, peak memory fell from 1,614 MB to about 313 MB.",
+      "page": "case-studies/dlt-adbc-parquet-memory/index.html",
+      "source": "https://github.com/dlt-hub/dlt/issues/4713",
+      "checkedAt": "2026-12-17",
+      "scope": "Peak RSS, PostgreSQL 16, ADBC driver 1.13.0, generator against Arrow stream. Load time unchanged. Row width, column types and a script are not published.",
+      "publication": "public source",
+      "state": "reported-measurement"
+    },
+    {
+      "id": "dlt-sqlserver-baseline",
+      "wording": "The SQL Server baseline is the generator path.",
+      "page": "case-studies/dlt-adbc-parquet-memory/index.html",
+      "source": "https://github.com/dlt-hub/dlt/issues/4713",
+      "checkedAt": "2026-12-17",
+      "scope": "1,612 MB to about 300 MB compares the generator with the stream. dlt had already moved SQL Server to per-row-group ingestion in #3947, so this is not a comparison of two consecutive versions.",
+      "publication": "public source",
+      "state": "reported-measurement"
+    },
+    {
+      "id": "dlt-maintainer-2m",
+      "wording": "Maintainer measurements: 2 million rows, by anuunchin",
+      "page": "case-studies/dlt-adbc-parquet-memory/index.html",
+      "source": "https://github.com/dlt-hub/dlt/pull/4739",
+      "checkedAt": "2026-12-17",
+      "scope": "Comment of 10 December 2026. SQL Server remote, PostgreSQL and MySQL local in Docker. Do not combine with the 6-million-row results.",
+      "publication": "public source",
+      "state": "reported-measurement"
+    },
+    {
+      "id": "adbc-generator-conversion",
+      "wording": "data = pyarrow.Table.from_batches(data).to_reader()",
+      "page": "case-studies/dlt-adbc-parquet-memory/index.html",
+      "source": "https://github.com/apache/arrow-adbc/blob/948407829f15c8ca58ac0da73005d6c3918faeb0/python/adbc_driver_manager/adbc_driver_manager/dbapi.py#L1201-L1213",
+      "checkedAt": "2026-12-17",
+      "scope": "Last branch for objects without an Arrow array, stream or capsule interface.",
+      "publication": "public source",
+      "state": "source-code"
+    },
+    {
+      "id": "dlt-not-released",
+      "wording": "no later release was listed.",
+      "page": "case-studies/dlt-adbc-parquet-memory/index.html",
+      "source": "https://github.com/dlt-hub/dlt/releases",
+      "checkedAt": "2026-12-17",
+      "scope": "Latest release was 1.33.0 of 2 December 2026. Update the page when a release contains #4739.",
+      "publication": "public source",
+      "state": "source-code"
+    },
+    {
+      "id": "second-brain-credit",
+      "wording": "Named in the project's 4.0.2 changelog.",
+      "page": "open-source/index.html",
+      "source": "https://github.com/rahilp/second-brain-cloudflare/blob/4ac05a931a8505b6ce30d482387372d8ae825949/CHANGELOG.md#L133",
+      "checkedAt": "2026-12-17",
+      "scope": "The 4.0.2 entry credits the write-side fix. The 4.1.0 entry only lists wtfashwin in the desktop app's About section.",
+      "publication": "public source",
+      "state": "merged"
+    },
+    {
+      "id": "lollms-690",
+      "wording": "with the same matching behaviour, and add 80 regression cases.",
+      "page": "open-source/index.html",
+      "source": "https://github.com/ParisNeo/lollms-webui/pull/690",
+      "checkedAt": "2026-12-17",
+      "scope": "Readability and regression coverage. Do not describe it as closing an exploitable vulnerability. #688 is a separate change to a shipped default.",
+      "publication": "public source",
+      "state": "merged"
+    },
+    {
+      "id": "employment-summaries",
+      "wording": "Employment entries are my own summaries. Employer code is private.",
+      "page": "resume/backend/index.html",
+      "source": null,
+      "checkedAt": "2026-12-17",
+      "scope": "Role summaries without product names, internal counts, customers or security findings.",
+      "publication": "owner-supplied; no employer material",
+      "state": "self-reported"
+    }
+  ],
+  "observationsAbout": "Short lines about how Ashwin works, in the style of a proof-of-work profile. Each one cites public evidence: a source and the wording on this site that it rests on. tests/standalone-pages.test.mjs checks that each wording is still on its page.",
+  "observations": [
+    {
+      "id": "measures-before-claiming",
+      "observation": "Measured peak memory before and after a fix, and reported load time as unchanged.",
+      "checkedAt": "2026-12-18",
+      "state": "reported-measurement",
+      "evidence": [
+        {
+          "wording": "In my PostgreSQL test with 6 million rows, peak memory fell from 1,614 MB to about 313 MB.",
+          "page": "case-studies/dlt-adbc-parquet-memory/index.html",
+          "source": "https://github.com/dlt-hub/dlt/issues/4713"
+        }
+      ]
+    },
+    {
+      "id": "corrects-own-assumption",
+      "observation": "Corrected an earlier assumption in public after measuring, and traced the shared cause.",
+      "checkedAt": "2026-12-18",
+      "state": "reported-measurement",
+      "evidence": [
+        {
+          "wording": "Both were wrong.",
+          "page": "case-studies/dlt-adbc-parquet-memory/index.html",
+          "source": "https://github.com/dlt-hub/dlt/issues/4713"
+        }
+      ]
+    },
+    {
+      "id": "ships-regression-tests",
+      "observation": "Shipped fixes with regression tests.",
+      "checkedAt": "2026-12-18",
+      "state": "merged",
+      "evidence": [
+        {
+          "wording": "Added a regression test that writes twice to the same key.",
+          "page": "resume/backend/index.html",
+          "source": "https://github.com/PrefectHQ/prefect/pull/22035"
+        },
+        {
+          "wording": "Added regression coverage for queries after a series ends.",
+          "page": "resume/backend/index.html",
+          "source": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974"
+        },
+        {
+          "wording": "with the same matching behaviour, and add 80 regression cases.",
+          "page": "open-source/index.html",
+          "source": "https://github.com/ParisNeo/lollms-webui/pull/690"
+        }
+      ]
+    },
+    {
+      "id": "states-limits",
+      "observation": "States what tests and measurements do not show.",
+      "checkedAt": "2026-12-18",
+      "state": "merged",
+      "evidence": [
+        {
+          "wording": "They do not measure memory.",
+          "page": "case-studies/dlt-adbc-parquet-memory/index.html",
+          "source": "https://github.com/dlt-hub/dlt/pull/4739"
+        }
+      ]
+    },
+    {
+      "id": "credits-reviewers",
+      "observation": "Separates own work from maintainers’ work when describing a merged change.",
+      "checkedAt": "2026-12-18",
+      "state": "merged",
+      "evidence": [
+        {
+          "wording": "invited the pull request for #4739",
+          "page": "case-studies/dlt-adbc-parquet-memory/index.html",
+          "source": "https://github.com/dlt-hub/dlt/pull/4739"
+        }
+      ]
+    }
+  ]
+}

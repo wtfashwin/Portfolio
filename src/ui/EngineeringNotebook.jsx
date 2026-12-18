@@ -111,8 +111,8 @@ export const memoryStages = {
   },
   stream: {
     label: '#4739, merged',
-    story: 'Measuring later showed the real cause: adbc_driver_manager does not stream a generator, it builds a pyarrow Table and decodes the whole file first, on Postgres and SQLAlchemy too. Passing a RecordBatchReader streams batch by batch. On 6M rows, peak memory fell from 1,612 MB to about 300 MB in my SQL Server test. Merged as #4739 on 10 Dec 2026; it replaced the per-row-group path from #3947.',
-    running: 'One batch is held. Memory stays flat whatever the row-group layout.',
+    story: 'Measuring later showed the real cause: adbc_driver_manager does not stream a generator, it builds a pyarrow Table and decodes the whole file first, on Postgres and SQLAlchemy too. Passing a RecordBatchReader streams batch by batch. In my 6M-row PostgreSQL test, peak memory fell from 1,614 MB to about 313 MB. Merged as #4739 on 10 Dec 2026; it replaced the per-row-group path from #3947.',
+    running: 'One batch is held at a time, even when the file is one large row group.',
   },
 };
 
@@ -351,7 +351,8 @@ function MemoryExplanation({ state, dispatch, titleId }) {
         </div>
       </div>
       <div className="notebook-footnote">
-        <p>What I learned: measure peak memory before naming the cause. #3947 (merged 29 May 2026) fixed a symptom for one driver; the stream in #4739 (merged 10 Dec 2026) fixes it for all three.</p>
+        <p>What I learned: measure peak memory before naming the cause. #3947 (merged 29 May 2026) fixed a symptom for one driver; the stream in #4739 (merged 10 Dec 2026) changes the code path that all three destinations share.</p>
+        <a href="./case-studies/dlt-adbc-parquet-memory/">Read the full case study</a>
         <a href="https://github.com/dlt-hub/dlt/issues/3915" target="_blank" rel="noreferrer">
           Read the report <span className="notebook-source-id">dlt #3915</span><ExternalMark />
         </a>

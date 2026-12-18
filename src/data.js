@@ -1,19 +1,19 @@
 import kaggleEvidence from './kaggle-evidence.json'
+import contributions from './contributions.json'
 
 const verifiedKaggleBadges = kaggleEvidence.badges.filter((badge) => badge.status === 'awarded').map((badge) => badge.name)
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  Content checked 2026-10-08 against the supplied resume, public GitHub PRs,
-//  and live LeetCode, Kaggle, and Credly profiles.
-//  Edit values here; the 3D + UI read from this single file.
+//  Edit values here; the site, the standalone pages and the exports read this file.
+//  Merged pull requests live in contributions.json. Wording that needs a source
+//  is recorded in docs/claims.json.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const identity = {
   "name": "Ashwin Upadhyay",
   "brand": "ASHWIN",
-  "role": "AI Systems & Backend Engineer",
+  "role": "Backend & Applied AI Engineer",
   "location": "Pune, India",
-  "phone": "+91 8329396282",
   "email": "ashwinupadhyay09@gmail.com",
   "links": {
     "github": "https://github.com/wtfashwin",
@@ -24,7 +24,7 @@ export const identity = {
     "geeksforgeeks": "https://www.geeksforgeeks.org/profile/wtfashwin",
     "credly": "https://www.credly.com/users/ashwin-upadhyay.d80bc5d2/badges/credly",
     "achievements": "https://github.com/wtfashwin/wtfashwin/blob/main/ACHIEVEMENTS.md",
-    "oss": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
+    "oss": "https://wtfashwin.github.io/Portfolio/open-source/",
     "medium": "https://medium.com/@ashwinupadhyay",
     "hashnode": "https://hashnode.com/@wtfashwin",
     "paper": "https://www.tijer.org/paper/TIJER2505180",
@@ -33,14 +33,14 @@ export const identity = {
   },
   // Search results and link previews. Keep the description under 155 characters.
   "page": {
-    "title": "Ashwin Upadhyay · AI & Backend Engineer · RAG, PII, Data Pipelines",
-    "description": "AI and backend engineer in Pune, India. I build PII detection, RAG and data pipelines with Python, FastAPI, Airflow and Azure. 16 merged open-source PRs."
+    "title": "Ashwin Upadhyay · Backend & Applied AI Engineer · Python, FastAPI",
+    "description": "Backend and applied AI engineer in Pune, India. Python APIs, data pipelines and secure AI workflows. Merged fixes in dlt, Prefect and VictoriaMetrics."
   },
   "knowsAbout": [
-    "PII detection", "Retrieval-augmented generation", "Data pipelines", "Backend engineering",
-    "Python", "FastAPI", "Apache Airflow", "Microsoft Azure", "Open-source software"
+    "Backend engineering", "Data pipelines", "Retrieval-augmented generation", "PII detection",
+    "Python", "FastAPI", "PostgreSQL", "Apache Airflow", "Microsoft Azure", "Open-source software"
   ],
-  "bio": "I build AI applications and the backend systems behind them: retrieval, secure APIs, data models, and reliable workflows."
+  "bio": "I build reliable Python APIs, data pipelines and secure AI workflows. My open-source work addresses memory usage, query correctness and failure recovery."
 }
 
 // Original gist publication receipts were checked 2026-10-27. The ranking guide's
@@ -121,36 +121,6 @@ export const NAV = [
   { label: 'Contact', id: 'contact' },
 ]
 
-// Per-scene brand word shown in the nav as you scroll (replica idiom).
-export const BRAND_WORDS = [
-  'ASHWIN', 'CAPABILITIES', 'VELOCITY', 'IRIS',
-  'WORK', 'PRINCIPLES', 'PROOF', 'CONNECT',
-]
-
-// ── Scene 3, IRIS flagship metrics (verified via contributor graph & repo) ─
-export const irisStats = [
-  {
-    "v": "Classification",
-    "u": "Sensitive data",
-    "l": "Regex, Presidio NER, checksum validation, context signals, and human review."
-  },
-  {
-    "v": "APIs & data",
-    "u": "Application delivery",
-    "l": "FastAPI, React/TypeScript, PostgreSQL data modeling, and Alembic migrations."
-  },
-  {
-    "v": "Access controls",
-    "u": "Integrations",
-    "l": "Microsoft 365 and Google Workspace integrations with encrypted credentials and tenant-aware authorization."
-  },
-  {
-    "v": "System design",
-    "u": "Proposed architecture",
-    "l": "Customer-hosted scanning, resumable jobs, source lineage, and evidence storage. Professional work summaries; employer code is private."
-  }
-]
-
 // ── Velocity, agent-leverage proof (all verified) ──────────────────────────
 export const velocity = [
   {
@@ -174,22 +144,27 @@ export const velocity = [
 // ── Scene 4, Experience pipeline (funnel) ──────────────────────────────────
 export const experience = [
   {
-    "role": "Founding AI Engineer",
+    // Set this when the exact employer title is confirmed. The site, the resume
+    // page and the exports leave the title out while it is null.
+    "role": null,
     "org": "Sylox",
     "when": "Feb 2026 to Present",
     "where": "India",
-    "flagship": "Data privacy and AI backend platforms",
+    "flagship": "Backend and applied AI work on a data privacy platform",
     "blurb": "Professional experience",
     "points": [
-      "Owned IRIS feature delivery across FastAPI, React/TypeScript, and PostgreSQL, from requirements through review and release.",
-      "Rebuilt sensitive-data classification and repaired tests, migrations, and authentication failures.",
-      "Built secure integrations and provider-agnostic AI verification services; proposed customer-hosted scanning architecture."
+      "Built Microsoft 365 and Google Workspace integrations with encrypted credentials, API authorization and rate limits per tenant.",
+      "Implemented verification services with FastAPI, Celery and Redis, with role-based access, audit logs and PostgreSQL-backed tests.",
+      "Combined pattern matching, named entity recognition and checksum validation to identify sensitive data, with LLM-assisted review and human corrections.",
+      "Designed job dispatch with persistent status, duplicate prevention, retries and cancellation across worker queues.",
+      "Repaired failing tests, token refresh and fresh-database migrations, and added CI checks that fail closed."
     ],
     "tags": [
       "FastAPI",
       "PostgreSQL",
-      "React",
-      "Data privacy"
+      "Celery",
+      "Redis",
+      "React"
     ]
   },
   {
@@ -299,7 +274,6 @@ export const experience = [
 ]
 
 // ── Scene 5, Engineering principles (DNA) ──────────────────────────────────
-// Distilled from WHAT_I_LEARNED_BUILDING_IRIS hard-won principles.
 export const principles = [
   {
     "k": "Make failures visible",
@@ -573,105 +547,26 @@ export const achievements = [
 ]
 
 // ── Open-source contributions, meaningful, merged, across the ecosystem ─────
-// Real PRs/issues into notable AI, security, data & infra projects.
-export const openSource = [
-  {
-    "repo": "dlt-hub/dlt",
-    "num": "#4739",
-    "title": "fix(destinations): stream parquet files to adbc_ingest to bound memory",
-    "note": "Stream Parquet batches into ADBC loads so memory stays flat whatever the row-group layout.",
-    "domain": "Bounded memory",
-    "url": "https://github.com/dlt-hub/dlt/pull/4739"
-  },
-  {
-    "repo": "dlt-hub/dlt",
-    "num": "#3947",
-    "title": "fix(mssql): ingest parquet row-groups individually to bound ADBC driver memory",
-    "note": "Load Parquet row groups individually to limit SQL Server ingestion memory. Replaced by #4739.",
-    "domain": "Bounded memory",
-    "url": "https://github.com/dlt-hub/dlt/pull/3947"
-  },
-  {
-    "repo": "rahilp/second-brain-cloudflare",
-    "num": "#389",
-    "title": "Reject writes to unjoined teams",
-    "note": "Reject writes that name a team outside the member's workspaces instead of falling back to another workspace. Credited in release 4.1.0.",
-    "domain": "Access control",
-    "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389"
-  },
-  {
-    "repo": "PrefectHQ/prefect",
-    "num": "#22035",
-    "title": "Fix Azure blob result storage to overwrite on rewrite (#19411)",
-    "note": "Allow cached task results in Azure Blob Storage to be overwritten on reruns.",
-    "domain": "Reliable storage",
-    "url": "https://github.com/PrefectHQ/prefect/pull/22035"
-  },
-  {
-    "repo": "langfuse/langfuse-python",
-    "num": "#1664",
-    "title": "fix(deps): support wrapt 2.x (closes #1561)",
-    "note": "Allow wrapt 2.x so the SDK installs on GCP Cloud Composer.",
-    "domain": "Compatibility",
-    "url": "https://github.com/langfuse/langfuse-python/pull/1664"
-  },
-  {
-    "repo": "unslothai/unsloth",
-    "num": "#5651",
-    "title": "studio/chat: hide non-matching threads in chat search (#5572)",
-    "note": "Hide chat threads that do not match the search.",
-    "domain": "Search",
-    "url": "https://github.com/unslothai/unsloth/pull/5651"
-  },
-  {
-    "repo": "unslothai/unsloth",
-    "num": "#5551",
-    "title": "studio/chat: release stuck IME flag when compositionend never fires",
-    "note": "Release a stuck IME typing state so users can send their messages.",
-    "domain": "Input handling",
-    "url": "https://github.com/unslothai/unsloth/pull/5551"
-  },
-  {
-    "repo": "unslothai/unsloth",
-    "num": "#5524",
-    "title": "studio/openai: align chat completions docstring with stream=false default (closes #5047)",
-    "note": "Correct the documented default for streaming in chat completions.",
-    "domain": "Documentation",
-    "url": "https://github.com/unslothai/unsloth/pull/5524"
-  },
-  {
-    "repo": "VictoriaMetrics/VictoriaMetrics",
-    "num": "#10974",
-    "title": "app/vmselect/promql: stop integrate() from extrapolating past series end",
-    "note": "Stop integrate() from adding data beyond the end of a metric series.",
-    "domain": "Correct calculations",
-    "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974"
-  },
-  {
-    "repo": "TracecatHQ/tracecat",
-    "num": "#2715",
-    "title": "feat(elastic_security): add _source field filter to list_detection_signals",
-    "note": "Request only the Elastic Security alert fields a workflow needs.",
-    "domain": "Security workflows",
-    "url": "https://github.com/TracecatHQ/tracecat/pull/2715"
-  },
-  {
-    "repo": "ParisNeo/lollms-webui",
-    "num": "#688",
-    "title": "security: disable code execution by default in shipped config",
-    "note": "Turn code execution off by default.",
-    "domain": "Safer defaults",
-    "url": "https://github.com/ParisNeo/lollms-webui/pull/688"
-  },
-  {
-    "repo": "ParisNeo/lollms-webui",
-    "num": "#690",
-    "title": "security: harden sanitize_path regex against #641 traversal class + regression tests",
-    "note": "Harden the path-traversal regex and add regression tests.",
-    "domain": "Path safety",
-    "url": "https://github.com/ParisNeo/lollms-webui/pull/690"
-  }
-]
+// contributions.json holds every merged PR outside wtfashwin's own repositories.
+// `selected` records appear on the homepage; the rest are on /open-source/.
+const toEntry = (record) => ({
+  repo: record.repository,
+  num: `#${record.number}`,
+  title: record.title,
+  note: record.note,
+  domain: record.area,
+  url: record.url,
+  mergedAt: record.mergedAt,
+  selected: record.selected,
+})
+export const mergedRecord = {
+  checkedAt: contributions.checkedAt,
+  method: contributions.method,
+  total: contributions.records.length,
+  repositories: new Set(contributions.records.map((record) => record.repository)).size,
+  entries: contributions.records.map(toEntry),
+}
+export const openSource = mergedRecord.entries.filter((entry) => entry.selected)
 
 // One card per project in the Open source section. Each `prs` entry must also
 // be in openSource above, which feeds the text and JSON exports.
@@ -679,15 +574,16 @@ export const openSource = [
 export const openSourceProjects = [
   {
     org: 'dlt-hub', name: 'dlt',
-    result: 'Cut peak SQL Server load memory on 6M rows from 1,612 MB to ~300 MB.',
-    how: 'Parquet streams to ADBC in batches instead of being decoded whole. Postgres fell from 1,614 MB to ~313 MB. Load time unchanged.',
+    result: 'ADBC Parquet loads now stream instead of decoding the whole file first.',
+    how: 'In my 6M-row PostgreSQL test, peak memory fell from 1,614 MB to about 313 MB. Load time did not change.',
     tags: ['Python', 'PyArrow', 'ADBC', 'Parquet'],
     prs: ['#4739', '#3947'],
+    caseStudy: './case-studies/dlt-adbc-parquet-memory/',
   },
   {
     org: 'rahilp', name: 'Second Brain',
     result: 'Writes to a team outside your workspaces are now rejected.',
-    how: 'Before, they could fall back to another workspace. Credited in release 4.1.0 of this ~900-star MCP memory layer.',
+    how: 'Before, they could fall back to another workspace. The fix is credited in the project’s 4.0.2 changelog.',
     tags: ['TypeScript', 'MCP', 'Cloudflare Workers'],
     prs: ['#389'],
   },
@@ -700,8 +596,8 @@ export const openSourceProjects = [
   },
   {
     org: 'langfuse', name: 'Langfuse',
-    result: 'The Python SDK now installs on GCP Cloud Composer.',
-    how: 'Allowed wrapt 2.x after confirming that OpenTelemetry had lifted its version cap upstream.',
+    result: 'The Python SDK now accepts wrapt 2.x.',
+    how: 'The old limit blocked installs on GCP Cloud Composer. I raised it once OpenTelemetry had lifted its own cap.',
     tags: ['Python', 'OpenTelemetry', 'GCP'],
     prs: ['#1664'],
   },
@@ -767,50 +663,8 @@ export const skills = {
   ]
 }
 
-// ── Scene copy (headlines mirror the reference flow, content is real) ────────
-export const scenes = {
-  "hero": {
-    "kicker": "AI systems & backend engineering",
-    "h": "Ashwin Upadhyay",
-    "sub": "I build AI applications and the backend systems behind them: retrieval, secure APIs, data models, and reliable workflows. Founding AI Engineer at Sylox."
-  },
-  "capabilities": {
-    "kicker": "Capabilities",
-    "h": "Tools I work with",
-    "sub": "Python services, retrieval, application interfaces, and the data and access controls that connect them."
-
-  },
-  "core": {
-    "kicker": "Engineering focus",
-    "h": "What I build",
-    "sub": "AI applications need more than a model. My work covers the services, data, controls, and checks around it."
-  },
-  "iris": {
-    "kicker": "Professional work",
-    "h": "IRIS: sensitive-data discovery and classification",
-    "sub": "At Sylox, I work across application delivery, classification, secure integrations, and system design."
-  },
-  "work": {
-    "kicker": "Experience & projects",
-    "h": "Experience & projects",
-    "sub": "Professional experience alongside public projects. Project cards link directly to source code."
-  },
-  "principles": {
-    "kicker": "Engineering approach",
-    "h": "Correctness, access, and recovery",
-    "sub": "The questions I bring to implementation and review."
-  },
-  "proof": {
-    "kicker": "Open source & achievements",
-    "h": "Open-source contributions",
-    "sub": "16 merged PRs to external repositories, covering memory use, calculation correctness, safer defaults, and compatibility."
-  },
-  "contact": {
-    "kicker": "Contact",
-    "h": "Get in touch",
-    "sub": "Open to AI systems and backend engineering roles. B.E. Information Technology, SPPU, 8.53 CGPA."
-  }
-}
+// Contact line used by the text exports.
+export const contactLine = 'Open to backend and applied AI engineering roles. B.E. Information Technology, SPPU, 8.53 CGPA.'
 
 export const achievementGroups = [
   {

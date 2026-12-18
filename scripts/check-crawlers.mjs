@@ -3,18 +3,64 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { pages } from './pages.mjs'
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]))
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/g)].map(([, name, , value]) => [name.toLowerCase(), value]))
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map(([tag]) => attributes(tag))
 const textContent = html => html.replace(/<[^>]*>/g, '').trim()
 
+// Every page must work from its own HTML file: no script, its own metadata,
+// one shared author identity, and internal links that resolve in the build.
+async function checkStandalonePages(directory, profile, home, sitemapUrls) {
+  const titles = [home.match(/<title>(.*?)<\/title>/)[1]]
+  const descriptions = [tags(home, 'meta').find(tag => tag.name === 'description').content]
+  for (const page of pages) {
+    const url = `${profile.canonicalUrl}${page.path}`
+    const html = await readFile(resolve(directory, page.path, 'index.html'), 'utf8')
+    assert.ok(sitemapUrls.includes(url), `The sitemap must list ${url}`)
+    assert.ok(home.includes(`href="./${page.path}"`), `The homepage must link to ${page.path}`)
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `${page.path} must be its own canonical URL`)
+    assert.ok(html.includes(`<meta property="og:url" content="${url}">`))
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, `${page.path} must have one h1`)
+    assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")/, `${page.path} must not need JavaScript`)
+    titles.push(html.match(/<title>(.*?)<\/title>/)[1])
+    descriptions.push(tags(html, 'meta').find(tag => tag.name === 'description').content)
+    const card = await readFile(resolve(directory, page.image))
+    assert.deepEqual([card.readUInt32BE(16), card.readUInt32BE(20)], [1200, 630], `${page.image} must be 1200 by 630`)
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json))
+    assert.equal(blocks.length, 1, `${page.path} must carry one JSON-LD block`)
+    const [block] = blocks
+    const personId = `${profile.canonicalUrl}#person`
+    assert.equal((block.author || block.about || block.mainEntity)['@id'], personId, `${page.path} must reuse the homepage Person.`)
+    if (page.article) {
+      assert.equal(block['@type'], 'Article')
+      assert.ok(html.includes(`datetime="${page.published}"`), 'The publication date must be visible.')
+    }
+    if (block['@type'] === 'CollectionPage') {
+      const items = block.mainEntity.itemListElement.map(({ item }) => item)
+      assert.deepEqual(items.map(item => item.url), profile.upstreamContributions.records.map(entry => entry.url), 'Every merged pull request must be a JSON-LD item.')
+      for (const item of items) assert.equal(item.author['@id'], personId)
+    }
+    for (const { href } of [...tags(html, 'a'), ...tags(html, 'link')]) {
+      if (!href || /^(mailto:|data:|#)/.test(href)) continue
+      const target = new URL(href, url)
+      if (!target.href.startsWith(profile.canonicalUrl)) { assert.equal(target.protocol, 'https:'); continue }
+      const relative = target.pathname.slice(new URL(profile.canonicalUrl).pathname.length)
+      await readFile(resolve(directory, relative, target.pathname.endsWith('/') ? 'index.html' : ''))
+    }
+  }
+  assert.equal(new Set(titles).size, titles.length, 'Page titles must be unique.')
+  assert.equal(new Set(descriptions).size, descriptions.length, 'Page descriptions must be unique.')
+  for (const description of descriptions) assert.ok(description.length < 160, `Description is too long: ${description}`)
+}
+
 export async function checkCrawlerBuild(directory) {
   const files = ['index.html', 'profile.json', 'portfolio.json', 'portfolio.md', 'llms.txt', 'sitemap.xml']
   const [html, json, alias, markdown, llms, sitemap] = await Promise.all(files.map(name => readFile(resolve(directory, name), 'utf8')))
   const profile = JSON.parse(json)
   assert.equal(alias, json, 'The previous JSON endpoint must serve the current profile.')
-  assert.equal(profile.schemaVersion, 2)
+  assert.equal(profile.schemaVersion, 3)
   assert.ok(!('workFeed' in profile) && !('publicUpdates' in profile))
   const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0]
   assert.ok(main, 'Actual portfolio content must be present without JavaScript.')
@@ -31,7 +77,7 @@ export async function checkCrawlerBuild(directory) {
     assert.ok(main.includes(`href="${url}"`), `Initial HTML must expose the runnable source: ${url}`)
     for (const text of [markdown, llms]) assert.ok(text.includes(`](${url})`), `Reader exports must expose the runnable source: ${url}`)
   }
-  const records = [...profile.publicProjects.map(x => ({url: x.sourceUrl})), ...profile.upstreamContributions.selected, ...profile.credentialRecords, ...profile.directory.profiles, ...profile.writing, ...profile.platformRecords.kaggle.badges.filter(x => x.status === 'awarded')]
+  const records = [...profile.publicProjects.map(x => ({url: x.sourceUrl})), ...profile.upstreamContributions.records.filter(x => x.selected), ...profile.credentialRecords, ...profile.directory.profiles, ...profile.writing, ...profile.platformRecords.kaggle.badges.filter(x => x.status === 'awarded')]
   for (const record of records) {
     const url = record.url || record.evidenceUrl
     assert.ok(main.includes(`href="${escapeHtml(url)}"`), `Raw HTML must retain the source ${url}`)
@@ -59,7 +105,14 @@ export async function checkCrawlerBuild(directory) {
   const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json))
   const graph = ldBlocks.flatMap(block => block['@graph'] || [])
   for (const type of ['WebSite', 'ProfilePage']) assert.ok(graph.some(node => node['@type'] === type), `JSON-LD must include ${type}`)
-  const kaggleList = graph.find(node => node['@type'] === 'ItemList')
+  const kaggleList = graph.find(node => node['@id'] === `${profile.canonicalUrl}#kaggle-competitions`)
+  const projectList = graph.find(node => node['@id'] === `${profile.canonicalUrl}#public-projects`)
+  assert.deepEqual(projectList.itemListElement.map(item => item.item.codeRepository), profile.publicProjects.map(entry => entry.sourceUrl), 'JSON-LD must list the public projects as source code')
+  const observationList = graph.find(node => node['@id'] === `${profile.canonicalUrl}#work-observations`)
+  assert.deepEqual(observationList.itemListElement.map(({ item }) => item.text), profile.workObservations.map(entry => entry.observation), 'JSON-LD must list each work observation')
+  for (const { item } of observationList.itemListElement) assert.ok(item.citation.length > 0, `${item.text} needs a source`)
+  const writingList = graph.find(node => node['@id'] === `${profile.canonicalUrl}#writing`)
+  assert.deepEqual(writingList.itemListElement.map(({ item }) => item.url), profile.writing.map(entry => entry.url), 'JSON-LD must list the writing records')
   assert.deepEqual(kaggleList.itemListElement.map(item => item.url), profile.platformRecords.kaggle.competitions.map(entry => entry.url), 'JSON-LD must list the Kaggle competitions')
   assert.ok(html.includes('name="theme-color"'))
   assert.ok(html.includes(`rel="canonical" href="${profile.canonicalUrl}"`))
@@ -76,9 +129,10 @@ export async function checkCrawlerBuild(directory) {
     const relative = location.pathname.slice(canonical.pathname.length)
     await readFile(resolve(directory, relative, location.pathname.endsWith('/') ? 'index.html' : ''))
   }
+  await checkStandalonePages(directory, profile, html, sitemapUrls)
   assert.ok(llms.includes(`${profile.canonicalUrl}portfolio.md`))
   assert.ok(!/portfolio-app:start-->\s*<!--portfolio-app:end/.test(html))
-  console.log(`Crawler check passed: ${profile.publicProjects.length} public projects, ${profile.upstreamContributions.selected.length} selected PRs, ${profile.credentialRecords.length} credentials, ${profile.directory.profiles.length} profiles, ${profile.writing.length} writing records, and dated Kaggle sources in real HTML/text.`)
+  console.log(`Crawler check passed: ${profile.publicProjects.length} public projects, ${profile.upstreamContributions.records.length} merged PRs, ${pages.length} standalone pages, ${profile.credentialRecords.length} credentials, ${profile.directory.profiles.length} profiles, ${profile.writing.length} writing records, and dated Kaggle sources in real HTML/text.`)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
