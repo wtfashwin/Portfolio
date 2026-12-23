@@ -209,21 +209,6 @@
       "refresh": {
         "type": "manual"
       }
-    },
-    {
-      "platform": "RemoteOK",
-      "kind": "Professional profile",
-      "handle": "wtfashwin",
-      "url": "https://remoteok.com/@wtfashwin",
-      "status": "verified",
-      "checkedAt": "2026-10-08T16:24:47.736792+00:00",
-      "ownershipMethod": "user-confirmed",
-      "evidenceUrls": [
-        "https://remoteok.com/@wtfashwin"
-      ],
-      "refresh": {
-        "type": "manual"
-      }
     }
   ],
   "writing": [
