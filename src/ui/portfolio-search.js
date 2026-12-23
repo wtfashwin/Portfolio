@@ -9,7 +9,7 @@ const actions = [
  {target:'proof',title:'Inspect accepted upstream changes',description:'Source links to the checked contribution record.',keywords:'open source merged github contributions prefect dlt victoriametrics unsloth langfuse second brain tracecat lollms'},
  {target:'work',title:'Explore all projects',description:'Public source, interactive sketches, and engineering details.',keywords:'portfolio projects code applications'},
  {target:'writing',title:'Read writing and research',description:'Technical articles and a co-authored paper.',keywords:'medium hashnode articles writing research paper'},
- {target:'profiles',title:'Connect with me',description:'All 17 public profiles: code, writing, experiments, and freelance.',keywords:'github linkedin x twitter huggingface kaggle leetcode profiles'},
+ {target:'profiles',title:'Connect with me',description:'All 15 public profiles: code, writing and experiments.',keywords:'github linkedin x twitter huggingface kaggle leetcode profiles'},
  {target:'practice',title:'How I approach engineering',description:'Failure, access boundaries, and recovery.',keywords:'principles approach practice correctness'},
  {target:'about',title:'About Ashwin',description:'Professional experience and education.',keywords:'experience sylox engineer education about'},
  {target:'contact',title:'Start a conversation',description:'Email and contact links.',keywords:'contact hire email talk'},

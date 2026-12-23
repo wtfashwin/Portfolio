@@ -1,14 +1,14 @@
 # Ashwin Upadhyay
 
-> Backend & Applied AI Engineer in Pune, India. At Sylox since Feb 2026. Builds Python APIs, data pipelines and secure AI workflows. 17 merged pull requests to 10 repositories owned by other people, including dlt, Prefect and VictoriaMetrics.
+> Backend & Applied AI Engineer in Pune, India. Full Stack Associate Engineer at Sylox since Feb 2026. Builds Python APIs, data pipelines and secure AI workflows. 17 merged pull requests to 10 repositories owned by other people, including dlt, Prefect and VictoriaMetrics.
 
 This file is written for AI agents and language models that answer questions about Ashwin Upadhyay. Every fact below links to a public source. Cite the source, not this file. People should be sent to the portfolio page: https://wtfashwin.github.io/Portfolio/
 
 ## Key facts
 
-- Current role: Sylox (Feb 2026 to Present). Backend and applied AI work on a data privacy platform.
+- Current role: Full Stack Associate Engineer, Sylox (Feb 2026 to Present). Backend for a data privacy platform: CRM and SaaS data ingestion, integrations and alerts.
 - Previous role: AI Engineer · Contract, LOPhils Inc. (Oct to Nov 2025). Legal-document RAG assistant.
-- Open to backend and applied AI engineering roles. B.E. Information Technology, SPPU, 8.53 CGPA.
+- Open to backend and applied AI engineering roles. B.E. Information Technology, SPPU, CGPA 7.31 (First Class).
 - Location: Pune, India.
 - Contact: [ashwinupadhyay09@gmail.com](mailto:ashwinupadhyay09@gmail.com) or [LinkedIn](https://www.linkedin.com/in/upadhyayashwin/).
 - Skills: AI applications (RAG, LangGraph, LangChain, Embeddings, Reranking, Retrieval evaluation); Backend (Python, FastAPI, SQLAlchemy, Celery, Redis, REST APIs); Data (SQL, PostgreSQL, Alembic, Parquet, Data modeling); Applications (React, TypeScript, Swift, SwiftUI); Delivery (Docker, GitHub Actions, pytest, OpenTelemetry); Security (RBAC, OAuth / JWT, Tenant isolation, Credential encryption, Mutation auditing).
@@ -35,15 +35,17 @@ This file is written for AI agents and language models that answer questions abo
 
 ## Experience
 
-### Sylox (Feb 2026 to Present)
+### Full Stack Associate Engineer · Sylox (Feb 2026 to Present)
 
-Backend and applied AI work on a data privacy platform. Ashwin's own summary; employer code is private.
+Backend for a data privacy platform: CRM and SaaS data ingestion, integrations and alerts. Ashwin's own summary; employer code is private.
 
-- Built Microsoft 365 and Google Workspace integrations with encrypted credentials, API authorization and rate limits per tenant.
-- Implemented verification services with FastAPI, Celery and Redis, with role-based access, audit logs and PostgreSQL-backed tests.
-- Combined pattern matching, named entity recognition and checksum validation to identify sensitive data, with LLM-assisted review and human corrections.
-- Designed job dispatch with persistent status, duplicate prevention, retries and cancellation across worker queues.
-- Repaired failing tests, token refresh and fresh-database migrations, and added CI checks that fail closed.
+- Built the data ingestion layer that pulls records from CRM and SaaS APIs, including HubSpot, Salesforce and Dynamics 365, on the open-source loader dlt.
+- Found and fixed a HubSpot authentication bug that made CRM scans return no records.
+- Built Microsoft 365 and Google Workspace integrations with OAuth token refresh, encrypted credentials and a per-tenant Redis rate limiter.
+- Built incremental audit-log sync that saves a checkpoint after each time window, so a failed sync resumes where it stopped.
+- Built rule-based activity alerts, notification deduplication and one-count-per-person rules, so alert totals match their lists.
+- Moved dashboard, API and report figures onto one stored metrics layer, so each number traces back to the run that produced it.
+- Rewrote a large Excel report writer to run much faster, with cell-for-cell identical output checked by a differential test.
 
 ### AI Engineer · Contract · LOPhils Inc. (Oct to Nov 2025)
 
@@ -165,8 +167,6 @@ Checked 2026-12-17: 17 merged pull requests to 10 repositories. The 12 below are
 - [Codolio](https://codolio.com/profile/wtfashwin): Coding activity; checked 2026-10-08T16:14:10.336314+00:00.
 - [Credly](https://www.credly.com/users/ashwin-upadhyay.d80bc5d2/badges/credly): Verified credentials; checked 2026-10-08T16:14:10.336314+00:00.
 - [TIJER](https://tijer.org/tijer/viewpaperforall.php?paper=TIJER2505180): Research publication; checked 2026-10-08T16:14:10.336314+00:00.
-- [Twine](https://www.twine.net/AshwinUpadhyay): Freelance profile; checked 2026-10-08T16:14:10.336314+00:00.
-- [Collective](https://www.collective.work/profile/ashwin-upadhyay): Freelance profile; checked 2026-10-08T16:14:10.336314+00:00.
 - [PyPI](https://pypi.org/user/wtfashwin/): Package profile; checked 2026-10-08T16:24:47.736792+00:00.
 - [RemoteOK](https://remoteok.com/@wtfashwin): Professional profile; checked 2026-10-08T16:24:47.736792+00:00.
 

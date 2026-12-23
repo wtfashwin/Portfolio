@@ -415,7 +415,7 @@ ${['Backend', 'Data', 'AI applications', 'Security', 'Delivery'].map((group) => 
       </section>
       <section aria-labelledby="education">
         <h2 id="education">Education and certifications</h2>
-        <p>B.E. in Information Technology, 2021 to 2025. TCOER, Savitribai Phule Pune University. CGPA 8.53 out of 10.</p>
+        <p>B.E. in Information Technology, 2021 to 2025. TCOER, Savitribai Phule Pune University. CGPA 7.31 out of 10, First Class.</p>
         <ul>
           <li>${certificate('Oracle Cloud Infrastructure 2025 Certified Generative AI Professional')}</li>
           <li>${certificate('Oracle AI Vector Search Certified Professional')}</li>

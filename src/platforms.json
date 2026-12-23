@@ -196,34 +196,6 @@
       }
     },
     {
-      "platform": "Twine",
-      "kind": "Freelance profile",
-      "handle": "AshwinUpadhyay",
-      "url": "https://www.twine.net/AshwinUpadhyay",
-      "status": "verified",
-      "checkedAt": "2026-10-08T16:14:10.336314+00:00",
-      "evidenceUrls": [
-        "https://www.twine.net/AshwinUpadhyay"
-      ],
-      "refresh": {
-        "type": "manual"
-      }
-    },
-    {
-      "platform": "Collective",
-      "kind": "Freelance profile",
-      "handle": "ashwin-upadhyay",
-      "url": "https://www.collective.work/profile/ashwin-upadhyay",
-      "status": "verified",
-      "checkedAt": "2026-10-08T16:14:10.336314+00:00",
-      "evidenceUrls": [
-        "https://www.collective.work/profile/ashwin-upadhyay"
-      ],
-      "refresh": {
-        "type": "manual"
-      }
-    },
-    {
       "platform": "PyPI",
       "kind": "Package profile",
       "handle": "wtfashwin",

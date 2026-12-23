@@ -146,25 +146,27 @@ export const experience = [
   {
     // Set this when the exact employer title is confirmed. The site, the resume
     // page and the exports leave the title out while it is null.
-    "role": null,
+    "role": "Full Stack Associate Engineer",
     "org": "Sylox",
     "when": "Feb 2026 to Present",
     "where": "India",
-    "flagship": "Backend and applied AI work on a data privacy platform",
+    "flagship": "Backend for a data privacy platform: CRM and SaaS data ingestion, integrations and alerts",
     "blurb": "Professional experience",
     "points": [
-      "Built Microsoft 365 and Google Workspace integrations with encrypted credentials, API authorization and rate limits per tenant.",
-      "Implemented verification services with FastAPI, Celery and Redis, with role-based access, audit logs and PostgreSQL-backed tests.",
-      "Combined pattern matching, named entity recognition and checksum validation to identify sensitive data, with LLM-assisted review and human corrections.",
-      "Designed job dispatch with persistent status, duplicate prevention, retries and cancellation across worker queues.",
-      "Repaired failing tests, token refresh and fresh-database migrations, and added CI checks that fail closed."
+      "Built the data ingestion layer that pulls records from CRM and SaaS APIs, including HubSpot, Salesforce and Dynamics 365, on the open-source loader dlt.",
+      "Found and fixed a HubSpot authentication bug that made CRM scans return no records.",
+      "Built Microsoft 365 and Google Workspace integrations with OAuth token refresh, encrypted credentials and a per-tenant Redis rate limiter.",
+      "Built incremental audit-log sync that saves a checkpoint after each time window, so a failed sync resumes where it stopped.",
+      "Built rule-based activity alerts, notification deduplication and one-count-per-person rules, so alert totals match their lists.",
+      "Moved dashboard, API and report figures onto one stored metrics layer, so each number traces back to the run that produced it.",
+      "Rewrote a large Excel report writer to run much faster, with cell-for-cell identical output checked by a differential test."
     ],
     "tags": [
-      "FastAPI",
+      "Python",
+      "dlt",
+      "HubSpot API",
       "PostgreSQL",
-      "Celery",
-      "Redis",
-      "React"
+      "Redis"
     ]
   },
   {
@@ -664,7 +666,7 @@ export const skills = {
 }
 
 // Contact line used by the text exports.
-export const contactLine = 'Open to backend and applied AI engineering roles. B.E. Information Technology, SPPU, 8.53 CGPA.'
+export const contactLine = 'Open to backend and applied AI engineering roles. B.E. Information Technology, SPPU, CGPA 7.31 (First Class).'
 
 export const achievementGroups = [
   {

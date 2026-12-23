@@ -56,14 +56,16 @@
       <section aria-labelledby="experience">
         <h2 id="experience">Professional experience</h2>
         <div class="role">
-          <h3>Sylox</h3>
+          <h3>Sylox <span>Full Stack Associate Engineer</span></h3>
           <p class="note">Feb 2026 to Present</p>
           <ul>
-            <li>Built Microsoft 365 and Google Workspace integrations with encrypted credentials, API authorization and rate limits per tenant.</li>
-            <li>Implemented verification services with FastAPI, Celery and Redis, with role-based access, audit logs and PostgreSQL-backed tests.</li>
-            <li>Combined pattern matching, named entity recognition and checksum validation to identify sensitive data, with LLM-assisted review and human corrections.</li>
-            <li>Designed job dispatch with persistent status, duplicate prevention, retries and cancellation across worker queues.</li>
-            <li>Repaired failing tests, token refresh and fresh-database migrations, and added CI checks that fail closed.</li>
+            <li>Built the data ingestion layer that pulls records from CRM and SaaS APIs, including HubSpot, Salesforce and Dynamics 365, on the open-source loader dlt.</li>
+            <li>Found and fixed a HubSpot authentication bug that made CRM scans return no records.</li>
+            <li>Built Microsoft 365 and Google Workspace integrations with OAuth token refresh, encrypted credentials and a per-tenant Redis rate limiter.</li>
+            <li>Built incremental audit-log sync that saves a checkpoint after each time window, so a failed sync resumes where it stopped.</li>
+            <li>Built rule-based activity alerts, notification deduplication and one-count-per-person rules, so alert totals match their lists.</li>
+            <li>Moved dashboard, API and report figures onto one stored metrics layer, so each number traces back to the run that produced it.</li>
+            <li>Rewrote a large Excel report writer to run much faster, with cell-for-cell identical output checked by a differential test.</li>
           </ul>
         </div>
         <div class="role">
@@ -91,7 +93,7 @@
       </section>
       <section aria-labelledby="education">
         <h2 id="education">Education and certifications</h2>
-        <p>B.E. in Information Technology, 2021 to 2025. TCOER, Savitribai Phule Pune University. CGPA 8.53 out of 10.</p>
+        <p>B.E. in Information Technology, 2021 to 2025. TCOER, Savitribai Phule Pune University. CGPA 7.31 out of 10, First Class.</p>
         <ul>
           <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=3C89FBEBDA81EC0D06C13927A10CA75773E4117F437F99B4B06AF7356D24CC99">Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</a></li>
           <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=3185B297B63CFB0C026C0932DC7862BD722B907FC3332D6BDA2A5D96C927D306">Oracle AI Vector Search Certified Professional</a></li>
