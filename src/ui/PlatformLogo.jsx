@@ -3,7 +3,7 @@ const files = {
   Medium: 'medium.svg', CodePen: 'codepen.svg', LeetCode: 'leetcode.svg',
   GeeksforGeeks: 'geeksforgeeks.svg', Codolio: 'codolio.png', Credly: 'credly.png',
   TIJER: 'tijer.png',
-  PyPI: 'pypi.svg', RemoteOK: 'remoteok.png',
+  PyPI: 'pypi.svg',
 }
 
 export default function PlatformLogo({ platform, fallback = false }) {
