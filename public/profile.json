@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-23T17:45:41.750Z",
+  "generatedAt": "2026-12-23T19:28:33.090Z",
   "canonicalUrl": "https://wtfashwin.github.io/Portfolio/",
   "identity": {
     "name": "Ashwin Upadhyay",
@@ -819,34 +819,6 @@
         "checkedAt": "2026-10-08T16:14:10.336314+00:00",
         "evidenceUrls": [
           "https://tijer.org/tijer/viewpaperforall.php?paper=TIJER2505180"
-        ],
-        "refresh": {
-          "type": "manual"
-        }
-      },
-      {
-        "platform": "Twine",
-        "kind": "Freelance profile",
-        "handle": "AshwinUpadhyay",
-        "url": "https://www.twine.net/AshwinUpadhyay",
-        "status": "verified",
-        "checkedAt": "2026-10-08T16:14:10.336314+00:00",
-        "evidenceUrls": [
-          "https://www.twine.net/AshwinUpadhyay"
-        ],
-        "refresh": {
-          "type": "manual"
-        }
-      },
-      {
-        "platform": "Collective",
-        "kind": "Freelance profile",
-        "handle": "ashwin-upadhyay",
-        "url": "https://www.collective.work/profile/ashwin-upadhyay",
-        "status": "verified",
-        "checkedAt": "2026-10-08T16:14:10.336314+00:00",
-        "evidenceUrls": [
-          "https://www.collective.work/profile/ashwin-upadhyay"
         ],
         "refresh": {
           "type": "manual"

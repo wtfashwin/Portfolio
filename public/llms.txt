@@ -167,8 +167,6 @@ Checked 2026-12-17: 17 merged pull requests to 10 repositories. The 12 below are
 - [Codolio](https://codolio.com/profile/wtfashwin): Coding activity; checked 2026-10-08T16:14:10.336314+00:00.
 - [Credly](https://www.credly.com/users/ashwin-upadhyay.d80bc5d2/badges/credly): Verified credentials; checked 2026-10-08T16:14:10.336314+00:00.
 - [TIJER](https://tijer.org/tijer/viewpaperforall.php?paper=TIJER2505180): Research publication; checked 2026-10-08T16:14:10.336314+00:00.
-- [Twine](https://www.twine.net/AshwinUpadhyay): Freelance profile; checked 2026-10-08T16:14:10.336314+00:00.
-- [Collective](https://www.collective.work/profile/ashwin-upadhyay): Freelance profile; checked 2026-10-08T16:14:10.336314+00:00.
 - [PyPI](https://pypi.org/user/wtfashwin/): Package profile; checked 2026-10-08T16:24:47.736792+00:00.
 - [RemoteOK](https://remoteok.com/@wtfashwin): Professional profile; checked 2026-10-08T16:24:47.736792+00:00.
 
