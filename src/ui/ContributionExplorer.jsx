@@ -16,6 +16,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 // Fixed month names keep the server and browser output identical.
 const shortDate = iso => { const [year, month, day] = iso.slice(0, 10).split('-'); return `${Number(day)} ${MONTHS[month - 1].slice(0, 3)} ${year}` }
 const monthLabel = key => { const [year, month] = key.split('-'); return `${MONTHS[month - 1]} ${year}` }
+const plural = (count, word) => count === 1 ? word : `${word}s`
 
 const entries = mergedRecord.newestFirst
 const months = [...new Set(entries.map(entry => entry.mergedAt.slice(0, 7)))]
@@ -56,6 +57,8 @@ export default function ContributionExplorer() {
   const [releasedOnly, setReleasedOnly] = useState(false)
   const fits = (entry, id = kind) => (id === 'all' || entry.kind === id) && (!releasedOnly || Boolean(entry.release))
   const shown = entries.filter(entry => fits(entry))
+  const projects = new Set(shown.map(entry => entry.repo)).size
+  const released = shown.filter(entry => entry.release).length
   const reset = () => { setKind('all'); setReleasedOnly(false) }
 
   // A link such as #pr-dlt-4739 clears the filters, opens that row and brings it into view.
@@ -80,11 +83,13 @@ export default function ContributionExplorer() {
           <h3 id="cx-title">Every merged pull request</h3>
           <p>Newest first. Pick a kind of change, then open any row to see the problem, what changed and the result.</p>
         </div>
-        <dl className="cx-stats" aria-live="polite">
-          <div><dt>pull requests</dt><dd>{shown.length}</dd></div>
-          <div><dt>projects</dt><dd>{new Set(shown.map(entry => entry.repo)).size}</dd></div>
-          <div><dt>in a release</dt><dd>{shown.filter(entry => entry.release).length}</dd></div>
+        <dl className="cx-stats">
+          <div><dt>{plural(shown.length, 'pull request')}</dt><dd>{shown.length}</dd></div>
+          <div><dt>{plural(projects, 'project')}</dt><dd>{projects}</dd></div>
+          <div><dt>in a release</dt><dd>{released}</dd></div>
         </dl>
+        {/* One sentence for screen readers when a filter changes the counts. */}
+        <p className="sr-only" role="status">{`Showing ${shown.length} ${plural(shown.length, 'pull request')} in ${projects} ${plural(projects, 'project')}, ${released} in a release.`}</p>
       </div>
       <details className="cx-help">
         <summary>What do these words mean?<span aria-hidden="true">+</span></summary>
