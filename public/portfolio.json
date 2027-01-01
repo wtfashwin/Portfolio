@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-01T19:56:42.810Z",
+  "generatedAt": "2027-01-01T20:03:01.693Z",
   "canonicalUrl": "https://wtfashwin.github.io/Portfolio/",
   "dateModified": "2027-01-02",
   "identity": {
@@ -498,7 +498,7 @@
         "plainSummary": "integrate() no longer adds extra area after a series has ended.",
         "problem": "Querying integrate() after a series ended kept adding its last value as if it continued, so results stayed far too large.",
         "change": "Changed integrate() to stop extending the last value forward when no later samples exist.",
-        "result": "Released in v1.145.0, and its release notes list the fix. A test was added. A maintainer thanked the author.",
+        "result": "Released in v1.145.0 and in the v1.136.11 long-term support release, both on 8 June 2026. Both sets of release notes list the fix. A test was added. A maintainer thanked the author.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-06-01T12:34:43Z",

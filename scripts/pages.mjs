@@ -315,7 +315,7 @@ function contributionRecord({ mergedRecord, up }) {
               <th scope="row"><a href="${entry.url}">${escapeHtml(entry.repo)} ${entry.num}</a></th>
               <td>${escapeHtml(entry.note)}${entry.num === '#4739' ? ` <a href="${up}${caseStudyPath}">Read the case study</a>.` : ''}</td>
               <td class="date">${time(entry.mergedAt)}</td>
-              <td class="date release">${entry.release ? `<span class="label">Released </span><a href="${entry.release.url}">${escapeHtml(entry.release.tag)}</a> ${time(entry.release.date)}` : '<span class="label">Released </span>Not recorded'}</td>
+              <td class="date release">${entry.release ? `<span class="label">Released </span><a href="${entry.release.url}">${escapeHtml(entry.release.tag)}</a> ${time(entry.release.date)}` : '<span class="label">Released </span>Not yet'}</td>
             </tr>`
   const table = (id, caption, entries) => `        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="${id}">
         <table class="record">
@@ -362,7 +362,7 @@ ${mergedRecord.quotes.map((quote) => `        <blockquote cite="${quote.url}">
         <ul>
           <li>Only merged pull requests count. Open and closed submissions, issues and comments do not.</li>
           <li>Pull requests to my own repositories are left out.</li>
-          <li>The Released column names the first tagged release that contains the merge, checked on ${time(mergedRecord.checkedAt)}. Where it says Not recorded, I did not confirm one.</li>
+          <li>The Released column names the first full release, not a pre-release, that contains the merge, checked on ${time(mergedRecord.checkedAt)}. Where it says Not yet, no release contained it on that date.</li>
           <li>GitHub’s search may show one fewer. On the check date its results left out <a href="${pr('rahilp/second-brain-cloudflare', 389)}">Second Brain #389</a>, which its own page shows as merged.</li>
           <li>A merge means that the maintainers accepted the change. It does not mean that they endorse me, and I have no figures for production impact.</li>
         </ul>
