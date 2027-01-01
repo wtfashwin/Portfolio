@@ -72,6 +72,7 @@ function layout(data) {
   <meta name="theme-color" content="#171610">
   <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="${up}favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="${up}favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="${up}favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="${up}apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="${up}fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>

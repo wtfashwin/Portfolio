@@ -11,14 +11,20 @@ const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, '
 const textContent = html => html.replace(/<[^>]*>/g, '').trim()
 
 const iconLinks = html => tags(html, 'link').filter(tag => /\bicon\b/.test(tag.rel || ''))
-function assertIcons(html, label) {
+// Every icon link must point at a real file of the size it claims.
+async function assertIcons(html, label, directory, pagePath) {
   const icons = iconLinks(html)
-  assert.ok(icons.length >= 3, `${label} must link real icons`)
   assert.ok(!icons.some(tag => tag.href.startsWith('data:')), `${label} must not use a data URI icon`)
   assert.ok(icons.some(tag => tag.type === 'image/svg+xml' && tag.href.endsWith('favicon.svg')), `${label} needs the SVG icon`)
-  const png = icons.find(tag => tag.sizes === '48x48')
-  assert.ok(png && png.href.endsWith('favicon-48.png'), `${label} needs a 48 pixel PNG icon`)
+  for (const size of [48, 96, 192]) {
+    const png = icons.find(tag => tag.sizes === `${size}x${size}`)
+    assert.ok(png && png.href.endsWith(`favicon-${size}.png`), `${label} needs a ${size} pixel PNG icon`)
+  }
   assert.ok(icons.some(tag => tag.rel === 'apple-touch-icon' && tag.sizes === '180x180'), `${label} needs an Apple touch icon`)
+  for (const tag of icons) {
+    const file = await readFile(resolve(directory, pagePath, tag.href)).catch(() => assert.fail(`${label} links a missing icon: ${tag.href}`))
+    if (tag.href.endsWith('.png')) assert.equal(`${file.readUInt32BE(16)}x${file.readUInt32BE(20)}`, tag.sizes, `${label} icon ${tag.href} must match its sizes attribute`)
+  }
 }
 function assertBreadcrumb(node, canonicalUrl, url, label) {
   assert.equal(node['@type'], 'BreadcrumbList', `${label} needs a BreadcrumbList`)
@@ -48,7 +54,7 @@ async function checkStandalonePages(directory, profile, home, sitemapUrls) {
     assert.equal(blocks.length, 2, `${page.path} must carry its page block and a breadcrumb block`)
     const [block, crumbs] = blocks
     assertBreadcrumb(crumbs, profile.canonicalUrl, url, page.path)
-    assertIcons(html, page.path)
+    await assertIcons(html, page.path, directory, page.path)
     const personId = `${profile.canonicalUrl}#person`
     assert.equal((block.author || block.about || block.mainEntity)['@id'], personId, `${page.path} must reuse the homepage Person.`)
     if (page.article) {
@@ -74,7 +80,7 @@ async function checkStandalonePages(directory, profile, home, sitemapUrls) {
   // The hand-written guide skips the shared layout, so check it separately.
   const guideUrl = `${profile.canonicalUrl}complaint-ranking/`
   const guide = await readFile(resolve(directory, 'complaint-ranking/index.html'), 'utf8')
-  assertIcons(guide, 'complaint-ranking/')
+  await assertIcons(guide, 'complaint-ranking/', directory, 'complaint-ranking/')
   for (const property of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'og:image:alt']) {
     assert.ok(tags(guide, 'meta').some(tag => tag.property === property && tag.content), `complaint-ranking must set ${property}`)
   }
@@ -155,7 +161,7 @@ export async function checkCrawlerBuild(directory) {
   const writingList = graph.find(node => node['@id'] === `${profile.canonicalUrl}#writing`)
   assert.deepEqual(writingList.itemListElement.map(({ item }) => item.url), profile.writing.map(entry => entry.url), 'JSON-LD must list the writing records')
   assert.deepEqual(kaggleList.itemListElement.map(item => item.url), profile.platformRecords.kaggle.competitions.map(entry => entry.url), 'JSON-LD must list the Kaggle competitions')
-  assertIcons(html, 'home')
+  await assertIcons(html, 'home', directory, '')
   assert.equal(person.worksFor.name, profile.identity.employer)
   assert.equal(Object.keys(person.worksFor).sort().join(), '@type,name', 'worksFor must carry the employer name only.')
   assert.equal(person.alumniOf.name, profile.identity.education)
