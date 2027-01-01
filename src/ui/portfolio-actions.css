@@ -31,7 +31,9 @@
 @media(max-width:800px) {
  .nav { gap:12px; }
  .command-trigger { width:44px; padding:10px; margin-left:auto; }
- .command-trigger-label,.command-trigger kbd { display:none; }
+ .command-trigger kbd { display:none; }
+ /* The word stays in the accessible name when only the icon shows. */
+ .command-trigger-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
  .mobile-menu { margin-left:0; }
  .credential-filters { grid-template-columns:1fr 1fr; }
  .credential-filters label:first-child { grid-column:1 / -1; }

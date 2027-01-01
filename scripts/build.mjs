@@ -6,6 +6,7 @@ for (const args of [
   ['scripts/generate-profile.mjs'],
   ['node_modules/vite/bin/vite.js', 'build'],
   ['scripts/prerender.mjs'],
+  ['scripts/add-analytics.mjs'],
   ['scripts/check-crawlers.mjs'],
 ]) {
   const result = spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit' })

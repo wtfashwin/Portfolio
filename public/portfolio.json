@@ -1,8 +1,12 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-23T19:51:40.233Z",
+  "generatedAt": "2027-01-01T20:07:40.703Z",
   "canonicalUrl": "https://wtfashwin.github.io/Portfolio/",
+  "dateModified": "2027-01-02",
   "identity": {
+    "employer": "Sylox",
+    "education": "TCOER, Savitribai Phule Pune University",
+    "avatar": "https://avatars.githubusercontent.com/u/95757821",
     "name": "Ashwin Upadhyay",
     "role": "Backend & Applied AI Engineer",
     "location": "Pune, India",
@@ -17,6 +21,7 @@
       "geeksforgeeks": "https://www.geeksforgeeks.org/profile/wtfashwin",
       "credly": "https://www.credly.com/users/ashwin-upadhyay.d80bc5d2/badges/credly",
       "achievements": "https://github.com/wtfashwin/wtfashwin/blob/main/ACHIEVEMENTS.md",
+      "openSourceRecord": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
       "oss": "https://wtfashwin.github.io/Portfolio/open-source/",
       "medium": "https://medium.com/@ashwinupadhyay",
       "hashnode": "https://hashnode.com/@wtfashwin",
@@ -25,7 +30,7 @@
       "huggingface": "https://huggingface.co/wtfashwin"
     },
     "page": {
-      "title": "Ashwin Upadhyay · Backend & Applied AI Engineer · Python, FastAPI",
+      "title": "Ashwin Upadhyay · Backend & Applied AI Engineer",
       "description": "Backend and applied AI engineer in Pune, India. Python APIs, data pipelines and secure AI workflows. Merged fixes in dlt, Prefect and VictoriaMetrics."
     },
     "knowsAbout": [
@@ -210,6 +215,48 @@
       }
     },
     {
+      "name": "Twiggy Genie",
+      "role": "Creator",
+      "focus": "Food ordering over MCP with safety rules in code",
+      "summary": [
+        "MCP server with 18 typed tools and a chat agent, both on one Next.js app with a commerce API and order simulator.",
+        "Allergy, diet and large-total rules run in code. Each order needs a single-use confirmation id, and hidden instructions in restaurant text are scanned and removed.",
+        "Tests run with a 100% coverage gate, and recorded eval runs and scale measurements are in the repository."
+      ],
+      "technologies": [
+        "MCP",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "sourceUrl": "https://github.com/wtfashwin/twiggy-genie",
+      "evidenceType": "public source implementation",
+      "evidence": {
+        "checkedAt": "2027-01-02",
+        "sourceCommit": "f3220f69a64d3af4433f8ffc9d495ab5b96fb823",
+        "sourceUrl": "https://github.com/wtfashwin/twiggy-genie/tree/f3220f69a64d3af4433f8ffc9d495ab5b96fb823",
+        "verificationLinks": [
+          {
+            "label": "CI on main: checks, coverage, build and MCP smoke test",
+            "url": "https://github.com/wtfashwin/twiggy-genie/actions/runs/52078635753"
+          },
+          {
+            "label": "Live app",
+            "url": "https://twig-brown.vercel.app"
+          },
+          {
+            "label": "Recorded eval results",
+            "url": "https://github.com/wtfashwin/twiggy-genie/tree/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/evals/results"
+          },
+          {
+            "label": "Injection scanner source",
+            "url": "https://github.com/wtfashwin/twiggy-genie/blob/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/src/core/sanitize.ts"
+          }
+        ],
+        "scope": "GitHub Actions passed on 27 Dec 2026 at this commit: type check, lint, tests with a 100% coverage gate, build, an MCP smoke test on the built server, and a Postgres 17 test run. The live app answered its health check on 2 Jan 2027 with 120 restaurants and 3,000 dishes. Eval runs on 26 Dec 2026 did not finish every task and used free model tiers. Claude Code wrote most of the code under the owner's plan, as the README states. No licence file, no real orders or payments."
+      }
+    },
+    {
       "name": "Context Dock",
       "role": "Creator",
       "focus": "Native macOS developer tool",
@@ -265,6 +312,18 @@
       }
     }
   ],
+  "otherPublicWork": {
+    "checkedAt": "2027-01-02",
+    "note": "Other public repositories, each with its state. Not production claims.",
+    "items": [
+      {
+        "name": "inflekt",
+        "url": "https://github.com/wtfashwin/inflekt",
+        "status": "Research tool",
+        "line": "Tracks the J-curve stage of Indian listed companies with a Python pipeline and a browser site. It is a research tool, not advice."
+      }
+    ]
+  },
   "caseStudies": [
     {
       "title": "Why a Python generator still loaded the whole Parquet file",
@@ -352,11 +411,11 @@
     }
   ],
   "upstreamContributions": {
-    "checkedAt": "2026-12-17",
+    "checkedAt": "2027-01-02",
     "method": "GitHub GraphQL user.pullRequests(states: MERGED) for wtfashwin, excluding repositories owned by wtfashwin. Each record was then read from the pull request API.",
-    "mergedTotal": 17,
+    "mergedTotal": 18,
     "repositoryCount": 10,
-    "selectedCount": 12,
+    "selectedCount": 13,
     "scope": "Merged pull requests by wtfashwin to repositories owned by other people. These are contributions, not employment. Accepted changes do not imply endorsement or measured production impact.",
     "fullRecordUrl": "https://wtfashwin.github.io/Portfolio/open-source/",
     "records": [
@@ -367,11 +426,21 @@
         "summary": "Stream Parquet batches into one ADBC ingest call instead of decoding the whole file first.",
         "area": "Bounded memory",
         "url": "https://github.com/dlt-hub/dlt/pull/4739",
+        "kind": "Bug fix",
+        "plainSummary": "Loading large data files into databases now uses far less memory.",
+        "problem": "Loading a Parquet file (a column-based data file) read it all into memory first, so big files used lots of memory.",
+        "change": "Changed the loader to pass rows to the database driver in small batches, and removed a SQL Server-only workaround.",
+        "result": "Released in 1.34.0. In a 6 million row test, peak memory fell from 1,614 MB to about 313 MB.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-12-10T13:53:33Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "1.34.0",
+          "date": "2026-12-22T15:43:21Z",
+          "url": "https://github.com/dlt-hub/dlt/releases/tag/1.34.0"
+        }
       },
       {
         "repository": "dlt-hub/dlt",
@@ -380,11 +449,21 @@
         "summary": "Load Parquet row groups one at a time for SQL Server. Replaced by #4739.",
         "area": "Bounded memory",
         "url": "https://github.com/dlt-hub/dlt/pull/3947",
+        "kind": "Bug fix",
+        "plainSummary": "Loading large data files into SQL Server no longer runs out of memory.",
+        "problem": "Loading a Parquet file (a column-based data file) bigger than memory into SQL Server made the process run out of memory.",
+        "change": "Changed the SQL Server loader to send each block of rows to the driver separately, keeping one commit per file.",
+        "result": "Released in 1.28.0. Tests were added. A maintainer approved it and called it a really nice upgrade.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-05-29T08:20:53Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "1.28.0",
+          "date": "2026-06-15T16:14:02Z",
+          "url": "https://github.com/dlt-hub/dlt/releases/tag/1.28.0"
+        }
       },
       {
         "repository": "PrefectHQ/prefect",
@@ -393,11 +472,21 @@
         "summary": "Let a refreshed task result overwrite the existing Azure blob, with a regression test that writes the same key twice.",
         "area": "Reliable storage",
         "url": "https://github.com/PrefectHQ/prefect/pull/22035",
+        "kind": "Bug fix",
+        "plainSummary": "Rewriting a saved task result in Azure Blob Storage now replaces the old file.",
+        "problem": "Re-running a task with cache refresh on failed with a \"blob already exists\" error when results were stored in Azure Blob Storage.",
+        "change": "Made the Azure write step pass an overwrite setting, so saving a result under an existing name replaces the old blob.",
+        "result": "Released in 3.7.2. A test that failed before the fix now passes. A maintainer approved it.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-05-20T17:45:45Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "3.7.2",
+          "date": "2026-05-23T00:20:53Z",
+          "url": "https://github.com/PrefectHQ/prefect/releases/tag/3.7.2"
+        }
       },
       {
         "repository": "VictoriaMetrics/VictoriaMetrics",
@@ -406,11 +495,21 @@
         "summary": "Stop integrate() from adding area beyond the last observation of a series that has ended.",
         "area": "Correct calculations",
         "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974",
+        "kind": "Bug fix",
+        "plainSummary": "integrate() no longer adds extra area after a series has ended.",
+        "problem": "Querying integrate() after a series ended kept adding its last value as if it continued, so results stayed far too large.",
+        "change": "Changed integrate() to stop extending the last value forward when no later samples exist.",
+        "result": "Released in v1.145.0 and in the v1.136.11 long-term support release, both on 8 June 2026. Both sets of release notes list the fix. A test was added. A maintainer thanked the author.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-06-01T12:34:43Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "v1.145.0",
+          "date": "2026-06-08T10:54:11Z",
+          "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.145.0"
+        }
       },
       {
         "repository": "rahilp/second-brain-cloudflare",
@@ -419,11 +518,44 @@
         "summary": "Reject writes that name a team the member has not joined instead of falling back to another workspace. Named in the project's 4.0.2 changelog.",
         "area": "Access control",
         "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389",
+        "kind": "Security",
+        "plainSummary": "Writes naming a team the member has not joined are now rejected.",
+        "problem": "A write that named a team outside the member's teams went to a different workspace instead of being refused.",
+        "change": "Made the write check throw an error when a named team is not one the member has joined.",
+        "result": "Released in installer-v4.0.2 and named in its changelog. A unit test and an integration test cover the rejection.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-10-30T01:12:14Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "installer-v4.0.2",
+          "date": "2026-11-10T03:48:15Z",
+          "url": "https://github.com/rahilp/second-brain-cloudflare/releases/tag/installer-v4.0.2"
+        }
+      },
+      {
+        "repository": "rahilp/second-brain-cloudflare",
+        "pullRequest": "#487",
+        "title": "Stop chunkText from re-chunking the tail of the last chunk",
+        "summary": "Long memories no longer get an extra search entry that repeats the end of the last one. It cost an extra embedding each time. Shipped in 4.2.7.",
+        "area": "Search quality",
+        "url": "https://github.com/rahilp/second-brain-cloudflare/pull/487",
+        "kind": "Bug fix",
+        "plainSummary": "Long texts no longer get a duplicate final search entry.",
+        "problem": "Splitting long text added a last piece that sat fully inside the previous one, causing a duplicate search entry and extra cost.",
+        "change": "Made the text splitter stop once a piece reaches the end of the text. Earlier pieces and their IDs stay the same.",
+        "result": "Released in installer-v4.2.7 and credited in its changelog. A new test covers it. A 2,900-character example now gives two pieces, not three.",
+        "author": "wtfashwin",
+        "status": "merged",
+        "mergedAt": "2026-12-27T13:59:35Z",
+        "selected": true,
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "installer-v4.2.7",
+          "date": "2026-12-27T15:02:04Z",
+          "url": "https://github.com/rahilp/second-brain-cloudflare/releases/tag/installer-v4.2.7"
+        }
       },
       {
         "repository": "langfuse/langfuse-python",
@@ -432,11 +564,21 @@
         "summary": "Allow wrapt 2.x so the SDK installs where it is already pinned, such as GCP Cloud Composer.",
         "area": "Compatibility",
         "url": "https://github.com/langfuse/langfuse-python/pull/1664",
+        "kind": "Bug fix",
+        "plainSummary": "The package now installs alongside wrapt 2.x, including on GCP Cloud Composer.",
+        "problem": "The package refused wrapt 2.x, a Python library, so installs failed where 2.x was already required, such as GCP Cloud Composer.",
+        "change": "Changed the allowed wrapt version range from below 2 to below 3 and regenerated the lock file.",
+        "result": "Released in v4.8.1. The PR reports that wrapt 2.1.2 installs and the OpenAI integration still works. A maintainer thanked the author.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-06-15T11:35:48Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "v4.8.1",
+          "date": "2026-06-15T20:40:13Z",
+          "url": "https://github.com/langfuse/langfuse-python/releases/tag/v4.8.1"
+        }
       },
       {
         "repository": "TracecatHQ/tracecat",
@@ -445,11 +587,21 @@
         "summary": "Add an optional source-field filter so a workflow can request only the Elastic Security alert fields it needs.",
         "area": "Security workflows",
         "url": "https://github.com/TracecatHQ/tracecat/pull/2715",
+        "kind": "Feature",
+        "plainSummary": "Workflows can now ask Elastic Security alerts for only the fields they need.",
+        "problem": "Listing Elastic Security alerts always returned every field, about 99 per alert. Workflows could not ask for fewer fields.",
+        "change": "Added an optional source_fields input that takes a list of field names or an includes and excludes object.",
+        "result": "Released in 1.0.0-beta.49. Tests for four input cases were added. Calls without source_fields behave as before.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-06-12T19:02:09Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "1.0.0-beta.49",
+          "date": "2026-06-15T15:59:18Z",
+          "url": "https://github.com/TracecatHQ/tracecat/releases/tag/1.0.0-beta.49"
+        }
       },
       {
         "repository": "unslothai/unsloth",
@@ -458,11 +610,21 @@
         "summary": "Hide chat threads that do not match the search.",
         "area": "Search",
         "url": "https://github.com/unslothai/unsloth/pull/5651",
+        "kind": "Bug fix",
+        "plainSummary": "Chat search hides threads that do not match and shows \"No chats match.\"",
+        "problem": "Searching for text that matched nothing still listed unrelated chat threads, so the \"No chats match.\" message never appeared.",
+        "change": "Added a search filter that keeps a thread only when every word of the query appears in its title or preview.",
+        "result": "Released in v0.1.44-beta. The PR reports that the type check passes.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-06-03T12:04:01Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "v0.1.44-beta",
+          "date": "2026-06-03T14:35:44Z",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.44-beta"
+        }
       },
       {
         "repository": "unslothai/unsloth",
@@ -471,11 +633,21 @@
         "summary": "Re-enable Send when the browser never reports the end of IME text input.",
         "area": "Input handling",
         "url": "https://github.com/unslothai/unsloth/pull/5551",
+        "kind": "Bug fix",
+        "plainSummary": "The Send button no longer gets stuck after typing Chinese text in chat.",
+        "problem": "Send stayed disabled after Chinese text was committed in Chrome with a Windows Subsystem for Linux host, because no end-of-typing event arrived.",
+        "change": "Added a 2.5 second timer to both chat input boxes that clears the stuck typing state if no end signal arrives.",
+        "result": "Released in v0.1.405-beta. A new browser test covers the case, and two new source checks guard the timer.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-05-18T13:30:38Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "v0.1.405-beta",
+          "date": "2026-05-18T13:40:58Z",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.405-beta"
+        }
       },
       {
         "repository": "unslothai/unsloth",
@@ -484,11 +656,21 @@
         "summary": "Correct the documented streaming default for chat completions.",
         "area": "Documentation",
         "url": "https://github.com/unslothai/unsloth/pull/5524",
+        "kind": "Docs and CI",
+        "plainSummary": "Chat completions docs now say responses are not streamed unless requested.",
+        "problem": "The docs for the chat completions endpoint said streaming was the default, but the code already defaulted to a single reply.",
+        "change": "Changed the endpoint's help text to list non-streaming as the default, and added a test that posts without the stream field.",
+        "result": "Released in v0.1.405-beta. A new test checks that a request without the stream field gets a non-streaming reply.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-05-17T21:19:50Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02",
+        "release": {
+          "tag": "v0.1.405-beta",
+          "date": "2026-05-18T13:40:58Z",
+          "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.405-beta"
+        }
       },
       {
         "repository": "ParisNeo/lollms-webui",
@@ -497,11 +679,16 @@
         "summary": "Ship with code execution turned off by default.",
         "area": "Safer defaults",
         "url": "https://github.com/ParisNeo/lollms-webui/pull/688",
+        "kind": "Security",
+        "plainSummary": "Fresh installs no longer allow running Python code unless the user turns it on.",
+        "problem": "The shipped config turned on code execution, so a fresh install allowed remote Python code to run by default.",
+        "change": "Changed the shipped config setting turn_on_code_execution from true to false, and added a changelog note. Users can still enable it themselves.",
+        "result": "A maintainer approved it. It closes the linked issue. No release contains it.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-08-13T09:07:50Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02"
       },
       {
         "repository": "ParisNeo/lollms-webui",
@@ -510,11 +697,16 @@
         "summary": "Rewrite a path-check regex so its limit is easier to read, with the same matching behaviour, and add 80 regression cases.",
         "area": "Regression tests",
         "url": "https://github.com/ParisNeo/lollms-webui/pull/690",
+        "kind": "Security",
+        "plainSummary": "A file-path safety check is now easier to read, and 80 tests guard it.",
+        "problem": "A past report showed \"../\" paths slipping past a file-path check. The current rule was correct but easy to misread.",
+        "change": "Rewrote the path-check rule in two functions to spell out \"two or more dots\", and added a test file of 80 cases.",
+        "result": "A maintainer approved it. Tests confirm \"../etc/passwd\" and similar paths are rejected with an HTTP 400 error. No release contains it.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-08-13T09:10:26Z",
         "selected": true,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02"
       },
       {
         "repository": "ParisNeo/lollms-webui",
@@ -523,11 +715,16 @@
         "summary": "Fill in leftover placeholders in the contributing guide.",
         "area": "Documentation",
         "url": "https://github.com/ParisNeo/lollms-webui/pull/689",
+        "kind": "Docs and CI",
+        "plainSummary": "The contributing guide names the project and has no broken style guide link.",
+        "problem": "The contributing guide still showed template text for the project name and linked to a style guide page that does not exist.",
+        "change": "Replaced the placeholder with the project name lollms-webui and swapped the dead link for a note to match surrounding code style.",
+        "result": "A maintainer approved it. No release contains it.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-08-13T09:08:40Z",
         "selected": false,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02"
       },
       {
         "repository": "talosprotocol/talos-sdk-py",
@@ -536,11 +733,16 @@
         "summary": "Accept server-sent event fields without a space after the colon and skip empty data.",
         "area": "Streaming",
         "url": "https://github.com/talosprotocol/talos-sdk-py/pull/3",
+        "kind": "Bug fix",
+        "plainSummary": "Streaming accepts events with no space after the colon and ignores empty data lines.",
+        "problem": "Streaming missed data lines with no space after the colon. Empty data lines caused a decoding error that blocked later task updates.",
+        "change": "Changed the stream parser to accept \"data:\" with or without a space, and to skip empty data lines before decoding them.",
+        "result": "Six new tests for empty data lines failed before the fix. A maintainer approved it. No release contains it.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-10-24T08:32:26Z",
         "selected": false,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02"
       },
       {
         "repository": "talosprotocol/talos-sdk-py",
@@ -549,11 +751,16 @@
         "summary": "Restore the standalone SDK lint and test setup.",
         "area": "CI",
         "url": "https://github.com/talosprotocol/talos-sdk-py/pull/5",
+        "kind": "Docs and CI",
+        "plainSummary": "Lint and test checks work again, with existing lint and type errors fixed.",
+        "problem": "The project's standalone checks did not install its development tools or shared test files. The code also had lint and type errors.",
+        "change": "Changed the checks to install development tools and a fixed version of shared test files. Fixed existing lint and type errors.",
+        "result": "The PR reports 112 tests passing and no type errors in 55 source files. A maintainer approved it. No release contains it.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-10-24T08:30:22Z",
         "selected": false,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02"
       },
       {
         "repository": "Andyy0007/insta-collab-expensse-tracker",
@@ -562,11 +769,16 @@
         "summary": "Fix a missing favicon, unclear sign-in and rate-limit errors, and demo-row buttons that did nothing.",
         "area": "Web app",
         "url": "https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/1",
+        "kind": "Bug fix",
+        "plainSummary": "Sign-up and sign-in errors are clearer, and demo-row buttons now work.",
+        "problem": "Sign-up showed a raw rate-limit message, the browser logged a missing icon error, and demo-row buttons such as Edit did nothing.",
+        "change": "Added a built-in tab icon, plain-language sign-in error messages, and changed demo record ids to text so row buttons match them.",
+        "result": "The PR reports that Edit now opens a filled form for a demo deal, with no console errors. No release contains it.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-10-15T03:17:53Z",
         "selected": false,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02"
       },
       {
         "repository": "Andyy0007/insta-collab-expensse-tracker",
@@ -575,11 +787,50 @@
         "summary": "Add CSV export, a sortable table and accessibility improvements.",
         "area": "Web app",
         "url": "https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/2",
+        "kind": "Feature",
+        "plainSummary": "Deals can be exported to a spreadsheet file and sorted by any column.",
+        "problem": "The deals table could not be exported or sorted, and the new-deal dialog and filters lacked keyboard and screen reader support.",
+        "change": "Added a spreadsheet export button, sortable column headers, screen reader labels, and a dialog that holds Tab focus and closes on Escape.",
+        "result": "The PR reports that sorting, the dialog and the export were tested in a browser with demo data. No release contains it.",
         "author": "wtfashwin",
         "status": "merged",
         "mergedAt": "2026-10-15T03:18:30Z",
         "selected": false,
-        "checkedAt": "2026-12-17"
+        "checkedAt": "2027-01-02"
+      }
+    ],
+    "maintainerQuotes": [
+      {
+        "author": "rahilp",
+        "repository": "rahilp/second-brain-cloudflare",
+        "number": 487,
+        "date": "2026-12-27",
+        "url": "https://github.com/rahilp/second-brain-cloudflare/pull/487#issuecomment-8122154305",
+        "text": "Thanks for finding and fixing this @wtfashwin! Shipped in 4.2.7 (#489). Avoiding duplicate tail embeddings and keeping the earlier chunk IDs untouched is huge."
+      },
+      {
+        "author": "rudolfix",
+        "repository": "dlt-hub/dlt",
+        "number": 3947,
+        "date": "2026-05-27",
+        "url": "https://github.com/dlt-hub/dlt/pull/3947#issuecomment-4556288411",
+        "text": "@wtfashwin I reviewed this PR. this is really nice upgrade!"
+      },
+      {
+        "author": "anuunchin",
+        "repository": "dlt-hub/dlt",
+        "number": 4739,
+        "date": "2026-12-10",
+        "url": "https://github.com/dlt-hub/dlt/pull/4739#issuecomment-7587613656",
+        "text": "Thanks for the fix!"
+      },
+      {
+        "author": "makasim",
+        "repository": "VictoriaMetrics/VictoriaMetrics",
+        "number": 10974,
+        "date": "2026-06-01",
+        "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974#issuecomment-4592646399",
+        "text": "Thank you for the contribution!"
       }
     ]
   },
@@ -930,7 +1181,7 @@
       "category": "professional",
       "period": "Dec 2025",
       "summary": "Identity security concepts for systems shaped by AI.",
-      "url": "https://www.linkedin.com/in/upadhyayashwin/overlay/Certifications/1941196376/treasury/?profileId=ACoAACoEXhsBoRSy1GtJ2ZRN8QPPUEeXhcKrgNU"
+      "url": "https://www.linkedin.com/in/upadhyayashwin/details/certifications/"
     },
     {
       "issuer": "Oracle",
@@ -1264,7 +1515,7 @@
         {
           "checkedAt": "2026-10-14T20:36:56.285997+00:00",
           "id": "playground-series-s6e10",
-          "notebookUrl": null,
+          "notebookUrl": "https://www.kaggle.com/code/ashwinupadhyay/airline-oof-stacking-controls-gains-and-replay",
           "previousSubmissions": [
             {
               "checkedAt": "2026-10-08T11:36:58.861865+00:00",
@@ -1284,12 +1535,6 @@
           ],
           "publicMetric": "ROC AUC",
           "publicScore": 0.9596,
-          "rankSnapshot": {
-            "canChange": true,
-            "checkedAt": "2026-10-14T20:36:56.285997+00:00",
-            "rank": 913,
-            "teamCount": 1851
-          },
           "scoreState": "scored",
           "status": "COMPLETE",
           "submissionRef": 57194672,
@@ -1297,7 +1542,14 @@
           "url": "https://www.kaggle.com/competitions/playground-series-s6e10",
           "validationMetric": "ROC AUC",
           "validationScope": "Fixed 50/50 CPU/GPU blend selected from pooled development before scoring a 111,942-row fresh holdout. The holdout was part of the earlier development pool and is distinct from the public leaderboard.",
-          "validationScore": 0.9602769654320251
+          "validationScore": 0.9602769654320251,
+          "finalStanding": {
+            "rank": 651,
+            "teamCount": 3734,
+            "checkedAt": "2027-01-02",
+            "source": "https://www.kaggle.com/ashwinupadhyay/competitions",
+            "state": "Competition completed; final position as listed on the public profile."
+          }
         }
       ],
       "generatedAt": "2026-10-14T23:05:01.872Z",
@@ -1310,11 +1562,11 @@
       "schemaVersion": 1
     },
     "leetcode": {
-      "checkedAt": "2026-10-08",
+      "checkedAt": "2027-01-02",
       "url": "https://leetcode.com/u/wtfashwin/",
-      "summary": "923 problems",
-      "detail": "LeetCode: 155 hard, contest rating 1,752, and 32 badges.",
-      "evidenceType": "dated profile snapshot; not refreshed during this build"
+      "summary": "943 problems",
+      "detail": "LeetCode: 160 hard, contest rating 1,752, and 32 badges.",
+      "evidenceType": "dated profile snapshot read from the public LeetCode GraphQL API; not refreshed during this build"
     }
   }
 }

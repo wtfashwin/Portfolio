@@ -4,11 +4,40 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { pages } from './pages.mjs'
+import { counterTag } from './analytics.mjs'
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]))
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/g)].map(([, name, , value]) => [name.toLowerCase(), value]))
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map(([tag]) => attributes(tag))
 const textContent = html => html.replace(/<[^>]*>/g, '').trim()
+
+const iconLinks = html => tags(html, 'link').filter(tag => /\bicon\b/.test(tag.rel || ''))
+// Every icon link must point at a real file of the size it claims.
+async function assertIcons(html, label, directory, pagePath) {
+  const icons = iconLinks(html)
+  assert.ok(!icons.some(tag => tag.href.startsWith('data:')), `${label} must not use a data URI icon`)
+  assert.ok(icons.some(tag => tag.type === 'image/svg+xml' && tag.href.endsWith('favicon.svg')), `${label} needs the SVG icon`)
+  for (const size of [48, 96, 192]) {
+    const png = icons.find(tag => tag.sizes === `${size}x${size}`)
+    assert.ok(png && png.href.endsWith(`favicon-${size}.png`), `${label} needs a ${size} pixel PNG icon`)
+  }
+  assert.ok(icons.some(tag => tag.rel === 'apple-touch-icon' && tag.sizes === '180x180'), `${label} needs an Apple touch icon`)
+  for (const tag of icons) {
+    const file = await readFile(resolve(directory, pagePath, tag.href)).catch(() => assert.fail(`${label} links a missing icon: ${tag.href}`))
+    if (tag.href.endsWith('.png')) assert.equal(`${file.readUInt32BE(16)}x${file.readUInt32BE(20)}`, tag.sizes, `${label} icon ${tag.href} must match its sizes attribute`)
+  }
+}
+// With a GoatCounter code every page carries the pinned counter once; without one, none does.
+function assertCounter(html, label) {
+  const tag = counterTag()
+  assert.equal(html.split('data-goatcounter=').length - 1, tag ? 1 : 0, `${label} must carry the page view counter ${tag ? 'once' : 'nowhere'}`)
+  if (tag) assert.ok(html.includes(tag), `${label} must use the pinned counter script`)
+}
+function assertBreadcrumb(node, canonicalUrl, url, label) {
+  assert.equal(node['@type'], 'BreadcrumbList', `${label} needs a BreadcrumbList`)
+  assert.deepEqual(node.itemListElement.map(item => [item.position, item.item]), [[1, canonicalUrl], [2, url]], `${label} breadcrumb must run Home to this page`)
+  for (const item of node.itemListElement) assert.ok(item.name, `${label} breadcrumb items need names`)
+}
 
 // Every page must work from its own HTML file: no script, its own metadata,
 // one shared author identity, and internal links that resolve in the build.
@@ -23,18 +52,24 @@ async function checkStandalonePages(directory, profile, home, sitemapUrls) {
     assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `${page.path} must be its own canonical URL`)
     assert.ok(html.includes(`<meta property="og:url" content="${url}">`))
     assert.equal((html.match(/<h1\b/g) || []).length, 1, `${page.path} must have one h1`)
-    assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")/, `${page.path} must not need JavaScript`)
+    assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")(?! data-goatcounter=)/, `${page.path} must not need JavaScript`)
+    assertCounter(html, page.path)
     titles.push(html.match(/<title>(.*?)<\/title>/)[1])
     descriptions.push(tags(html, 'meta').find(tag => tag.name === 'description').content)
     const card = await readFile(resolve(directory, page.image))
     assert.deepEqual([card.readUInt32BE(16), card.readUInt32BE(20)], [1200, 630], `${page.image} must be 1200 by 630`)
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json))
-    assert.equal(blocks.length, 1, `${page.path} must carry one JSON-LD block`)
-    const [block] = blocks
+    assert.equal(blocks.length, 2, `${page.path} must carry its page block and a breadcrumb block`)
+    const [block, crumbs] = blocks
+    assertBreadcrumb(crumbs, profile.canonicalUrl, url, page.path)
+    await assertIcons(html, page.path, directory, page.path)
     const personId = `${profile.canonicalUrl}#person`
     assert.equal((block.author || block.about || block.mainEntity)['@id'], personId, `${page.path} must reuse the homepage Person.`)
     if (page.article) {
       assert.equal(block['@type'], 'Article')
+      assert.ok(block.headline.length <= 110, 'Article headline must stay within 110 characters.')
+      assert.equal(block.publisher['@id'], personId, 'Article needs a publisher.')
+      assert.deepEqual([block.image.width, block.image.height], [1200, 630], 'Article image must be an ImageObject with its size.')
       assert.ok(html.includes(`datetime="${page.published}"`), 'The publication date must be visible.')
     }
     if (block['@type'] === 'CollectionPage') {
@@ -50,9 +85,30 @@ async function checkStandalonePages(directory, profile, home, sitemapUrls) {
       await readFile(resolve(directory, relative, target.pathname.endsWith('/') ? 'index.html' : ''))
     }
   }
+  // The hand-written guide skips the shared layout, so check it separately.
+  const guideUrl = `${profile.canonicalUrl}complaint-ranking/`
+  const guide = await readFile(resolve(directory, 'complaint-ranking/index.html'), 'utf8')
+  await assertIcons(guide, 'complaint-ranking/', directory, 'complaint-ranking/')
+  assertCounter(guide, 'complaint-ranking/')
+  for (const property of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'og:image:alt']) {
+    assert.ok(tags(guide, 'meta').some(tag => tag.property === property && tag.content), `complaint-ranking must set ${property}`)
+  }
+  for (const name of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'theme-color']) {
+    assert.ok(tags(guide, 'meta').some(tag => tag.name === name && tag.content), `complaint-ranking must set ${name}`)
+  }
+  assert.ok(guide.includes(`<meta property="og:url" content="${guideUrl}">`))
+  const guideBlocks = [...guide.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json))
+  const guideGraph = guideBlocks.flatMap(block => block['@graph'] || [block])
+  const guideArticle = guideGraph.find(node => node['@type'] === 'Article')
+  assert.equal(guideArticle.author['@id'], `${profile.canonicalUrl}#person`)
+  assert.ok(guideArticle.headline.length <= 110)
+  assertBreadcrumb(guideGraph.find(node => node['@type'] === 'BreadcrumbList'), profile.canonicalUrl, guideUrl, 'complaint-ranking/')
+  titles.push(guide.match(/<title>(.*?)<\/title>/)[1])
+  descriptions.push(tags(guide, 'meta').find(tag => tag.name === 'description').content)
+  for (const title of titles) assert.ok(title.length <= 60, `Title is too long: ${title}`)
   assert.equal(new Set(titles).size, titles.length, 'Page titles must be unique.')
   assert.equal(new Set(descriptions).size, descriptions.length, 'Page descriptions must be unique.')
-  for (const description of descriptions) assert.ok(description.length < 160, `Description is too long: ${description}`)
+  for (const description of descriptions) assert.ok(description.length <= 155, `Description is too long: ${description}`)
 }
 
 export async function checkCrawlerBuild(directory) {
@@ -77,7 +133,7 @@ export async function checkCrawlerBuild(directory) {
     assert.ok(main.includes(`href="${url}"`), `Initial HTML must expose the runnable source: ${url}`)
     for (const text of [markdown, llms]) assert.ok(text.includes(`](${url})`), `Reader exports must expose the runnable source: ${url}`)
   }
-  const records = [...profile.publicProjects.map(x => ({url: x.sourceUrl})), ...profile.upstreamContributions.records.filter(x => x.selected), ...profile.credentialRecords, ...profile.directory.profiles, ...profile.writing, ...profile.platformRecords.kaggle.badges.filter(x => x.status === 'awarded')]
+  const records = [...profile.publicProjects.map(x => ({url: x.sourceUrl})), ...profile.upstreamContributions.records, ...profile.credentialRecords, ...profile.directory.profiles, ...profile.writing, ...profile.platformRecords.kaggle.badges.filter(x => x.status === 'awarded')]
   for (const record of records) {
     const url = record.url || record.evidenceUrl
     assert.ok(main.includes(`href="${escapeHtml(url)}"`), `Raw HTML must retain the source ${url}`)
@@ -114,6 +170,17 @@ export async function checkCrawlerBuild(directory) {
   const writingList = graph.find(node => node['@id'] === `${profile.canonicalUrl}#writing`)
   assert.deepEqual(writingList.itemListElement.map(({ item }) => item.url), profile.writing.map(entry => entry.url), 'JSON-LD must list the writing records')
   assert.deepEqual(kaggleList.itemListElement.map(item => item.url), profile.platformRecords.kaggle.competitions.map(entry => entry.url), 'JSON-LD must list the Kaggle competitions')
+  await assertIcons(html, 'home', directory, '')
+  assertCounter(html, 'home')
+  assert.equal(person.worksFor.name, profile.identity.employer)
+  assert.equal(Object.keys(person.worksFor).sort().join(), '@type,name', 'worksFor must carry the employer name only.')
+  assert.equal(person.alumniOf.name, profile.identity.education)
+  assert.equal(person.image, profile.identity.avatar)
+  assert.ok(person.sameAs.every(link => link.startsWith('https://')), 'sameAs must hold profile links only.')
+  const profilePage = graph.find(node => node['@type'] === 'ProfilePage')
+  assert.equal(profilePage.dateModified, profile.dateModified, 'ProfilePage needs the real content date.')
+  assert.ok(!JSON.stringify(ldBlocks).match(/AggregateRating|"Review"/), 'No rating or review markup about the owner.')
+  assert.ok(html.match(/<title>(.*?)<\/title>/)[1].length <= 60, 'Home title must stay within 60 characters.')
   assert.ok(html.includes('name="theme-color"'))
   assert.ok(html.includes(`rel="canonical" href="${profile.canonicalUrl}"`))
   assert.ok(sitemap.includes(`<loc>${profile.canonicalUrl}</loc>`))

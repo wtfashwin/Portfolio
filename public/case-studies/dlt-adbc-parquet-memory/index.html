@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Why a generator still loaded the whole Parquet file | dlt #4739</title>
+  <title>Why a generator still loaded the whole Parquet file | dlt</title>
   <meta name="description" content="How dlt #4739 made ADBC Parquet loads stream: the cause, the earlier fix that fell short, two sets of memory measurements, tests and limits.">
   <meta name="author" content="Ashwin Upadhyay">
   <link rel="canonical" href="https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/">
-  <meta property="og:title" content="Why a generator still loaded the whole Parquet file | dlt #4739">
+  <meta property="og:title" content="Why a generator still loaded the whole Parquet file | dlt">
   <meta property="og:description" content="How dlt #4739 made ADBC Parquet loads stream: the cause, the earlier fix that fell short, two sets of memory measurements, tests and limits.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/">
@@ -18,14 +18,20 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Case study: why a Python generator still loaded the whole Parquet file. dlt #4739.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Why a generator still loaded the whole Parquet file | dlt #4739">
+  <meta name="twitter:title" content="Why a generator still loaded the whole Parquet file | dlt">
   <meta name="twitter:description" content="How dlt #4739 made ADBC Parquet loads stream: the cause, the earlier fix that fell short, two sets of memory measurements, tests and limits.">
   <meta name="twitter:image" content="https://wtfashwin.github.io/Portfolio/case-study-dlt.png">
+  <meta name="twitter:image:alt" content="Case study: why a Python generator still loaded the whole Parquet file. dlt #4739.">
   <meta name="theme-color" content="#171610">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="../../favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="../../favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="../../fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../pages.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/#article","headline":"Why a Python generator still loaded the whole Parquet file","description":"How dlt #4739 made ADBC Parquet loads stream: the cause, the earlier fix that fell short, two sets of memory measurements, tests and limits.","url":"https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/","mainEntityOfPage":"https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/","image":"https://wtfashwin.github.io/Portfolio/case-study-dlt.png","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Person","@id":"https://wtfashwin.github.io/Portfolio/#person","name":"Ashwin Upadhyay","url":"https://wtfashwin.github.io/Portfolio/"},"about":["Apache Arrow","ADBC","Parquet","dlt","Python"],"citation":["https://github.com/dlt-hub/dlt/pull/4739","https://github.com/dlt-hub/dlt/pull/3947","https://github.com/dlt-hub/dlt/issues/4713","https://github.com/dlt-hub/dlt/issues/3915"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/#article","headline":"Why a Python generator still loaded the whole Parquet file","description":"How dlt #4739 made ADBC Parquet loads stream: the cause, the earlier fix that fell short, two sets of memory measurements, tests and limits.","url":"https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/","mainEntityOfPage":"https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/","image":{"@type":"ImageObject","url":"https://wtfashwin.github.io/Portfolio/case-study-dlt.png","width":1200,"height":630},"publisher":{"@type":"Person","@id":"https://wtfashwin.github.io/Portfolio/#person","name":"Ashwin Upadhyay","url":"https://wtfashwin.github.io/Portfolio/"},"inLanguage":"en","datePublished":"2026-12-17","dateModified":"2027-01-02","author":{"@type":"Person","@id":"https://wtfashwin.github.io/Portfolio/#person","name":"Ashwin Upadhyay","url":"https://wtfashwin.github.io/Portfolio/"},"about":["Apache Arrow","ADBC","Parquet","dlt","Python"],"citation":["https://github.com/dlt-hub/dlt/pull/4739","https://github.com/dlt-hub/dlt/pull/3947","https://github.com/dlt-hub/dlt/issues/4713","https://github.com/dlt-hub/dlt/issues/3915","https://github.com/dlt-hub/dlt/releases/tag/1.34.0"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wtfashwin.github.io/Portfolio/"},{"@type":"ListItem","position":2,"name":"dlt case study","item":"https://wtfashwin.github.io/Portfolio/case-studies/dlt-adbc-parquet-memory/"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,7 +54,7 @@
 
       <section class="summary" aria-label="Summary">
         <p>dlt loads Parquet files into SQL databases through ADBC, a database driver interface built on Apache Arrow. It read each file lazily, yet the whole file still ended up in memory. <a href="https://github.com/dlt-hub/dlt/pull/4739">Pull request #4739</a> fixed that by handing the driver an Arrow stream.</p>
-        <p>In my PostgreSQL test with 6 million rows, peak memory fell from 1,614 MB to about 313 MB. Load time did not change, so this is a memory fix, not a speed fix. It was merged into dlt’s <code>devel</code> branch on <time datetime="2026-12-10">10 December 2026</time>.</p>
+        <p>In my PostgreSQL test with 6 million rows, peak memory fell from 1,614 MB to about 313 MB. Load time did not change, so this is a memory fix, not a speed fix. It was merged into dlt’s <code>devel</code> branch on <time datetime="2026-12-10">10 December 2026</time>. <a href="https://github.com/dlt-hub/dlt/releases/tag/1.34.0">Released in dlt 1.34.0</a> on <time datetime="2026-12-22">22 December 2026</time>.</p>
       </section>
 
       <section aria-labelledby="why">
@@ -170,7 +176,7 @@
           <li>The numbers describe these drivers and datasets. Other drivers, column types and row widths will differ.</li>
           <li>This is not a fixed cap on process memory. In the maintainer’s runs, files with one large row group still peaked higher than files with 20.</li>
           <li>My 6-million-row results were reported in the issue without a script to rerun them. The issue does not record row width or column types.</li>
-          <li>dlt 1.33.0 came out on <time datetime="2026-12-02">2 December 2026</time>, before the merge. When I checked on <time datetime="2026-12-17">17 December 2026</time>, no later release was listed.</li>
+          <li>dlt 1.33.0 came out on <time datetime="2026-12-02">2 December 2026</time>, before the merge. <a href="https://github.com/dlt-hub/dlt/releases/tag/1.34.0">dlt 1.34.0</a> came out on <time datetime="2026-12-22">22 December 2026</time> and contains #4739. Its release notes say: “Fix: ADBC loads stream parquet files instead of reading them into memory (#4739 @wtfashwin)” and “Empty parquet files load too.” I checked on <time datetime="2027-01-02">2 January 2027</time>.</li>
         </ul>
       </section>
 
@@ -192,6 +198,7 @@
           <li><a href="https://github.com/dlt-hub/dlt/pull/3947">dlt #3947</a>: the first fix and its review</li>
           <li><a href="https://github.com/dlt-hub/dlt/issues/4713">dlt #4713</a>: the diagnosis and the 6-million-row measurements</li>
           <li><a href="https://github.com/dlt-hub/dlt/pull/4739">dlt #4739</a>: the merged change, tests and maintainer measurements</li>
+          <li><a href="https://github.com/dlt-hub/dlt/releases/tag/1.34.0">dlt 1.34.0 release notes</a>: the release that contains #4739</li>
           <li><a href="https://github.com/apache/arrow-adbc/blob/948407829f15c8ca58ac0da73005d6c3918faeb0/python/adbc_driver_manager/adbc_driver_manager/dbapi.py#L1201-L1213">adbc_driver_manager</a>: the conversion branch, pinned to a commit from 8 December 2026</li>
         </ul>
       </section>

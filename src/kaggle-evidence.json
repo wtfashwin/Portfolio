@@ -160,7 +160,7 @@
     {
       "checkedAt": "2026-10-14T20:36:56.285997+00:00",
       "id": "playground-series-s6e10",
-      "notebookUrl": null,
+      "notebookUrl": "https://www.kaggle.com/code/ashwinupadhyay/airline-oof-stacking-controls-gains-and-replay",
       "previousSubmissions": [
         {
           "checkedAt": "2026-10-08T11:36:58.861865+00:00",
@@ -180,12 +180,6 @@
       ],
       "publicMetric": "ROC AUC",
       "publicScore": 0.9596,
-      "rankSnapshot": {
-        "canChange": true,
-        "checkedAt": "2026-10-14T20:36:56.285997+00:00",
-        "rank": 913,
-        "teamCount": 1851
-      },
       "scoreState": "scored",
       "status": "COMPLETE",
       "submissionRef": 57194672,
@@ -193,7 +187,14 @@
       "url": "https://www.kaggle.com/competitions/playground-series-s6e10",
       "validationMetric": "ROC AUC",
       "validationScope": "Fixed 50/50 CPU/GPU blend selected from pooled development before scoring a 111,942-row fresh holdout. The holdout was part of the earlier development pool and is distinct from the public leaderboard.",
-      "validationScore": 0.9602769654320251
+      "validationScore": 0.9602769654320251,
+      "finalStanding": {
+        "rank": 651,
+        "teamCount": 3734,
+        "checkedAt": "2027-01-02",
+        "source": "https://www.kaggle.com/ashwinupadhyay/competitions",
+        "state": "Competition completed; final position as listed on the public profile."
+      }
     }
   ],
   "generatedAt": "2026-10-14T23:05:01.872Z",

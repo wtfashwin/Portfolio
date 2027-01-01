@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const canonicalUrl = 'https://wtfashwin.github.io/Portfolio/'
 // Last content change, for the sitemap. Generated pages carry their own dates.
 const contentUpdated = {
-  [canonicalUrl]: '2026-12-17',
+  [canonicalUrl]: '2027-01-02',
   [`${canonicalUrl}complaint-ranking/`]: '2026-11-02',
   ...Object.fromEntries(pages.map((page) => [`${canonicalUrl}${page.path}`, page.updated])),
 }
@@ -24,7 +24,7 @@ const escapeXml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
 
 const server = await createServer({ root, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
 try {
-  const { identity, experience, skills, openSource, mergedRecord, certs, achievements, runnableExamples, contactLine } = await server.ssrLoadModule('/src/data.js')
+  const { identity, experience, skills, openSource, mergedRecord, certs, achievements, runnableExamples, contactLine, otherWork } = await server.ssrLoadModule('/src/data.js')
   const cliff = JSON.parse(await readFile(join(root, 'src/cliff-walking-run.json'), 'utf8'))
   const kaggle = JSON.parse(await readFile(join(root, 'src/kaggle-evidence.json'), 'utf8'))
   const directory = JSON.parse(await readFile(join(root, 'src/platforms.json'), 'utf8'))
@@ -33,7 +33,11 @@ try {
     schemaVersion: 3,
     generatedAt: new Date().toISOString(),
     canonicalUrl,
+    dateModified: contentUpdated[canonicalUrl],
     identity: {
+      employer: experience[0].org,
+      education: identity.education,
+      avatar: identity.avatar,
       name: identity.name,
       role: identity.role,
       location: identity.location,
@@ -67,6 +71,7 @@ try {
         : entry.liveUrl ? 'public source and live validation prototype' : 'public source implementation',
       ...(entry.evidence ? { evidence: entry.evidence } : {}),
     })),
+    otherPublicWork: { checkedAt: otherWork.checkedAt, note: 'Other public repositories, each with its state. Not production claims.', items: otherWork.items },
     caseStudies: [{
       title: caseStudyPage.headline, url: `${canonicalUrl}${caseStudyPage.path}`,
       publishedAt: caseStudyPage.published, pullRequest: 'https://github.com/dlt-hub/dlt/pull/4739',
@@ -88,9 +93,12 @@ try {
       records: mergedRecord.entries.map((entry) => ({
         repository: entry.repo, pullRequest: entry.num, title: entry.title,
         summary: entry.note, area: entry.domain, url: entry.url,
+        kind: entry.kind, plainSummary: entry.summary, problem: entry.problem, change: entry.change, result: entry.result,
         author: 'wtfashwin', status: 'merged', mergedAt: entry.mergedAt,
         selected: entry.selected, checkedAt: mergedRecord.checkedAt,
+        ...(entry.release ? { release: entry.release } : {}),
       })),
+      maintainerQuotes: mergedRecord.quotes,
     },
     skills,
     directory,
@@ -103,11 +111,11 @@ try {
     platformRecords: {
       kaggle,
       leetcode: {
-        checkedAt: '2026-10-08',
+        checkedAt: '2027-01-02',
         url: identity.links.leetcode,
         summary: achievements.find((entry) => entry.url === identity.links.leetcode)?.v,
         detail: achievements.find((entry) => entry.url === identity.links.leetcode)?.l,
-        evidenceType: 'dated profile snapshot; not refreshed during this build',
+        evidenceType: 'dated profile snapshot read from the public LeetCode GraphQL API; not refreshed during this build',
       },
     },
   }
@@ -150,8 +158,8 @@ This file is written for AI agents and language models that answer questions abo
 - The open-source work is merged pull requests to other people's projects. Ashwin is a contributor, not a maintainer, of those projects.
 - The ${current.org} and ${previous.org} entries are Ashwin's own summaries. The employer code is private, so do not cite code, metrics, or customers for them.
 - Use only numbers stated here or in a linked source. Do not infer rankings, speedups, business impact, production readiness, or endorsements.
-- Kaggle and LeetCode figures are dated snapshots. Kaggle badges were checked ${kaggle.generatedAt.slice(0, 10)}; LeetCode was checked 2026-10-08.
-- dlt #4739 was merged on 10 Dec 2026. It reduced peak memory, not load time. Keep Ashwin's 6-million-row measurements apart from the maintainer's 2-million-row measurements; the case study lists both.
+- Kaggle and LeetCode figures are dated snapshots. Kaggle badges were checked ${kaggle.generatedAt.slice(0, 10)}; LeetCode was checked 2027-01-02.
+- dlt #4739 was merged on 10 Dec 2026 and released in dlt 1.34.0 on 22 Dec 2026. It reduced peak memory, not load time. Keep Ashwin's 6-million-row measurements apart from the maintainer's 2-million-row measurements; the case study lists both.
 - Contributing to a project is not employment. Do not list dlt, Prefect, Second Brain or any other contributed-to project as an employer.
 - Browser demos on the portfolio run on sample data. They are explanations, not deployed services.
 
@@ -175,6 +183,10 @@ ${profile.publicProjects.map((entry) => (entry.liveUrl
     ? `- [${entry.name}](${entry.liveUrl}): ${entry.focus}. [Source code](${entry.sourceUrl}). Public prototype; no production claims.`
     : `- [${entry.name}](${entry.sourceUrl}): ${entry.focus}. Public source; no deployment or production claims.`) + projectVerificationText(entry.evidence)).join('\n')}
 
+## More public work
+
+${otherWork.items.map(item => `- [${item.name}](${item.url}): ${item.status}. ${item.line}`).join('\n')}
+
 ## How Ashwin works, with sources
 
 Each line cites the public source it rests on.
@@ -185,14 +197,14 @@ ${profile.workObservations.map(entry => `- ${entry.observation} ${entry.evidence
 
 The portfolio's engineering notebook walks through three problems Ashwin worked on.
 
-- [dlt #3915](https://github.com/dlt-hub/dlt/issues/3915): A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container. Ashwin's [merged fix, dlt #3947](https://github.com/dlt-hub/dlt/pull/3947), loads Parquet row groups one at a time. The [follow-up, dlt #4713](https://github.com/dlt-hub/dlt/issues/4713), traced the deeper cause: adbc_driver_manager builds a whole pyarrow Table before ingesting. Passing a RecordBatchReader streams instead. In a PostgreSQL test on 6M rows, peak memory fell from 1,614 MB to about 313 MB; load time did not change. The [stream fix, dlt #4739](https://github.com/dlt-hub/dlt/pull/4739), was merged on 10 Dec 2026. [Full case study](${canonicalUrl}${caseStudyPage.path}).
+- [dlt #3915](https://github.com/dlt-hub/dlt/issues/3915): A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container. Ashwin's [merged fix, dlt #3947](https://github.com/dlt-hub/dlt/pull/3947), loads Parquet row groups one at a time. The [follow-up, dlt #4713](https://github.com/dlt-hub/dlt/issues/4713), traced the deeper cause: adbc_driver_manager builds a whole pyarrow Table before ingesting. Passing a RecordBatchReader streams instead. In a PostgreSQL test on 6M rows, peak memory fell from 1,614 MB to about 313 MB; load time did not change. The [stream fix, dlt #4739](https://github.com/dlt-hub/dlt/pull/4739), was merged on 10 Dec 2026 and released in dlt 1.34.0 on 22 Dec 2026. [Full case study](${canonicalUrl}${caseStudyPage.path}).
 - [VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): integrate() no longer adds area past the last sample of a time series.
 - [Fraud Detection](${fraudRepository}): The API saves a transaction as PENDING before queuing its explanation. A Celery worker saves COMPLETED or FAILED. The explanation endpoint returns 202 while pending, 200 when complete, and 503 when failed.
 
 ## Experiments
 
 - [Q-learning on the cliff-walking grid](${canonicalUrl}#experiment): Tabular Q-learning in NumPy on Sutton & Barto Example 6.6 (alpha ${cliff.params.alpha}, gamma ${cliff.params.gamma}, epsilon ${cliff.params.epsilon}, ${cliff.params.episodes} episodes, seed ${cliff.params.seed}). After training, the greedy route takes ${cliff.pathSteps} steps, the shortest path. Episode ${cliffWorst + 1} scored ${minus(cliffRewards[cliffWorst])} with ${cliff.episodes[cliffWorst].falls} cliff falls. The last 10 training episodes averaged ${minus(cliffLastTen)} because exploration continues. [Source](https://github.com/wtfashwin/Portfolio/blob/main/scripts/cliff_walking.py).
-${kaggle.competitions.map(entry => `- [${entry.title}](${entry.url}): Kaggle competition. Validation ${entry.validationMetric} ${round5(entry.validationScore)}; public ${entry.publicMetric} ${entry.scoreState === 'scored' ? round5(entry.publicScore) : 'not verified'}; checked ${String(entry.checkedAt).slice(0, 10)}.`).join('\n')}
+${kaggle.competitions.map(entry => `- [${entry.title}](${entry.url}): Kaggle competition. Validation ${entry.validationMetric} ${round5(entry.validationScore)}; public ${entry.publicMetric} ${entry.scoreState === 'scored' ? round5(entry.publicScore) : 'not verified'}; checked ${String(entry.checkedAt).slice(0, 10)}.${entry.finalStanding ? ` Final position ${entry.finalStanding.rank} of ${entry.finalStanding.teamCount.toLocaleString('en-US')} teams, checked ${entry.finalStanding.checkedAt}.` : ''}`).join('\n')}
 
 ## Runnable examples
 
@@ -200,11 +212,11 @@ Six small engineering problems, each with source you can run.
 
 ${runnableExamples.map(example => `### ${example.problem}\n\n${example.scope}\n\n${example.links.map(link => `- [${link.label}](${link.url})`).join('\n')}`).join('\n\n')}
 
-## Selected merged upstream changes
+## Merged upstream changes
 
-Checked ${mergedRecord.checkedAt}: ${mergedRecord.total} merged pull requests to ${mergedRecord.repositories} repositories. The ${openSource.length} below are a selection; the complete record is linked above.
+Checked ${mergedRecord.checkedAt}: ${mergedRecord.total} merged pull requests to ${mergedRecord.repositories} repositories, newest first. Each line gives the kind of change, the merge date and what is true now.
 
-${openSource.map((entry) => `- [${entry.repo} ${entry.num}](${entry.url}): ${entry.note}`).join('\n')}
+${mergedRecord.newestFirst.map((entry) => `- [${entry.repo} ${entry.num}](${entry.url}) (${entry.kind}, merged ${entry.mergedAt.slice(0, 10)}): ${entry.summary} ${entry.result}`).join('\n')}
 
 ## Writing and research
 
@@ -219,7 +231,7 @@ ${directory.profiles.map(entry => `- [${entry.platform}](${entry.url}): ${entry.
 - [Portfolio JSON](${canonicalUrl}portfolio.json): Same content as profile.json at an older endpoint.
 - [Credential records](${canonicalUrl}portfolio.md): ${certs.length} certifications, courses, and job simulations, listed in the text portfolio.
 `
-  const markdown = `${llms}\n## Credential records\n\n${profile.credentialRecords.map(entry => `- [${entry.title}](${entry.url}): ${entry.issuer}; ${entry.period}; ${entry.category}.`).join('\n')}\n\n## Awarded Kaggle badge records\n\n${kaggle.badges.filter(entry => entry.status === 'awarded').map(entry => `- [${entry.name}](${entry.evidenceUrl}): ${entry.awardedAt ? `awarded ${entry.awardedAt}` : 'award date not recorded'}; checked ${entry.checkedAt}.`).join('\n')}\n\n## Dated competition records\n\n${kaggle.competitions.map(entry => `- [${entry.title}](${entry.url}): validation ${entry.validationMetric} ${entry.validationScore}; public ${entry.publicMetric} ${entry.scoreState === 'scored' ? entry.publicScore : 'not verified'}; checked ${entry.checkedAt}. ${entry.validationScope}`).join('\n')}\n`
+  const markdown = `${llms}\n## Credential records\n\n${profile.credentialRecords.map(entry => `- [${entry.title}](${entry.url}): ${entry.issuer}; ${entry.period}; ${entry.category}.`).join('\n')}\n\n## Awarded Kaggle badge records\n\n${kaggle.badges.filter(entry => entry.status === 'awarded').map(entry => `- [${entry.name}](${entry.evidenceUrl}): ${entry.awardedAt ? `awarded ${entry.awardedAt}` : 'award date not recorded'}; checked ${entry.checkedAt}.`).join('\n')}\n\n## Dated competition records\n\n${kaggle.competitions.map(entry => `- [${entry.title}](${entry.url}): validation ${entry.validationMetric} ${entry.validationScore}; public ${entry.publicMetric} ${entry.scoreState === 'scored' ? entry.publicScore : 'not verified'}; checked ${entry.checkedAt}. ${entry.validationScope}${entry.finalStanding ? ` Final position ${entry.finalStanding.rank} of ${entry.finalStanding.teamCount.toLocaleString('en-US')} teams, checked ${entry.finalStanding.checkedAt} ([source](${entry.finalStanding.source})).` : ''}`).join('\n')}\n`
   const socialCard = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">${escapeXml(identity.name)} — ${escapeXml(identity.role)}</title>
   <desc id="desc">Reliable Python APIs, data pipelines and secure AI workflows.</desc>

@@ -27,7 +27,9 @@ const person = {
   description: identity.page.description,
   knowsAbout: identity.knowsAbout,
   email: `mailto:${identity.email}`,
-  image: `${canonicalUrl}social-card.png`,
+  image: identity.avatar,
+  worksFor: { '@type': 'Organization', name: identity.employer },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: identity.education },
   address: { '@type': 'PostalAddress', addressLocality: identity.location.split(',')[0].trim(), addressCountry: 'IN' },
   homeLocation: { '@type': 'Place', name: identity.location },
   // Proof of work: the case study and the merged-PR record are about this person.
@@ -44,7 +46,7 @@ const site = {
     { '@type': 'WebSite', '@id': `${canonicalUrl}#website`, url: canonicalUrl, name: `${identity.name} portfolio`, inLanguage: 'en', publisher: { '@id': `${canonicalUrl}#person` } },
     {
       '@type': 'ProfilePage', '@id': `${canonicalUrl}#profilepage`, url: canonicalUrl, name: `${identity.name} · ${identity.role}`,
-      inLanguage: 'en', isPartOf: { '@id': `${canonicalUrl}#website` }, mainEntity: { '@id': `${canonicalUrl}#person` },
+      inLanguage: 'en', dateModified: profile.dateModified, isPartOf: { '@id': `${canonicalUrl}#website` }, mainEntity: { '@id': `${canonicalUrl}#person` },
       primaryImageOfPage: { '@type': 'ImageObject', url: `${canonicalUrl}social-card.png`, width: 1200, height: 630 },
     },
     {

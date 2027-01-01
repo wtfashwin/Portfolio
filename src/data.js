@@ -14,6 +14,8 @@ export const identity = {
   "brand": "ASHWIN",
   "role": "Backend & Applied AI Engineer",
   "location": "Pune, India",
+  "education": "TCOER, Savitribai Phule Pune University",
+  "avatar": "https://avatars.githubusercontent.com/u/95757821",
   "email": "ashwinupadhyay09@gmail.com",
   "links": {
     "github": "https://github.com/wtfashwin",
@@ -24,6 +26,7 @@ export const identity = {
     "geeksforgeeks": "https://www.geeksforgeeks.org/profile/wtfashwin",
     "credly": "https://www.credly.com/users/ashwin-upadhyay.d80bc5d2/badges/credly",
     "achievements": "https://github.com/wtfashwin/wtfashwin/blob/main/ACHIEVEMENTS.md",
+    "openSourceRecord": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
     "oss": "https://wtfashwin.github.io/Portfolio/open-source/",
     "medium": "https://medium.com/@ashwinupadhyay",
     "hashnode": "https://hashnode.com/@wtfashwin",
@@ -33,7 +36,7 @@ export const identity = {
   },
   // Search results and link previews. Keep the description under 155 characters.
   "page": {
-    "title": "Ashwin Upadhyay · Backend & Applied AI Engineer · Python, FastAPI",
+    "title": "Ashwin Upadhyay · Backend & Applied AI Engineer",
     "description": "Backend and applied AI engineer in Pune, India. Python APIs, data pipelines and secure AI workflows. Merged fixes in dlt, Prefect and VictoriaMetrics."
   },
   "knowsAbout": [
@@ -142,6 +145,9 @@ export const velocity = [
 ]
 
 // ── Scene 4, Experience pipeline (funnel) ──────────────────────────────────
+// Twiggy Genie figures from the README at the pinned commit. The card, story and diagram all read these.
+export const twiggyFacts = { mcpTools: 18, secondYesAbove: '₹2,000', confirmationMinutes: 10 }
+
 export const experience = [
   {
     // Set this when the exact employer title is confirmed. The site, the resume
@@ -219,6 +225,38 @@ export const experience = [
   },
   {
     "role": "Creator",
+    "org": "Twiggy Genie",
+    "when": "Independent project",
+    "where": "Public source",
+    "flagship": "Food ordering over MCP with safety rules in code",
+    "blurb": "Public project",
+    "points": [
+      `MCP server with ${twiggyFacts.mcpTools} typed tools and a chat agent, both on one Next.js app with a commerce API and order simulator.`,
+      "Allergy, diet and large-total rules run in code. Each order needs a single-use confirmation id, and hidden instructions in restaurant text are scanned and removed.",
+      "Tests run with a 100% coverage gate, and recorded eval runs and scale measurements are in the repository."
+    ],
+    "tags": [
+      "MCP",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "url": "https://github.com/wtfashwin/twiggy-genie",
+    "evidence": {
+      "checkedAt": "2027-01-02",
+      "sourceCommit": "f3220f69a64d3af4433f8ffc9d495ab5b96fb823",
+      "sourceUrl": "https://github.com/wtfashwin/twiggy-genie/tree/f3220f69a64d3af4433f8ffc9d495ab5b96fb823",
+      "verificationLinks": [
+        { "label": "CI on main: checks, coverage, build and MCP smoke test", "url": "https://github.com/wtfashwin/twiggy-genie/actions/runs/52078635753" },
+        { "label": "Live app", "url": "https://twig-brown.vercel.app" },
+        { "label": "Recorded eval results", "url": "https://github.com/wtfashwin/twiggy-genie/tree/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/evals/results" },
+        { "label": "Injection scanner source", "url": "https://github.com/wtfashwin/twiggy-genie/blob/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/src/core/sanitize.ts" }
+      ],
+      "scope": "GitHub Actions passed on 27 Dec 2026 at this commit: type check, lint, tests with a 100% coverage gate, build, an MCP smoke test on the built server, and a Postgres 17 test run. The live app answered its health check on 2 Jan 2027 with 120 restaurants and 3,000 dishes. Eval runs on 26 Dec 2026 did not finish every task and used free model tiers. Claude Code wrote most of the code under the owner's plan, as the README states. No licence file, no real orders or payments."
+    }
+  },
+  {
+    "role": "Creator",
     "org": "Context Dock",
     "when": "Independent project",
     "where": "Public source",
@@ -274,6 +312,14 @@ export const experience = [
     }
   }
 ]
+
+// Other public repositories worth a look. Each line says what state it is in.
+export const otherWork = {
+  checkedAt: '2027-01-02',
+  items: [
+    { name: 'inflekt', url: 'https://github.com/wtfashwin/inflekt', status: 'Research tool', line: 'Tracks the J-curve stage of Indian listed companies with a Python pipeline and a browser site. It is a research tool, not advice.' },
+  ],
+}
 
 // ── Scene 5, Engineering principles (DNA) ──────────────────────────────────
 export const principles = [
@@ -331,7 +377,7 @@ export const certs = [
     "items": "Identity Security for AI Age",
     "when": "Dec 2025",
     "summary": "Identity security concepts for systems shaped by AI.",
-    "url": "https://www.linkedin.com/in/upadhyayashwin/overlay/Certifications/1941196376/treasury/?profileId=ACoAACoEXhsBoRSy1GtJ2ZRN8QPPUEeXhcKrgNU"
+    "url": "https://www.linkedin.com/in/upadhyayashwin/details/certifications/"
   },
   {
     "group": "professional",
@@ -531,8 +577,8 @@ export const credentialGroups = [
 
 export const achievements = [
   {
-    "v": "923 problems",
-    "l": "LeetCode: 155 hard, contest rating 1,752, and 32 badges.",
+    "v": "943 problems",
+    "l": "LeetCode: 160 hard, contest rating 1,752, and 32 badges.",
     "url": "https://leetcode.com/u/wtfashwin/"
   },
   {
@@ -541,7 +587,7 @@ export const achievements = [
     "url": identity.links.kaggle
   },
   {
-    "v": "20 credentials",
+    "v": `${certs.length} credentials`,
     "l": "Oracle, Astronomer, Databricks, AI security, GenAI, and job simulations.",
     "cta": "View credentials ↓",
     "url": "#certifications-list"
@@ -556,10 +602,18 @@ const toEntry = (record) => ({
   num: `#${record.number}`,
   title: record.title,
   note: record.note,
+  kind: record.kind,
+  summary: record.summary,
+  problem: record.problem,
+  change: record.change,
+  result: record.result,
+  anchor: `pr-${record.repository.split('/')[1]}-${record.number}`.toLowerCase(),
+  quote: contributions.maintainerQuotes.find((quote) => quote.repository === record.repository && quote.number === record.number) ?? null,
   domain: record.area,
   url: record.url,
   mergedAt: record.mergedAt,
   selected: record.selected,
+  release: record.release ?? null,
 })
 export const mergedRecord = {
   checkedAt: contributions.checkedAt,
@@ -567,6 +621,8 @@ export const mergedRecord = {
   total: contributions.records.length,
   repositories: new Set(contributions.records.map((record) => record.repository)).size,
   entries: contributions.records.map(toEntry),
+  newestFirst: contributions.records.map(toEntry).sort((a, b) => b.mergedAt.localeCompare(a.mergedAt) || Number(b.num.slice(1)) - Number(a.num.slice(1))),
+  quotes: contributions.maintainerQuotes,
 }
 export const openSource = mergedRecord.entries.filter((entry) => entry.selected)
 
@@ -577,17 +633,17 @@ export const openSourceProjects = [
   {
     org: 'dlt-hub', name: 'dlt',
     result: 'ADBC Parquet loads now stream instead of decoding the whole file first.',
-    how: 'In my 6M-row PostgreSQL test, peak memory fell from 1,614 MB to about 313 MB. Load time did not change.',
+    how: 'In my 6M-row PostgreSQL test, peak memory fell from 1,614 MB to about 313 MB. Load time did not change. Released in dlt 1.34.0.',
     tags: ['Python', 'PyArrow', 'ADBC', 'Parquet'],
     prs: ['#4739', '#3947'],
     caseStudy: './case-studies/dlt-adbc-parquet-memory/',
   },
   {
     org: 'rahilp', name: 'Second Brain',
-    result: 'Writes to a team outside your workspaces are now rejected.',
-    how: 'Before, they could fall back to another workspace. The fix is credited in the project’s 4.0.2 changelog.',
+    result: 'Writes to a team you have not joined are now rejected, and long memories no longer get a duplicate tail entry.',
+    how: 'Both fixes are credited in the project’s 4.0.2 and 4.2.7 changelogs.',
     tags: ['TypeScript', 'MCP', 'Cloudflare Workers'],
-    prs: ['#389'],
+    prs: ['#389', '#487'],
   },
   {
     org: 'PrefectHQ', name: 'Prefect',

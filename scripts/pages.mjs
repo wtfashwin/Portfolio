@@ -32,6 +32,16 @@ function layout(data) {
   const url = `${canonicalUrl}${page.path}`
   const image = `${canonicalUrl}${page.image}`
   const schema = page.schema ? page.schema({ ...data, url, image, person: personRef(identity, canonicalUrl) }) : null
+  // Every subpage sits one level below the home page, so two levels is the full trail.
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalUrl },
+      { '@type': 'ListItem', position: 2, name: page.crumb, item: url },
+    ],
+  }
   const links = navigation.map(([path, label]) => path === page.path
     ? `<a href="./" aria-current="page">${label}</a>`
     : `<a href="${up}${path}">${label}</a>`).join('\n        ')
@@ -58,10 +68,15 @@ function layout(data) {
   <meta name="twitter:title" content="${escapeHtml(page.title)}">
   <meta name="twitter:description" content="${escapeHtml(page.description)}">
   <meta name="twitter:image" content="${image}">
+  <meta name="twitter:image:alt" content="${escapeHtml(page.imageAlt)}">
   <meta name="theme-color" content="#171610">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${up}favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="${up}favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="${up}favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="${up}apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="${up}fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${up}pages.css">${schema ? jsonLd(schema) : ''}
+  <link rel="stylesheet" href="${up}pages.css">${schema ? jsonLd(schema) + jsonLd(breadcrumb) : ''}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -89,6 +104,7 @@ ${body}
 const pr = (repository, number) => `https://github.com/${repository}/pull/${number}`
 const dlt = {
   fix: pr('dlt-hub/dlt', 4739),
+  release: 'https://github.com/dlt-hub/dlt/releases/tag/1.34.0',
   first: pr('dlt-hub/dlt', 3947),
   diagnosis: 'https://github.com/dlt-hub/dlt/issues/4713',
   report: 'https://github.com/dlt-hub/dlt/issues/3915',
@@ -103,7 +119,7 @@ function caseStudy({ identity, up }) {
 
       <section class="summary" aria-label="Summary">
         <p>dlt loads Parquet files into SQL databases through ADBC, a database driver interface built on Apache Arrow. It read each file lazily, yet the whole file still ended up in memory. <a href="${dlt.fix}">Pull request #4739</a> fixed that by handing the driver an Arrow stream.</p>
-        <p>In my PostgreSQL test with 6 million rows, peak memory fell from 1,614 MB to about 313 MB. Load time did not change, so this is a memory fix, not a speed fix. It was merged into dlt’s <code>devel</code> branch on ${time('2026-12-10')}.</p>
+        <p>In my PostgreSQL test with 6 million rows, peak memory fell from 1,614 MB to about 313 MB. Load time did not change, so this is a memory fix, not a speed fix. It was merged into dlt’s <code>devel</code> branch on ${time('2026-12-10')}. <a href="${dlt.release}">Released in dlt 1.34.0</a> on ${time('2026-12-22')}.</p>
       </section>
 
       <section aria-labelledby="why">
@@ -225,7 +241,7 @@ function caseStudy({ identity, up }) {
           <li>The numbers describe these drivers and datasets. Other drivers, column types and row widths will differ.</li>
           <li>This is not a fixed cap on process memory. In the maintainer’s runs, files with one large row group still peaked higher than files with 20.</li>
           <li>My 6-million-row results were reported in the issue without a script to rerun them. The issue does not record row width or column types.</li>
-          <li>dlt 1.33.0 came out on ${time('2026-12-02')}, before the merge. When I checked on ${time(caseStudyPage.checked)}, no later release was listed.</li>
+          <li>dlt 1.33.0 came out on ${time('2026-12-02')}, before the merge. <a href="${dlt.release}">dlt 1.34.0</a> came out on ${time('2026-12-22')} and contains #4739. Its release notes say: “Fix: ADBC loads stream parquet files instead of reading them into memory (#4739 @wtfashwin)” and “Empty parquet files load too.” I checked on ${time(caseStudyPage.checked)}.</li>
         </ul>
       </section>
 
@@ -247,6 +263,7 @@ function caseStudy({ identity, up }) {
           <li><a href="${dlt.first}">dlt #3947</a>: the first fix and its review</li>
           <li><a href="${dlt.diagnosis}">dlt #4713</a>: the diagnosis and the 6-million-row measurements</li>
           <li><a href="${dlt.fix}">dlt #4739</a>: the merged change, tests and maintainer measurements</li>
+          <li><a href="${dlt.release}">dlt 1.34.0 release notes</a>: the release that contains #4739</li>
           <li><a href="${dlt.driver}">adbc_driver_manager</a>: the conversion branch, pinned to a commit from 8 December 2026</li>
         </ul>
       </section>
@@ -261,17 +278,18 @@ function caseStudy({ identity, up }) {
 
 export const caseStudyPage = {
   path: caseStudyPath,
-  title: 'Why a generator still loaded the whole Parquet file | dlt #4739',
+  title: 'Why a generator still loaded the whole Parquet file | dlt',
+  crumb: 'dlt case study',
   headline: 'Why a Python generator still loaded the whole Parquet file',
   description: 'How dlt #4739 made ADBC Parquet loads stream: the cause, the earlier fix that fell short, two sets of memory measurements, tests and limits.',
   image: 'case-study-dlt.png',
   imageAlt: 'Case study: why a Python generator still loaded the whole Parquet file. dlt #4739.',
   article: true,
   published: '2026-12-17',
-  updated: '2026-12-17',
-  checked: '2026-12-17',
+  updated: '2027-01-02',
+  checked: '2027-01-02',
   about: ['Apache Arrow', 'ADBC', 'Parquet', 'dlt', 'Python'],
-  citation: [dlt.fix, dlt.first, dlt.diagnosis, dlt.report],
+  citation: [dlt.fix, dlt.first, dlt.diagnosis, dlt.report, dlt.release],
   schema: ({ page, url, image, person }) => ({
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -280,7 +298,8 @@ export const caseStudyPage = {
     description: page.description,
     url,
     mainEntityOfPage: url,
-    image,
+    image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+    publisher: person,
     inLanguage: 'en',
     datePublished: page.published,
     dateModified: page.updated,
@@ -291,16 +310,17 @@ export const caseStudyPage = {
   render: caseStudy,
 }
 
-function contributionRecord({ mergedRecord, up }) {
+function contributionRecord({ identity, mergedRecord, up }) {
   const row = (entry) => `            <tr>
               <th scope="row"><a href="${entry.url}">${escapeHtml(entry.repo)} ${entry.num}</a></th>
               <td>${escapeHtml(entry.note)}${entry.num === '#4739' ? ` <a href="${up}${caseStudyPath}">Read the case study</a>.` : ''}</td>
               <td class="date">${time(entry.mergedAt)}</td>
+              <td class="date release">${entry.release ? `<span class="label">Released </span><a href="${entry.release.url}">${escapeHtml(entry.release.tag)}</a> ${time(entry.release.date)}` : '<span class="label">Released </span>Not yet'}</td>
             </tr>`
   const table = (id, caption, entries) => `        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="${id}">
         <table class="record">
           <caption id="${id}">${caption}</caption>
-          <thead><tr><th scope="col">Pull request</th><th scope="col">What changed</th><th scope="col">Merged</th></tr></thead>
+          <thead><tr><th scope="col">Pull request</th><th scope="col">What changed</th><th scope="col">Merged</th><th scope="col">Released</th></tr></thead>
           <tbody>
 ${entries.map(row).join('\n')}
           </tbody>
@@ -315,11 +335,34 @@ ${entries.map(row).join('\n')}
 ${table('main-caption', 'Selected changes', main)}
 ${table('other-caption', 'Documentation, CI and smaller projects', others)}
       </section>
+      <section aria-labelledby="plain">
+        <h2 id="plain">Each change in plain words</h2>
+        <p>Newest first. For each pull request: the problem, what changed and what is true now.</p>
+${mergedRecord.newestFirst.map((entry) => `        <article class="change" id="${entry.anchor}">
+          <h3><a href="${entry.url}">${escapeHtml(entry.repo)} ${entry.num}</a></h3>
+          <p class="note">${escapeHtml(entry.kind)} · Merged ${time(entry.mergedAt)}${entry.release ? ` · Released in <a href="${entry.release.url}">${escapeHtml(entry.release.tag)}</a>` : ''}</p>
+          <p>${escapeHtml(entry.summary)}</p>
+          <dl>
+            <div><dt>Problem</dt><dd>${escapeHtml(entry.problem)}</dd></div>
+            <div><dt>What changed</dt><dd>${escapeHtml(entry.change)}</dd></div>
+            <div><dt>Result</dt><dd>${escapeHtml(entry.result)}</dd></div>
+          </dl>
+        </article>`).join('\n')}
+      </section>
+      <section aria-labelledby="maintainers">
+        <h2 id="maintainers">What maintainers said</h2>
+        <p>Comments on my pull requests, quoted as written. They thank me for a change. They say nothing more about me.</p>
+${mergedRecord.quotes.map((quote) => `        <blockquote cite="${quote.url}">
+          <p>${escapeHtml(quote.text)}</p>
+          <footer>${escapeHtml(quote.author)} on <a href="${quote.url}">${escapeHtml(quote.repository)} #${quote.number}</a>, <time datetime="${quote.date}">${longDate(quote.date)}</time></footer>
+        </blockquote>`).join('\n')}
+      </section>
       <section aria-labelledby="counting">
         <h2 id="counting">How this is counted</h2>
         <ul>
-          <li>Only merged pull requests count. Open and closed submissions, issues and comments do not.</li>
+          <li>Only merged pull requests count. Open and closed submissions, issues, comments and reviews do not. The <a href="${identity.links.openSourceRecord}">full record on GitHub</a> lists them.</li>
           <li>Pull requests to my own repositories are left out.</li>
+          <li>The Released column names the first full release, not a pre-release, that contains the merge, checked on ${time(mergedRecord.checkedAt)}. Where it says Not yet, no release contained it on that date.</li>
           <li>GitHub’s search may show one fewer. On the check date its results left out <a href="${pr('rahilp/second-brain-cloudflare', 389)}">Second Brain #389</a>, which its own page shows as merged.</li>
           <li>A merge means that the maintainers accepted the change. It does not mean that they endorse me, and I have no figures for production impact.</li>
         </ul>
@@ -330,10 +373,11 @@ ${table('other-caption', 'Documentation, CI and smaller projects', others)}
 export const recordPage = {
   path: recordPath,
   title: 'Merged open-source pull requests | Ashwin Upadhyay',
+  crumb: 'Merged open-source pull requests',
   description: 'Every pull request Ashwin Upadhyay has had merged into other people’s projects, with a plain description, source link and merge date.',
   image: 'social-card.png',
   imageAlt: 'Ashwin Upadhyay — Backend & Applied AI Engineer',
-  updated: '2026-12-17',
+  updated: '2027-01-02',
   // Each merged pull request is a CreativeWork by the Person, part of the
   // upstream repository, dated by its merge.
   schema: ({ page, url, person, canonicalUrl, mergedRecord }) => ({
@@ -415,7 +459,7 @@ ${['Backend', 'Data', 'AI applications', 'Security', 'Delivery'].map((group) => 
       </section>
       <section aria-labelledby="education">
         <h2 id="education">Education and certifications</h2>
-        <p>B.E. in Information Technology, 2021 to 2025. TCOER, Savitribai Phule Pune University. CGPA 7.31 out of 10, First Class.</p>
+        <p>B.E. in Information Technology, 2021 to 2025. ${escapeHtml(identity.education)}. CGPA 7.31 out of 10, First Class.</p>
         <ul>
           <li>${certificate('Oracle Cloud Infrastructure 2025 Certified Generative AI Professional')}</li>
           <li>${certificate('Oracle AI Vector Search Certified Professional')}</li>
@@ -428,10 +472,11 @@ ${['Backend', 'Data', 'AI applications', 'Security', 'Delivery'].map((group) => 
 export const resumePage = {
   path: resumePath,
   title: 'Backend engineer resume | Ashwin Upadhyay',
+  crumb: 'Backend engineer resume',
   description: 'Resume of Ashwin Upadhyay, backend and applied AI engineer in Pune, India: Python, FastAPI, PostgreSQL, data pipelines and merged open-source work.',
   image: 'social-card.png',
   imageAlt: 'Ashwin Upadhyay — Backend & Applied AI Engineer',
-  updated: '2026-12-17',
+  updated: '2027-01-02',
   schema: ({ page, url, person, canonicalUrl }) => ({
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',

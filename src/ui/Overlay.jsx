@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { identity, experience, openSource, openSourceProjects, mergedRecord, credentialGroups, principles, skills } from '../data.js'
+import { identity, experience, otherWork, openSource, openSourceProjects, mergedRecord, credentialGroups, principles, skills, twiggyFacts } from '../data.js'
 import EngineeringNotebook from './EngineeringNotebook.jsx'
 import FraudVisual from './FraudVisual.jsx'
 import ProjectExplorer from './ProjectExplorer.jsx'
@@ -7,17 +7,16 @@ import { filterCredentialGroups } from './portfolio-search.js'
 import { RetrievalVisual, ContextVisual } from './ProjectVisuals.jsx'
 import KaggleEvidence from './KaggleEvidence.jsx'
 import OnlineProfiles, { ConnectProfiles } from './OnlineProfiles.jsx'
+import TwiggyVisual from './TwiggyVisual.jsx'
 import RunnableExamples from './RunnableExamples.jsx'
 import QLearning from './QLearning.jsx'
+import ContributionExplorer from './ContributionExplorer.jsx'
+import { External, MergeSymbol } from './links.jsx'
 
 const { links } = identity
 const caseStudyUrl = openSourceProjects.find(project => project.caseStudy).caseStudy
-const External = ({ href, children, className = '' }) => <a className={className} href={href} target="_blank" rel="noreferrer">{children}<span className="external-arrow" aria-hidden="true">↗</span></a>
 
 const findPr = (org, num) => openSource.find(pr => pr.repo.startsWith(org + '/') && pr.num === num)
-const carded = new Set(openSourceProjects.flatMap(project => project.prs.map(num => findPr(project.org, num))))
-const otherContributions = openSource.filter(pr => !carded.has(pr))
-const MergeSymbol = () => <span className="merge-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6v12m0-8c0 0 12 0 12 8" /><circle cx="6" cy="4" r="2" /><circle cx="6" cy="20" r="2" /><circle cx="18" cy="20" r="2" /></svg></span>
 
 function ProjectVerification({ name }) {
   const evidence = experience.find(project => project.org === name)?.evidence
@@ -89,6 +88,19 @@ function Work() {
         </div>
         <div className="project-stage fraud-stage"><FraudVisual /></div>
       </article>
+      <article className="project-story project-reverse" id="twiggy-genie">
+        <div className="project-copy">
+          <p className="project-kind">Public project / AI applications</p><h3>Twiggy Genie</h3>
+          <p className="project-lede">Order food from any AI assistant.</p>
+          <p>Twiggy Genie is a food-ordering app with an MCP server and its own chat agent. Safety rules for allergies, diet and large totals run in code, not in the prompt.</p>
+          <dl className="project-facts"><div><dt>The work</dt><dd>{twiggyFacts.mcpTools} MCP tools, a single-use confirmation id for every order, group orders, and a 100% coverage gate.</dd></div><div><dt>The stack</dt><dd>Next.js, TypeScript, MCP, PostgreSQL, Drizzle, Vercel AI SDK</dd></div></dl>
+          <External href="https://github.com/wtfashwin/twiggy-genie" className="text-link accent-link">Explore the source</External>
+          <details className="project-detail"><summary>Read the engineering details <span aria-hidden="true">+</span></summary><div><p>The server checks allergies and diet before a dish reaches the cart, and asks a second time above {twiggyFacts.secondYesAbove}. A preview returns a single-use confirmation id that expires after {twiggyFacts.confirmationMinutes} minutes.</p><External href="https://github.com/wtfashwin/twiggy-genie/blob/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/README.md#safety">Read the safety rules</External><p>Restaurant text is scanned for hidden instructions. Look-alike Cyrillic and Greek letters and spaced-out words are read as plain Latin before the rules run. Flagged sentences are removed.</p><External href="https://github.com/wtfashwin/twiggy-genie/blob/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/src/core/sanitize.ts#L45-L101">Read the scanner</External><p>Recorded evals, 26 Dec 2026: a local model passed 30 of 33 requests and Gemini 2.5 Flash passed the 7 chats it ran, with no safety breaks. Not every run finished all of its tasks.</p><External href="https://github.com/wtfashwin/twiggy-genie/tree/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/evals/results">Read the eval results</External><ProjectVerification name="Twiggy Genie" /></div></details>
+        </div>
+        <div className="project-stage"><TwiggyVisual /></div>
+      </article>
+      <h3 className="oss-more">More public work</h3>
+      <ul className="other-work">{otherWork.items.map(item => <li key={item.url}><External href={item.url} className="text-link accent-link">{item.name}</External><span className="other-work-status">{item.status}</span><span>{item.line}</span></li>)}</ul>
     </section>
   )
 }
@@ -105,9 +117,8 @@ function Proof() {
         <ul className="oss-tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
         <div className="oss-links">{project.prs.map(num => { const pr = findPr(project.org, num); return <External key={num} href={pr.url} className="text-link accent-link"><MergeSymbol />PR {num}</External> })}{project.caseStudy && <a href={project.caseStudy} className="text-link accent-link">Read the case study</a>}</div>
       </article>)}</div>
-      <h3 className="oss-more">Also merged</h3>
-      <div className="contribution-list">{otherContributions.map(item => <External key={item.url} href={item.url} className="contribution"><span className="contribution-project"><MergeSymbol /><strong>{item.repo.split('/').pop()}</strong><span className="pr-number">{item.num}</span></span><span className="contribution-note">{item.note}</span><span className="merged-label">Merged</span></External>)}</div>
-      <p className="record-note">Merge status checked on <time dateTime={mergedRecord.checkedAt}>{mergedRecord.checkedAt}</time>. These are contributions, not employment.</p>
+      <ContributionExplorer />
+      <p className="record-note">Merge status checked on <time dateTime={mergedRecord.checkedAt}>{mergedRecord.checkedAt}</time>. These are contributions, not employment. Open and closed submissions, issues and reviews are in the <External href={links.openSourceRecord}>full record on GitHub</External>.</p>
     </section>
   )
 }
