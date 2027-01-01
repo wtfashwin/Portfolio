@@ -124,7 +124,7 @@ export async function checkCrawlerBuild(directory) {
     assert.ok(main.includes(`href="${url}"`), `Initial HTML must expose the runnable source: ${url}`)
     for (const text of [markdown, llms]) assert.ok(text.includes(`](${url})`), `Reader exports must expose the runnable source: ${url}`)
   }
-  const records = [...profile.publicProjects.map(x => ({url: x.sourceUrl})), ...profile.upstreamContributions.records.filter(x => x.selected), ...profile.credentialRecords, ...profile.directory.profiles, ...profile.writing, ...profile.platformRecords.kaggle.badges.filter(x => x.status === 'awarded')]
+  const records = [...profile.publicProjects.map(x => ({url: x.sourceUrl})), ...profile.upstreamContributions.records, ...profile.credentialRecords, ...profile.directory.profiles, ...profile.writing, ...profile.platformRecords.kaggle.badges.filter(x => x.status === 'awarded')]
   for (const record of records) {
     const url = record.url || record.evidenceUrl
     assert.ok(main.includes(`href="${escapeHtml(url)}"`), `Raw HTML must retain the source ${url}`)

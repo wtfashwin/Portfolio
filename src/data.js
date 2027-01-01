@@ -601,6 +601,13 @@ const toEntry = (record) => ({
   num: `#${record.number}`,
   title: record.title,
   note: record.note,
+  kind: record.kind,
+  summary: record.summary,
+  problem: record.problem,
+  change: record.change,
+  result: record.result,
+  anchor: `pr-${record.repository.split('/')[1]}-${record.number}`.toLowerCase(),
+  quote: contributions.maintainerQuotes.find((quote) => quote.repository === record.repository && quote.number === record.number) ?? null,
   domain: record.area,
   url: record.url,
   mergedAt: record.mergedAt,
@@ -613,6 +620,7 @@ export const mergedRecord = {
   total: contributions.records.length,
   repositories: new Set(contributions.records.map((record) => record.repository)).size,
   entries: contributions.records.map(toEntry),
+  newestFirst: contributions.records.map(toEntry).sort((a, b) => b.mergedAt.localeCompare(a.mergedAt) || Number(b.num.slice(1)) - Number(a.num.slice(1))),
   quotes: contributions.maintainerQuotes,
 }
 export const openSource = mergedRecord.entries.filter((entry) => entry.selected)

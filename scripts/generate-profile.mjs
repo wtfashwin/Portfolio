@@ -93,6 +93,7 @@ try {
       records: mergedRecord.entries.map((entry) => ({
         repository: entry.repo, pullRequest: entry.num, title: entry.title,
         summary: entry.note, area: entry.domain, url: entry.url,
+        kind: entry.kind, plainSummary: entry.summary, problem: entry.problem, change: entry.change, result: entry.result,
         author: 'wtfashwin', status: 'merged', mergedAt: entry.mergedAt,
         selected: entry.selected, checkedAt: mergedRecord.checkedAt,
         ...(entry.release ? { release: entry.release } : {}),
@@ -211,11 +212,11 @@ Six small engineering problems, each with source you can run.
 
 ${runnableExamples.map(example => `### ${example.problem}\n\n${example.scope}\n\n${example.links.map(link => `- [${link.label}](${link.url})`).join('\n')}`).join('\n\n')}
 
-## Selected merged upstream changes
+## Merged upstream changes
 
-Checked ${mergedRecord.checkedAt}: ${mergedRecord.total} merged pull requests to ${mergedRecord.repositories} repositories. The ${openSource.length} below are a selection; the complete record is linked above.
+Checked ${mergedRecord.checkedAt}: ${mergedRecord.total} merged pull requests to ${mergedRecord.repositories} repositories, newest first. Each line gives the kind of change, the merge date and what is true now.
 
-${openSource.map((entry) => `- [${entry.repo} ${entry.num}](${entry.url}): ${entry.note}`).join('\n')}
+${mergedRecord.newestFirst.map((entry) => `- [${entry.repo} ${entry.num}](${entry.url}) (${entry.kind}, merged ${entry.mergedAt.slice(0, 10)}): ${entry.summary} ${entry.result}`).join('\n')}
 
 ## Writing and research
 

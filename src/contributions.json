@@ -11,6 +11,11 @@
       "url": "https://github.com/dlt-hub/dlt/pull/4739",
       "area": "Bounded memory",
       "note": "Stream Parquet batches into one ADBC ingest call instead of decoding the whole file first.",
+      "kind": "Bug fix",
+      "summary": "Loading large data files into databases now uses far less memory.",
+      "problem": "Loading a Parquet file (a column-based data file) read it all into memory first, so big files used lots of memory.",
+      "change": "Changed the loader to pass rows to the database driver in small batches, and removed a SQL Server-only workaround.",
+      "result": "Released in 1.34.0. In a 6 million row test, peak memory fell from 1,614 MB to about 313 MB.",
       "selected": true,
       "release": {
         "tag": "1.34.0",
@@ -27,6 +32,11 @@
       "url": "https://github.com/dlt-hub/dlt/pull/3947",
       "area": "Bounded memory",
       "note": "Load Parquet row groups one at a time for SQL Server. Replaced by #4739.",
+      "kind": "Bug fix",
+      "summary": "Loading large data files into SQL Server no longer runs out of memory.",
+      "problem": "Loading a Parquet file (a column-based data file) bigger than memory into SQL Server made the process run out of memory.",
+      "change": "Changed the SQL Server loader to send each block of rows to the driver separately, keeping one commit per file.",
+      "result": "Released in 1.28.0. Tests were added. A maintainer approved it and called it a really nice upgrade.",
       "selected": true,
       "release": {
         "tag": "1.28.0",
@@ -43,6 +53,11 @@
       "url": "https://github.com/PrefectHQ/prefect/pull/22035",
       "area": "Reliable storage",
       "note": "Let a refreshed task result overwrite the existing Azure blob, with a regression test that writes the same key twice.",
+      "kind": "Bug fix",
+      "summary": "Rewriting a saved task result in Azure Blob Storage now replaces the old file.",
+      "problem": "Re-running a task with cache refresh on failed with a \"blob already exists\" error when results were stored in Azure Blob Storage.",
+      "change": "Made the Azure write step pass an overwrite setting, so saving a result under an existing name replaces the old blob.",
+      "result": "Released in 3.7.2. A test that failed before the fix now passes. A maintainer approved it.",
       "selected": true,
       "release": {
         "tag": "3.7.2",
@@ -59,7 +74,17 @@
       "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974",
       "area": "Correct calculations",
       "note": "Stop integrate() from adding area beyond the last observation of a series that has ended.",
-      "selected": true
+      "kind": "Bug fix",
+      "summary": "integrate() no longer adds extra area after a series has ended.",
+      "problem": "Querying integrate() after a series ended kept adding its last value as if it continued, so results stayed far too large.",
+      "change": "Changed integrate() to stop extending the last value forward when no later samples exist.",
+      "result": "Released in v1.145.0, and its release notes list the fix. A test was added. A maintainer thanked the author.",
+      "selected": true,
+      "release": {
+        "tag": "v1.145.0",
+        "date": "2026-06-08T10:54:11Z",
+        "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.145.0"
+      }
     },
     {
       "repository": "rahilp/second-brain-cloudflare",
@@ -70,6 +95,11 @@
       "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389",
       "area": "Access control",
       "note": "Reject writes that name a team the member has not joined instead of falling back to another workspace. Named in the project's 4.0.2 changelog.",
+      "kind": "Security",
+      "summary": "Writes naming a team the member has not joined are now rejected.",
+      "problem": "A write that named a team outside the member's teams went to a different workspace instead of being refused.",
+      "change": "Made the write check throw an error when a named team is not one the member has joined.",
+      "result": "Released in installer-v4.0.2 and named in its changelog. A unit test and an integration test cover the rejection.",
       "selected": true,
       "release": {
         "tag": "installer-v4.0.2",
@@ -86,6 +116,11 @@
       "url": "https://github.com/rahilp/second-brain-cloudflare/pull/487",
       "area": "Search quality",
       "note": "Long memories no longer get an extra search entry that repeats the end of the last one. It cost an extra embedding each time. Shipped in 4.2.7.",
+      "kind": "Bug fix",
+      "summary": "Long texts no longer get a duplicate final search entry.",
+      "problem": "Splitting long text added a last piece that sat fully inside the previous one, causing a duplicate search entry and extra cost.",
+      "change": "Made the text splitter stop once a piece reaches the end of the text. Earlier pieces and their IDs stay the same.",
+      "result": "Released in installer-v4.2.7 and credited in its changelog. A new test covers it. A 2,900-character example now gives two pieces, not three.",
       "selected": true,
       "release": {
         "tag": "installer-v4.2.7",
@@ -102,6 +137,11 @@
       "url": "https://github.com/langfuse/langfuse-python/pull/1664",
       "area": "Compatibility",
       "note": "Allow wrapt 2.x so the SDK installs where it is already pinned, such as GCP Cloud Composer.",
+      "kind": "Bug fix",
+      "summary": "The package now installs alongside wrapt 2.x, including on GCP Cloud Composer.",
+      "problem": "The package refused wrapt 2.x, a Python library, so installs failed where 2.x was already required, such as GCP Cloud Composer.",
+      "change": "Changed the allowed wrapt version range from below 2 to below 3 and regenerated the lock file.",
+      "result": "Released in v4.8.1. The PR reports that wrapt 2.1.2 installs and the OpenAI integration still works. A maintainer thanked the author.",
       "selected": true,
       "release": {
         "tag": "v4.8.1",
@@ -118,6 +158,11 @@
       "url": "https://github.com/TracecatHQ/tracecat/pull/2715",
       "area": "Security workflows",
       "note": "Add an optional source-field filter so a workflow can request only the Elastic Security alert fields it needs.",
+      "kind": "Feature",
+      "summary": "Workflows can now ask Elastic Security alerts for only the fields they need.",
+      "problem": "Listing Elastic Security alerts always returned every field, about 99 per alert. Workflows could not ask for fewer fields.",
+      "change": "Added an optional source_fields input that takes a list of field names or an includes and excludes object.",
+      "result": "Released in 1.0.0-beta.49. Tests for four input cases were added. Calls without source_fields behave as before.",
       "selected": true,
       "release": {
         "tag": "1.0.0-beta.49",
@@ -134,6 +179,11 @@
       "url": "https://github.com/unslothai/unsloth/pull/5651",
       "area": "Search",
       "note": "Hide chat threads that do not match the search.",
+      "kind": "Bug fix",
+      "summary": "Chat search hides threads that do not match and shows \"No chats match.\"",
+      "problem": "Searching for text that matched nothing still listed unrelated chat threads, so the \"No chats match.\" message never appeared.",
+      "change": "Added a search filter that keeps a thread only when every word of the query appears in its title or preview.",
+      "result": "Released in v0.1.44-beta. The PR reports that the type check passes.",
       "selected": true,
       "release": {
         "tag": "v0.1.44-beta",
@@ -150,6 +200,11 @@
       "url": "https://github.com/unslothai/unsloth/pull/5551",
       "area": "Input handling",
       "note": "Re-enable Send when the browser never reports the end of IME text input.",
+      "kind": "Bug fix",
+      "summary": "The Send button no longer gets stuck after typing Chinese text in chat.",
+      "problem": "Send stayed disabled after Chinese text was committed in Chrome with a Windows Subsystem for Linux host, because no end-of-typing event arrived.",
+      "change": "Added a 2.5 second timer to both chat input boxes that clears the stuck typing state if no end signal arrives.",
+      "result": "Released in v0.1.405-beta. A new browser test covers the case, and two new source checks guard the timer.",
       "selected": true,
       "release": {
         "tag": "v0.1.405-beta",
@@ -166,6 +221,11 @@
       "url": "https://github.com/unslothai/unsloth/pull/5524",
       "area": "Documentation",
       "note": "Correct the documented streaming default for chat completions.",
+      "kind": "Docs and CI",
+      "summary": "Chat completions docs now say responses are not streamed unless requested.",
+      "problem": "The docs for the chat completions endpoint said streaming was the default, but the code already defaulted to a single reply.",
+      "change": "Changed the endpoint's help text to list non-streaming as the default, and added a test that posts without the stream field.",
+      "result": "Released in v0.1.405-beta. A new test checks that a request without the stream field gets a non-streaming reply.",
       "selected": true,
       "release": {
         "tag": "v0.1.405-beta",
@@ -182,6 +242,11 @@
       "url": "https://github.com/ParisNeo/lollms-webui/pull/688",
       "area": "Safer defaults",
       "note": "Ship with code execution turned off by default.",
+      "kind": "Security",
+      "summary": "Fresh installs no longer allow running Python code unless the user turns it on.",
+      "problem": "The shipped config turned on code execution, so a fresh install allowed remote Python code to run by default.",
+      "change": "Changed the shipped config setting turn_on_code_execution from true to false, and added a changelog note. Users can still enable it themselves.",
+      "result": "A maintainer approved it. It closes the linked issue. No release contains it.",
       "selected": true
     },
     {
@@ -193,6 +258,11 @@
       "url": "https://github.com/ParisNeo/lollms-webui/pull/690",
       "area": "Regression tests",
       "note": "Rewrite a path-check regex so its limit is easier to read, with the same matching behaviour, and add 80 regression cases.",
+      "kind": "Security",
+      "summary": "A file-path safety check is now easier to read, and 80 tests guard it.",
+      "problem": "A past report showed \"../\" paths slipping past a file-path check. The current rule was correct but easy to misread.",
+      "change": "Rewrote the path-check rule in two functions to spell out \"two or more dots\", and added a test file of 80 cases.",
+      "result": "A maintainer approved it. Tests confirm \"../etc/passwd\" and similar paths are rejected with an HTTP 400 error. No release contains it.",
       "selected": true
     },
     {
@@ -204,6 +274,11 @@
       "url": "https://github.com/ParisNeo/lollms-webui/pull/689",
       "area": "Documentation",
       "note": "Fill in leftover placeholders in the contributing guide.",
+      "kind": "Docs and CI",
+      "summary": "The contributing guide names the project and has no broken style guide link.",
+      "problem": "The contributing guide still showed template text for the project name and linked to a style guide page that does not exist.",
+      "change": "Replaced the placeholder with the project name lollms-webui and swapped the dead link for a note to match surrounding code style.",
+      "result": "A maintainer approved it. No release contains it.",
       "selected": false
     },
     {
@@ -215,6 +290,11 @@
       "url": "https://github.com/talosprotocol/talos-sdk-py/pull/3",
       "area": "Streaming",
       "note": "Accept server-sent event fields without a space after the colon and skip empty data.",
+      "kind": "Bug fix",
+      "summary": "Streaming accepts events with no space after the colon and ignores empty data lines.",
+      "problem": "Streaming missed data lines with no space after the colon. Empty data lines caused a decoding error that blocked later task updates.",
+      "change": "Changed the stream parser to accept \"data:\" with or without a space, and to skip empty data lines before decoding them.",
+      "result": "Six new tests for empty data lines failed before the fix. A maintainer approved it. No release contains it.",
       "selected": false
     },
     {
@@ -226,6 +306,11 @@
       "url": "https://github.com/talosprotocol/talos-sdk-py/pull/5",
       "area": "CI",
       "note": "Restore the standalone SDK lint and test setup.",
+      "kind": "Docs and CI",
+      "summary": "Lint and test checks work again, with existing lint and type errors fixed.",
+      "problem": "The project's standalone checks did not install its development tools or shared test files. The code also had lint and type errors.",
+      "change": "Changed the checks to install development tools and a fixed version of shared test files. Fixed existing lint and type errors.",
+      "result": "The PR reports 112 tests passing and no type errors in 55 source files. A maintainer approved it. No release contains it.",
       "selected": false
     },
     {
@@ -237,6 +322,11 @@
       "url": "https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/1",
       "area": "Web app",
       "note": "Fix a missing favicon, unclear sign-in and rate-limit errors, and demo-row buttons that did nothing.",
+      "kind": "Bug fix",
+      "summary": "Sign-up and sign-in errors are clearer, and demo-row buttons now work.",
+      "problem": "Sign-up showed a raw rate-limit message, the browser logged a missing icon error, and demo-row buttons such as Edit did nothing.",
+      "change": "Added a built-in tab icon, plain-language sign-in error messages, and changed demo record ids to text so row buttons match them.",
+      "result": "The PR reports that Edit now opens a filled form for a demo deal, with no console errors. No release contains it.",
       "selected": false
     },
     {
@@ -248,6 +338,11 @@
       "url": "https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/2",
       "area": "Web app",
       "note": "Add CSV export, a sortable table and accessibility improvements.",
+      "kind": "Feature",
+      "summary": "Deals can be exported to a spreadsheet file and sorted by any column.",
+      "problem": "The deals table could not be exported or sorted, and the new-deal dialog and filters lacked keyboard and screen reader support.",
+      "change": "Added a spreadsheet export button, sortable column headers, screen reader labels, and a dialog that holds Tab focus and closes on Escape.",
+      "result": "The PR reports that sorting, the dialog and the export were tested in a browser with demo data. No release contains it.",
       "selected": false
     }
   ],

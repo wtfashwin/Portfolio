@@ -335,6 +335,20 @@ ${entries.map(row).join('\n')}
 ${table('main-caption', 'Selected changes', main)}
 ${table('other-caption', 'Documentation, CI and smaller projects', others)}
       </section>
+      <section aria-labelledby="plain">
+        <h2 id="plain">Each change in plain words</h2>
+        <p>Newest first. For each pull request: the problem, what changed and what is true now.</p>
+${mergedRecord.newestFirst.map((entry) => `        <article class="change" id="${entry.anchor}">
+          <h3><a href="${entry.url}">${escapeHtml(entry.repo)} ${entry.num}</a></h3>
+          <p class="note">${escapeHtml(entry.kind)} · Merged ${time(entry.mergedAt)}${entry.release ? ` · Released in <a href="${entry.release.url}">${escapeHtml(entry.release.tag)}</a>` : ''}</p>
+          <p>${escapeHtml(entry.summary)}</p>
+          <dl>
+            <div><dt>Problem</dt><dd>${escapeHtml(entry.problem)}</dd></div>
+            <div><dt>What changed</dt><dd>${escapeHtml(entry.change)}</dd></div>
+            <div><dt>Result</dt><dd>${escapeHtml(entry.result)}</dd></div>
+          </dl>
+        </article>`).join('\n')}
+      </section>
       <section aria-labelledby="maintainers">
         <h2 id="maintainers">What maintainers said</h2>
         <p>Comments on my pull requests, quoted as written. They thank me for a change. They say nothing more about me.</p>

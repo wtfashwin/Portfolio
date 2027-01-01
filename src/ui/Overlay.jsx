@@ -10,15 +10,13 @@ import OnlineProfiles, { ConnectProfiles } from './OnlineProfiles.jsx'
 import TwiggyVisual from './TwiggyVisual.jsx'
 import RunnableExamples from './RunnableExamples.jsx'
 import QLearning from './QLearning.jsx'
+import ContributionExplorer from './ContributionExplorer.jsx'
+import { External, MergeSymbol } from './links.jsx'
 
 const { links } = identity
 const caseStudyUrl = openSourceProjects.find(project => project.caseStudy).caseStudy
-const External = ({ href, children, className = '' }) => <a className={className} href={href} target="_blank" rel="noreferrer">{children}<span className="external-arrow" aria-hidden="true">↗</span></a>
 
 const findPr = (org, num) => openSource.find(pr => pr.repo.startsWith(org + '/') && pr.num === num)
-const carded = new Set(openSourceProjects.flatMap(project => project.prs.map(num => findPr(project.org, num))))
-const otherContributions = openSource.filter(pr => !carded.has(pr))
-const MergeSymbol = () => <span className="merge-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6v12m0-8c0 0 12 0 12 8" /><circle cx="6" cy="4" r="2" /><circle cx="6" cy="20" r="2" /><circle cx="18" cy="20" r="2" /></svg></span>
 
 function ProjectVerification({ name }) {
   const evidence = experience.find(project => project.org === name)?.evidence
@@ -119,8 +117,7 @@ function Proof() {
         <ul className="oss-tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
         <div className="oss-links">{project.prs.map(num => { const pr = findPr(project.org, num); return <External key={num} href={pr.url} className="text-link accent-link"><MergeSymbol />PR {num}</External> })}{project.caseStudy && <a href={project.caseStudy} className="text-link accent-link">Read the case study</a>}</div>
       </article>)}</div>
-      <h3 className="oss-more">Also merged</h3>
-      <div className="contribution-list">{otherContributions.map(item => <External key={item.url} href={item.url} className="contribution"><span className="contribution-project"><MergeSymbol /><strong>{item.repo.split('/').pop()}</strong><span className="pr-number">{item.num}</span></span><span className="contribution-note">{item.note}</span><span className="merged-label">Merged</span></External>)}</div>
+      <ContributionExplorer />
       <p className="record-note">Merge status checked on <time dateTime={mergedRecord.checkedAt}>{mergedRecord.checkedAt}</time>. These are contributions, not employment.</p>
     </section>
   )

@@ -132,23 +132,28 @@ Invented counts show how precision, recall, and the cutoff trade off. No model i
 
 - [Run the toy count example](https://gist.github.com/wtfashwin/a082d9456219a0e2ef22d26870361ca7)
 
-## Selected merged upstream changes
+## Merged upstream changes
 
-Checked 2027-01-02: 18 merged pull requests to 10 repositories. The 13 below are a selection; the complete record is linked above.
+Checked 2027-01-02: 18 merged pull requests to 10 repositories, newest first. Each line gives the kind of change, the merge date and what is true now.
 
-- [dlt-hub/dlt #4739](https://github.com/dlt-hub/dlt/pull/4739): Stream Parquet batches into one ADBC ingest call instead of decoding the whole file first.
-- [dlt-hub/dlt #3947](https://github.com/dlt-hub/dlt/pull/3947): Load Parquet row groups one at a time for SQL Server. Replaced by #4739.
-- [PrefectHQ/prefect #22035](https://github.com/PrefectHQ/prefect/pull/22035): Let a refreshed task result overwrite the existing Azure blob, with a regression test that writes the same key twice.
-- [VictoriaMetrics/VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): Stop integrate() from adding area beyond the last observation of a series that has ended.
-- [rahilp/second-brain-cloudflare #389](https://github.com/rahilp/second-brain-cloudflare/pull/389): Reject writes that name a team the member has not joined instead of falling back to another workspace. Named in the project's 4.0.2 changelog.
-- [rahilp/second-brain-cloudflare #487](https://github.com/rahilp/second-brain-cloudflare/pull/487): Long memories no longer get an extra search entry that repeats the end of the last one. It cost an extra embedding each time. Shipped in 4.2.7.
-- [langfuse/langfuse-python #1664](https://github.com/langfuse/langfuse-python/pull/1664): Allow wrapt 2.x so the SDK installs where it is already pinned, such as GCP Cloud Composer.
-- [TracecatHQ/tracecat #2715](https://github.com/TracecatHQ/tracecat/pull/2715): Add an optional source-field filter so a workflow can request only the Elastic Security alert fields it needs.
-- [unslothai/unsloth #5651](https://github.com/unslothai/unsloth/pull/5651): Hide chat threads that do not match the search.
-- [unslothai/unsloth #5551](https://github.com/unslothai/unsloth/pull/5551): Re-enable Send when the browser never reports the end of IME text input.
-- [unslothai/unsloth #5524](https://github.com/unslothai/unsloth/pull/5524): Correct the documented streaming default for chat completions.
-- [ParisNeo/lollms-webui #688](https://github.com/ParisNeo/lollms-webui/pull/688): Ship with code execution turned off by default.
-- [ParisNeo/lollms-webui #690](https://github.com/ParisNeo/lollms-webui/pull/690): Rewrite a path-check regex so its limit is easier to read, with the same matching behaviour, and add 80 regression cases.
+- [rahilp/second-brain-cloudflare #487](https://github.com/rahilp/second-brain-cloudflare/pull/487) (Bug fix, merged 2026-12-27): Long texts no longer get a duplicate final search entry. Released in installer-v4.2.7 and credited in its changelog. A new test covers it. A 2,900-character example now gives two pieces, not three.
+- [dlt-hub/dlt #4739](https://github.com/dlt-hub/dlt/pull/4739) (Bug fix, merged 2026-12-10): Loading large data files into databases now uses far less memory. Released in 1.34.0. In a 6 million row test, peak memory fell from 1,614 MB to about 313 MB.
+- [rahilp/second-brain-cloudflare #389](https://github.com/rahilp/second-brain-cloudflare/pull/389) (Security, merged 2026-10-30): Writes naming a team the member has not joined are now rejected. Released in installer-v4.0.2 and named in its changelog. A unit test and an integration test cover the rejection.
+- [talosprotocol/talos-sdk-py #3](https://github.com/talosprotocol/talos-sdk-py/pull/3) (Bug fix, merged 2026-10-24): Streaming accepts events with no space after the colon and ignores empty data lines. Six new tests for empty data lines failed before the fix. A maintainer approved it. No release contains it.
+- [talosprotocol/talos-sdk-py #5](https://github.com/talosprotocol/talos-sdk-py/pull/5) (Docs and CI, merged 2026-10-24): Lint and test checks work again, with existing lint and type errors fixed. The PR reports 112 tests passing and no type errors in 55 source files. A maintainer approved it. No release contains it.
+- [Andyy0007/insta-collab-expensse-tracker #2](https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/2) (Feature, merged 2026-10-15): Deals can be exported to a spreadsheet file and sorted by any column. The PR reports that sorting, the dialog and the export were tested in a browser with demo data. No release contains it.
+- [Andyy0007/insta-collab-expensse-tracker #1](https://github.com/Andyy0007/insta-collab-expensse-tracker/pull/1) (Bug fix, merged 2026-10-15): Sign-up and sign-in errors are clearer, and demo-row buttons now work. The PR reports that Edit now opens a filled form for a demo deal, with no console errors. No release contains it.
+- [ParisNeo/lollms-webui #690](https://github.com/ParisNeo/lollms-webui/pull/690) (Security, merged 2026-08-13): A file-path safety check is now easier to read, and 80 tests guard it. A maintainer approved it. Tests confirm "../etc/passwd" and similar paths are rejected with an HTTP 400 error. No release contains it.
+- [ParisNeo/lollms-webui #689](https://github.com/ParisNeo/lollms-webui/pull/689) (Docs and CI, merged 2026-08-13): The contributing guide names the project and has no broken style guide link. A maintainer approved it. No release contains it.
+- [ParisNeo/lollms-webui #688](https://github.com/ParisNeo/lollms-webui/pull/688) (Security, merged 2026-08-13): Fresh installs no longer allow running Python code unless the user turns it on. A maintainer approved it. It closes the linked issue. No release contains it.
+- [langfuse/langfuse-python #1664](https://github.com/langfuse/langfuse-python/pull/1664) (Bug fix, merged 2026-06-15): The package now installs alongside wrapt 2.x, including on GCP Cloud Composer. Released in v4.8.1. The PR reports that wrapt 2.1.2 installs and the OpenAI integration still works. A maintainer thanked the author.
+- [TracecatHQ/tracecat #2715](https://github.com/TracecatHQ/tracecat/pull/2715) (Feature, merged 2026-06-12): Workflows can now ask Elastic Security alerts for only the fields they need. Released in 1.0.0-beta.49. Tests for four input cases were added. Calls without source_fields behave as before.
+- [unslothai/unsloth #5651](https://github.com/unslothai/unsloth/pull/5651) (Bug fix, merged 2026-06-03): Chat search hides threads that do not match and shows "No chats match." Released in v0.1.44-beta. The PR reports that the type check passes.
+- [VictoriaMetrics/VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974) (Bug fix, merged 2026-06-01): integrate() no longer adds extra area after a series has ended. Released in v1.145.0, and its release notes list the fix. A test was added. A maintainer thanked the author.
+- [dlt-hub/dlt #3947](https://github.com/dlt-hub/dlt/pull/3947) (Bug fix, merged 2026-05-29): Loading large data files into SQL Server no longer runs out of memory. Released in 1.28.0. Tests were added. A maintainer approved it and called it a really nice upgrade.
+- [PrefectHQ/prefect #22035](https://github.com/PrefectHQ/prefect/pull/22035) (Bug fix, merged 2026-05-20): Rewriting a saved task result in Azure Blob Storage now replaces the old file. Released in 3.7.2. A test that failed before the fix now passes. A maintainer approved it.
+- [unslothai/unsloth #5551](https://github.com/unslothai/unsloth/pull/5551) (Bug fix, merged 2026-05-18): The Send button no longer gets stuck after typing Chinese text in chat. Released in v0.1.405-beta. A new browser test covers the case, and two new source checks guard the timer.
+- [unslothai/unsloth #5524](https://github.com/unslothai/unsloth/pull/5524) (Docs and CI, merged 2026-05-17): Chat completions docs now say responses are not streamed unless requested. Released in v0.1.405-beta. A new test checks that a request without the stream field gets a non-streaming reply.
 
 ## Writing and research
 
