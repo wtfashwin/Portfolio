@@ -89,6 +89,7 @@ ${body}
 const pr = (repository, number) => `https://github.com/${repository}/pull/${number}`
 const dlt = {
   fix: pr('dlt-hub/dlt', 4739),
+  release: 'https://github.com/dlt-hub/dlt/releases/tag/1.34.0',
   first: pr('dlt-hub/dlt', 3947),
   diagnosis: 'https://github.com/dlt-hub/dlt/issues/4713',
   report: 'https://github.com/dlt-hub/dlt/issues/3915',
@@ -103,7 +104,7 @@ function caseStudy({ identity, up }) {
 
       <section class="summary" aria-label="Summary">
         <p>dlt loads Parquet files into SQL databases through ADBC, a database driver interface built on Apache Arrow. It read each file lazily, yet the whole file still ended up in memory. <a href="${dlt.fix}">Pull request #4739</a> fixed that by handing the driver an Arrow stream.</p>
-        <p>In my PostgreSQL test with 6 million rows, peak memory fell from 1,614 MB to about 313 MB. Load time did not change, so this is a memory fix, not a speed fix. It was merged into dlt’s <code>devel</code> branch on ${time('2026-12-10')}.</p>
+        <p>In my PostgreSQL test with 6 million rows, peak memory fell from 1,614 MB to about 313 MB. Load time did not change, so this is a memory fix, not a speed fix. It was merged into dlt’s <code>devel</code> branch on ${time('2026-12-10')}. <a href="${dlt.release}">Released in dlt 1.34.0</a> on ${time('2026-12-22')}.</p>
       </section>
 
       <section aria-labelledby="why">
@@ -225,7 +226,7 @@ function caseStudy({ identity, up }) {
           <li>The numbers describe these drivers and datasets. Other drivers, column types and row widths will differ.</li>
           <li>This is not a fixed cap on process memory. In the maintainer’s runs, files with one large row group still peaked higher than files with 20.</li>
           <li>My 6-million-row results were reported in the issue without a script to rerun them. The issue does not record row width or column types.</li>
-          <li>dlt 1.33.0 came out on ${time('2026-12-02')}, before the merge. When I checked on ${time(caseStudyPage.checked)}, no later release was listed.</li>
+          <li>dlt 1.33.0 came out on ${time('2026-12-02')}, before the merge. <a href="${dlt.release}">dlt 1.34.0</a> came out on ${time('2026-12-22')} and contains #4739. Its release notes say: “Fix: ADBC loads stream parquet files instead of reading them into memory (#4739 @wtfashwin)” and “Empty parquet files load too.” I checked on ${time(caseStudyPage.checked)}.</li>
         </ul>
       </section>
 
@@ -247,6 +248,7 @@ function caseStudy({ identity, up }) {
           <li><a href="${dlt.first}">dlt #3947</a>: the first fix and its review</li>
           <li><a href="${dlt.diagnosis}">dlt #4713</a>: the diagnosis and the 6-million-row measurements</li>
           <li><a href="${dlt.fix}">dlt #4739</a>: the merged change, tests and maintainer measurements</li>
+          <li><a href="${dlt.release}">dlt 1.34.0 release notes</a>: the release that contains #4739</li>
           <li><a href="${dlt.driver}">adbc_driver_manager</a>: the conversion branch, pinned to a commit from 8 December 2026</li>
         </ul>
       </section>
@@ -268,10 +270,10 @@ export const caseStudyPage = {
   imageAlt: 'Case study: why a Python generator still loaded the whole Parquet file. dlt #4739.',
   article: true,
   published: '2026-12-17',
-  updated: '2026-12-17',
-  checked: '2026-12-17',
+  updated: '2027-01-02',
+  checked: '2027-01-02',
   about: ['Apache Arrow', 'ADBC', 'Parquet', 'dlt', 'Python'],
-  citation: [dlt.fix, dlt.first, dlt.diagnosis, dlt.report],
+  citation: [dlt.fix, dlt.first, dlt.diagnosis, dlt.report, dlt.release],
   schema: ({ page, url, image, person }) => ({
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -333,7 +335,7 @@ export const recordPage = {
   description: 'Every pull request Ashwin Upadhyay has had merged into other people’s projects, with a plain description, source link and merge date.',
   image: 'social-card.png',
   imageAlt: 'Ashwin Upadhyay — Backend & Applied AI Engineer',
-  updated: '2026-12-17',
+  updated: '2027-01-02',
   // Each merged pull request is a CreativeWork by the Person, part of the
   // upstream repository, dated by its merge.
   schema: ({ page, url, person, canonicalUrl, mergedRecord }) => ({
@@ -431,7 +433,7 @@ export const resumePage = {
   description: 'Resume of Ashwin Upadhyay, backend and applied AI engineer in Pune, India: Python, FastAPI, PostgreSQL, data pipelines and merged open-source work.',
   image: 'social-card.png',
   imageAlt: 'Ashwin Upadhyay — Backend & Applied AI Engineer',
-  updated: '2026-12-17',
+  updated: '2027-01-02',
   schema: ({ page, url, person, canonicalUrl }) => ({
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',

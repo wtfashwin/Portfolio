@@ -531,8 +531,8 @@ export const credentialGroups = [
 
 export const achievements = [
   {
-    "v": "923 problems",
-    "l": "LeetCode: 155 hard, contest rating 1,752, and 32 badges.",
+    "v": "943 problems",
+    "l": "LeetCode: 160 hard, contest rating 1,752, and 32 badges.",
     "url": "https://leetcode.com/u/wtfashwin/"
   },
   {
@@ -541,7 +541,7 @@ export const achievements = [
     "url": identity.links.kaggle
   },
   {
-    "v": "20 credentials",
+    "v": `${certs.length} credentials`,
     "l": "Oracle, Astronomer, Databricks, AI security, GenAI, and job simulations.",
     "cta": "View credentials ↓",
     "url": "#certifications-list"
@@ -577,17 +577,17 @@ export const openSourceProjects = [
   {
     org: 'dlt-hub', name: 'dlt',
     result: 'ADBC Parquet loads now stream instead of decoding the whole file first.',
-    how: 'In my 6M-row PostgreSQL test, peak memory fell from 1,614 MB to about 313 MB. Load time did not change.',
+    how: 'In my 6M-row PostgreSQL test, peak memory fell from 1,614 MB to about 313 MB. Load time did not change. Released in dlt 1.34.0.',
     tags: ['Python', 'PyArrow', 'ADBC', 'Parquet'],
     prs: ['#4739', '#3947'],
     caseStudy: './case-studies/dlt-adbc-parquet-memory/',
   },
   {
     org: 'rahilp', name: 'Second Brain',
-    result: 'Writes to a team outside your workspaces are now rejected.',
-    how: 'Before, they could fall back to another workspace. The fix is credited in the project’s 4.0.2 changelog.',
+    result: 'Writes to a team you have not joined are now rejected, and long memories no longer get a duplicate tail entry.',
+    how: 'Both fixes are credited in the project’s 4.0.2 and 4.2.7 changelogs.',
     tags: ['TypeScript', 'MCP', 'Cloudflare Workers'],
-    prs: ['#389'],
+    prs: ['#389', '#487'],
   },
   {
     org: 'PrefectHQ', name: 'Prefect',

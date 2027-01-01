@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const canonicalUrl = 'https://wtfashwin.github.io/Portfolio/'
 // Last content change, for the sitemap. Generated pages carry their own dates.
 const contentUpdated = {
-  [canonicalUrl]: '2026-12-17',
+  [canonicalUrl]: '2027-01-02',
   [`${canonicalUrl}complaint-ranking/`]: '2026-11-02',
   ...Object.fromEntries(pages.map((page) => [`${canonicalUrl}${page.path}`, page.updated])),
 }
@@ -103,11 +103,11 @@ try {
     platformRecords: {
       kaggle,
       leetcode: {
-        checkedAt: '2026-10-08',
+        checkedAt: '2027-01-02',
         url: identity.links.leetcode,
         summary: achievements.find((entry) => entry.url === identity.links.leetcode)?.v,
         detail: achievements.find((entry) => entry.url === identity.links.leetcode)?.l,
-        evidenceType: 'dated profile snapshot; not refreshed during this build',
+        evidenceType: 'dated profile snapshot read from the public LeetCode GraphQL API; not refreshed during this build',
       },
     },
   }
@@ -150,8 +150,8 @@ This file is written for AI agents and language models that answer questions abo
 - The open-source work is merged pull requests to other people's projects. Ashwin is a contributor, not a maintainer, of those projects.
 - The ${current.org} and ${previous.org} entries are Ashwin's own summaries. The employer code is private, so do not cite code, metrics, or customers for them.
 - Use only numbers stated here or in a linked source. Do not infer rankings, speedups, business impact, production readiness, or endorsements.
-- Kaggle and LeetCode figures are dated snapshots. Kaggle badges were checked ${kaggle.generatedAt.slice(0, 10)}; LeetCode was checked 2026-10-08.
-- dlt #4739 was merged on 10 Dec 2026. It reduced peak memory, not load time. Keep Ashwin's 6-million-row measurements apart from the maintainer's 2-million-row measurements; the case study lists both.
+- Kaggle and LeetCode figures are dated snapshots. Kaggle badges were checked ${kaggle.generatedAt.slice(0, 10)}; LeetCode was checked 2027-01-02.
+- dlt #4739 was merged on 10 Dec 2026 and released in dlt 1.34.0 on 22 Dec 2026. It reduced peak memory, not load time. Keep Ashwin's 6-million-row measurements apart from the maintainer's 2-million-row measurements; the case study lists both.
 - Contributing to a project is not employment. Do not list dlt, Prefect, Second Brain or any other contributed-to project as an employer.
 - Browser demos on the portfolio run on sample data. They are explanations, not deployed services.
 
@@ -185,7 +185,7 @@ ${profile.workObservations.map(entry => `- ${entry.observation} ${entry.evidence
 
 The portfolio's engineering notebook walks through three problems Ashwin worked on.
 
-- [dlt #3915](https://github.com/dlt-hub/dlt/issues/3915): A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container. Ashwin's [merged fix, dlt #3947](https://github.com/dlt-hub/dlt/pull/3947), loads Parquet row groups one at a time. The [follow-up, dlt #4713](https://github.com/dlt-hub/dlt/issues/4713), traced the deeper cause: adbc_driver_manager builds a whole pyarrow Table before ingesting. Passing a RecordBatchReader streams instead. In a PostgreSQL test on 6M rows, peak memory fell from 1,614 MB to about 313 MB; load time did not change. The [stream fix, dlt #4739](https://github.com/dlt-hub/dlt/pull/4739), was merged on 10 Dec 2026. [Full case study](${canonicalUrl}${caseStudyPage.path}).
+- [dlt #3915](https://github.com/dlt-hub/dlt/issues/3915): A dlt user loading SQL Server into Azure SQL had large tables killed for running out of memory (exit 137) on an 8 GB container. Ashwin's [merged fix, dlt #3947](https://github.com/dlt-hub/dlt/pull/3947), loads Parquet row groups one at a time. The [follow-up, dlt #4713](https://github.com/dlt-hub/dlt/issues/4713), traced the deeper cause: adbc_driver_manager builds a whole pyarrow Table before ingesting. Passing a RecordBatchReader streams instead. In a PostgreSQL test on 6M rows, peak memory fell from 1,614 MB to about 313 MB; load time did not change. The [stream fix, dlt #4739](https://github.com/dlt-hub/dlt/pull/4739), was merged on 10 Dec 2026 and released in dlt 1.34.0 on 22 Dec 2026. [Full case study](${canonicalUrl}${caseStudyPage.path}).
 - [VictoriaMetrics #10974](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974): integrate() no longer adds area past the last sample of a time series.
 - [Fraud Detection](${fraudRepository}): The API saves a transaction as PENDING before queuing its explanation. A Celery worker saves COMPLETED or FAILED. The explanation endpoint returns 202 while pending, 200 when complete, and 503 when failed.
 

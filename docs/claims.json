@@ -9,11 +9,11 @@
   "claims": [
     {
       "id": "merged-total",
-      "wording": "17 pull requests I wrote, merged into 10 repositories I don’t own.",
+      "wording": "18 pull requests I wrote, merged into 10 repositories I don’t own.",
       "page": "open-source/index.html",
       "source": "https://api.github.com/graphql",
-      "checkedAt": "2026-12-17",
-      "scope": "GraphQL user.pullRequests(states: MERGED) for wtfashwin, without repositories owned by wtfashwin. The search API returned 16 on the same day because it left out rahilp/second-brain-cloudflare#389.",
+      "checkedAt": "2027-01-02",
+      "scope": "GraphQL user.pullRequests(states: MERGED) for wtfashwin, without repositories owned by wtfashwin. The search API returned 17 on 2027-01-02 because it left out rahilp/second-brain-cloudflare#389.",
       "publication": "public source",
       "state": "merged"
     },
@@ -58,14 +58,14 @@
       "state": "source-code"
     },
     {
-      "id": "dlt-not-released",
-      "wording": "no later release was listed.",
+      "id": "dlt-released",
+      "wording": "Released in dlt 1.34.0 on 22 December 2026.",
       "page": "case-studies/dlt-adbc-parquet-memory/index.html",
-      "source": "https://github.com/dlt-hub/dlt/releases",
-      "checkedAt": "2026-12-17",
-      "scope": "Latest release was 1.33.0 of 2 December 2026. Update the page when a release contains #4739.",
+      "source": "https://github.com/dlt-hub/dlt/releases/tag/1.34.0",
+      "checkedAt": "2027-01-02",
+      "scope": "The merge commit 2e50711b5e9f6ff0514eda1c0f620864393c5227 is an ancestor of the 1.34.0 tag. The release notes list #4739 under @wtfashwin.",
       "publication": "public source",
-      "state": "source-code"
+      "state": "merged"
     },
     {
       "id": "second-brain-credit",
@@ -74,6 +74,16 @@
       "source": "https://github.com/rahilp/second-brain-cloudflare/blob/4ac05a931a8505b6ce30d482387372d8ae825949/CHANGELOG.md#L133",
       "checkedAt": "2026-12-17",
       "scope": "The 4.0.2 entry credits the write-side fix. The 4.1.0 entry only lists wtfashwin in the desktop app's About section.",
+      "publication": "public source",
+      "state": "merged"
+    },
+    {
+      "id": "second-brain-4-2-7",
+      "wording": "Shipped in 4.2.7.",
+      "page": "open-source/index.html",
+      "source": "https://github.com/rahilp/second-brain-cloudflare/blob/22bb56f1d3f5c3f4e163fad4492fde3dfd3ecb3f/CHANGELOG.md#L37",
+      "checkedAt": "2027-01-02",
+      "scope": "The 4.2.7 Fixes entry ends 'Thanks to @wtfashwin (#487).' It says memories already saved keep their extra entry until they are next edited.",
       "publication": "public source",
       "state": "merged"
     },

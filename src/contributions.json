@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17",
+  "checkedAt": "2027-01-02",
   "method": "GitHub GraphQL user.pullRequests(states: MERGED) for wtfashwin, excluding repositories owned by wtfashwin. Each record was then read from the pull request API.",
   "records": [
     {
@@ -55,6 +55,17 @@
       "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389",
       "area": "Access control",
       "note": "Reject writes that name a team the member has not joined instead of falling back to another workspace. Named in the project's 4.0.2 changelog.",
+      "selected": true
+    },
+    {
+      "repository": "rahilp/second-brain-cloudflare",
+      "number": 487,
+      "title": "Stop chunkText from re-chunking the tail of the last chunk",
+      "author": "wtfashwin",
+      "mergedAt": "2026-12-27T13:59:35Z",
+      "url": "https://github.com/rahilp/second-brain-cloudflare/pull/487",
+      "area": "Search quality",
+      "note": "Long memories no longer get an extra search entry that repeats the end of the last one. It cost an extra embedding each time. Shipped in 4.2.7.",
       "selected": true
     },
     {
