@@ -106,6 +106,46 @@
       "scope": "Role summaries without product names, internal counts, customers or security findings.",
       "publication": "owner-supplied; no employer material",
       "state": "self-reported"
+    },
+    {
+      "id": "quote-rahilp-487",
+      "wording": "Thanks for finding and fixing this @wtfashwin! Shipped in 4.2.7 (#489). Avoiding duplicate tail embeddings and keeping the earlier chunk IDs untouched is huge.",
+      "page": "open-source/index.html",
+      "source": "https://github.com/rahilp/second-brain-cloudflare/pull/487#issuecomment-8122154305",
+      "checkedAt": "2027-01-02",
+      "scope": "Comment by rahilp on rahilp/second-brain-cloudflare#487, 2026-12-27. Thanks for the change, not an endorsement of the author.",
+      "publication": "public source",
+      "state": "merged"
+    },
+    {
+      "id": "quote-rudolfix-3947",
+      "wording": "@wtfashwin I reviewed this PR. this is really nice upgrade!",
+      "page": "open-source/index.html",
+      "source": "https://github.com/dlt-hub/dlt/pull/3947#issuecomment-4556288411",
+      "checkedAt": "2027-01-02",
+      "scope": "Comment by rudolfix on dlt-hub/dlt#3947, 2026-05-27. Thanks for the change, not an endorsement of the author.",
+      "publication": "public source",
+      "state": "merged"
+    },
+    {
+      "id": "quote-anuunchin-4739",
+      "wording": "Thanks for the fix!",
+      "page": "open-source/index.html",
+      "source": "https://github.com/dlt-hub/dlt/pull/4739#issuecomment-7587613656",
+      "checkedAt": "2027-01-02",
+      "scope": "Comment by anuunchin on dlt-hub/dlt#4739, 2026-12-10. Thanks for the change, not an endorsement of the author.",
+      "publication": "public source",
+      "state": "merged"
+    },
+    {
+      "id": "quote-makasim-10974",
+      "wording": "Thank you for the contribution!",
+      "page": "open-source/index.html",
+      "source": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974#issuecomment-4592646399",
+      "checkedAt": "2027-01-02",
+      "scope": "Comment by makasim on VictoriaMetrics/VictoriaMetrics#10974, 2026-06-01. Thanks for the change, not an endorsement of the author.",
+      "publication": "public source",
+      "state": "merged"
     }
   ],
   "observationsAbout": "Short lines about how Ashwin works, in the style of a proof-of-work profile. Each one cites public evidence: a source and the wording on this site that it rests on. tests/standalone-pages.test.mjs checks that each wording is still on its page.",

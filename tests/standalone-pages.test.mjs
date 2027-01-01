@@ -74,3 +74,33 @@ test('public files carry no phone number, product name or internal counts', asyn
     assert.doesNotMatch(text, /\bIRIS\b|214 failing|37 Alembic/, `${path} must not publish employer detail`)
   }
 })
+
+test('every recorded release has a tag, an ISO date and an https URL', async () => {
+  const { upstreamContributions } = JSON.parse(await read('public/profile.json'))
+  const released = records.filter((record) => record.release)
+  assert.ok(released.length > 0)
+  for (const { release, url } of released) {
+    assert.ok(release.tag, url)
+    assert.match(release.date, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, url)
+    assert.ok(Number.isFinite(Date.parse(release.date)), url)
+    assert.match(release.url, /^https:\/\//, url)
+    assert.ok(release.url.endsWith(encodeURIComponent(release.tag)), `${url}: release URL must name its tag`)
+  }
+  const exported = upstreamContributions.records.filter((entry) => entry.release)
+  assert.deepEqual(exported.map((entry) => entry.release), released.map((record) => record.release))
+  const page = await read('public/open-source/index.html')
+  for (const { release } of released) assert.ok(page.includes(`href="${release.url}"`), release.url)
+})
+
+test('maintainer quotes are limited to four, each with an author, date and comment link', async () => {
+  const { maintainerQuotes } = JSON.parse(await read('src/contributions.json'))
+  assert.ok(maintainerQuotes.length > 0 && maintainerQuotes.length <= 4)
+  const claimed = new Set(claims.filter((claim) => claim.state === 'merged').map((claim) => claim.wording))
+  for (const quote of maintainerQuotes) {
+    assert.ok(quote.author && /^\d{4}-\d{2}-\d{2}$/.test(quote.date), quote.url)
+    assert.match(quote.url, /^https:\/\/github\.com\/.+#(issuecomment|pullrequestreview)-\d+$/)
+    assert.ok(claimed.has(quote.text), `${quote.url} needs a claim`)
+  }
+  const { upstreamContributions } = JSON.parse(await read('public/profile.json'))
+  assert.deepEqual(upstreamContributions.maintainerQuotes, maintainerQuotes)
+})

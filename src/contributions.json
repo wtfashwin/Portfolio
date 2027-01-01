@@ -11,7 +11,12 @@
       "url": "https://github.com/dlt-hub/dlt/pull/4739",
       "area": "Bounded memory",
       "note": "Stream Parquet batches into one ADBC ingest call instead of decoding the whole file first.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "1.34.0",
+        "date": "2026-12-22T15:43:21Z",
+        "url": "https://github.com/dlt-hub/dlt/releases/tag/1.34.0"
+      }
     },
     {
       "repository": "dlt-hub/dlt",
@@ -22,7 +27,12 @@
       "url": "https://github.com/dlt-hub/dlt/pull/3947",
       "area": "Bounded memory",
       "note": "Load Parquet row groups one at a time for SQL Server. Replaced by #4739.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "1.28.0",
+        "date": "2026-06-15T16:14:02Z",
+        "url": "https://github.com/dlt-hub/dlt/releases/tag/1.28.0"
+      }
     },
     {
       "repository": "PrefectHQ/prefect",
@@ -33,7 +43,12 @@
       "url": "https://github.com/PrefectHQ/prefect/pull/22035",
       "area": "Reliable storage",
       "note": "Let a refreshed task result overwrite the existing Azure blob, with a regression test that writes the same key twice.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "3.7.2",
+        "date": "2026-05-23T00:20:53Z",
+        "url": "https://github.com/PrefectHQ/prefect/releases/tag/3.7.2"
+      }
     },
     {
       "repository": "VictoriaMetrics/VictoriaMetrics",
@@ -55,7 +70,12 @@
       "url": "https://github.com/rahilp/second-brain-cloudflare/pull/389",
       "area": "Access control",
       "note": "Reject writes that name a team the member has not joined instead of falling back to another workspace. Named in the project's 4.0.2 changelog.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "installer-v4.0.2",
+        "date": "2026-11-10T03:48:15Z",
+        "url": "https://github.com/rahilp/second-brain-cloudflare/releases/tag/installer-v4.0.2"
+      }
     },
     {
       "repository": "rahilp/second-brain-cloudflare",
@@ -66,7 +86,12 @@
       "url": "https://github.com/rahilp/second-brain-cloudflare/pull/487",
       "area": "Search quality",
       "note": "Long memories no longer get an extra search entry that repeats the end of the last one. It cost an extra embedding each time. Shipped in 4.2.7.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "installer-v4.2.7",
+        "date": "2026-12-27T15:02:04Z",
+        "url": "https://github.com/rahilp/second-brain-cloudflare/releases/tag/installer-v4.2.7"
+      }
     },
     {
       "repository": "langfuse/langfuse-python",
@@ -77,7 +102,12 @@
       "url": "https://github.com/langfuse/langfuse-python/pull/1664",
       "area": "Compatibility",
       "note": "Allow wrapt 2.x so the SDK installs where it is already pinned, such as GCP Cloud Composer.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "v4.8.1",
+        "date": "2026-06-15T20:40:13Z",
+        "url": "https://github.com/langfuse/langfuse-python/releases/tag/v4.8.1"
+      }
     },
     {
       "repository": "TracecatHQ/tracecat",
@@ -88,7 +118,12 @@
       "url": "https://github.com/TracecatHQ/tracecat/pull/2715",
       "area": "Security workflows",
       "note": "Add an optional source-field filter so a workflow can request only the Elastic Security alert fields it needs.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "1.0.0-beta.49",
+        "date": "2026-06-15T15:59:18Z",
+        "url": "https://github.com/TracecatHQ/tracecat/releases/tag/1.0.0-beta.49"
+      }
     },
     {
       "repository": "unslothai/unsloth",
@@ -99,7 +134,12 @@
       "url": "https://github.com/unslothai/unsloth/pull/5651",
       "area": "Search",
       "note": "Hide chat threads that do not match the search.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "v0.1.44-beta",
+        "date": "2026-06-03T14:35:44Z",
+        "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.44-beta"
+      }
     },
     {
       "repository": "unslothai/unsloth",
@@ -110,7 +150,12 @@
       "url": "https://github.com/unslothai/unsloth/pull/5551",
       "area": "Input handling",
       "note": "Re-enable Send when the browser never reports the end of IME text input.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "v0.1.405-beta",
+        "date": "2026-05-18T13:40:58Z",
+        "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.405-beta"
+      }
     },
     {
       "repository": "unslothai/unsloth",
@@ -121,7 +166,12 @@
       "url": "https://github.com/unslothai/unsloth/pull/5524",
       "area": "Documentation",
       "note": "Correct the documented streaming default for chat completions.",
-      "selected": true
+      "selected": true,
+      "release": {
+        "tag": "v0.1.405-beta",
+        "date": "2026-05-18T13:40:58Z",
+        "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.405-beta"
+      }
     },
     {
       "repository": "ParisNeo/lollms-webui",
@@ -199,6 +249,41 @@
       "area": "Web app",
       "note": "Add CSV export, a sortable table and accessibility improvements.",
       "selected": false
+    }
+  ],
+  "releaseNote": "Release is the first tagged release that contains the merge commit, checked 2027-01-02. A record without one was not confirmed.",
+  "maintainerQuotes": [
+    {
+      "author": "rahilp",
+      "repository": "rahilp/second-brain-cloudflare",
+      "number": 487,
+      "date": "2026-12-27",
+      "url": "https://github.com/rahilp/second-brain-cloudflare/pull/487#issuecomment-8122154305",
+      "text": "Thanks for finding and fixing this @wtfashwin! Shipped in 4.2.7 (#489). Avoiding duplicate tail embeddings and keeping the earlier chunk IDs untouched is huge."
+    },
+    {
+      "author": "rudolfix",
+      "repository": "dlt-hub/dlt",
+      "number": 3947,
+      "date": "2026-05-27",
+      "url": "https://github.com/dlt-hub/dlt/pull/3947#issuecomment-4556288411",
+      "text": "@wtfashwin I reviewed this PR. this is really nice upgrade!"
+    },
+    {
+      "author": "anuunchin",
+      "repository": "dlt-hub/dlt",
+      "number": 4739,
+      "date": "2026-12-10",
+      "url": "https://github.com/dlt-hub/dlt/pull/4739#issuecomment-7587613656",
+      "text": "Thanks for the fix!"
+    },
+    {
+      "author": "makasim",
+      "repository": "VictoriaMetrics/VictoriaMetrics",
+      "number": 10974,
+      "date": "2026-06-01",
+      "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/pull/10974#issuecomment-4592646399",
+      "text": "Thank you for the contribution!"
     }
   ]
 }

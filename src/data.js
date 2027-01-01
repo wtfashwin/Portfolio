@@ -560,6 +560,7 @@ const toEntry = (record) => ({
   url: record.url,
   mergedAt: record.mergedAt,
   selected: record.selected,
+  release: record.release ?? null,
 })
 export const mergedRecord = {
   checkedAt: contributions.checkedAt,
@@ -567,6 +568,7 @@ export const mergedRecord = {
   total: contributions.records.length,
   repositories: new Set(contributions.records.map((record) => record.repository)).size,
   entries: contributions.records.map(toEntry),
+  quotes: contributions.maintainerQuotes,
 }
 export const openSource = mergedRecord.entries.filter((entry) => entry.selected)
 

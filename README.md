@@ -40,11 +40,11 @@ The build generates the public exports, builds with Vite, pre-renders the applic
 ## Content and source guide
 
 - `src/data.js` — identity, experience, and projects. The employer title is left out of every page while `role` is `null`.
-- `src/contributions.json` — every merged pull request outside this account. Counts on the site and in the exports come from this list. GitHub search can miss records, so check with the GraphQL `user.pullRequests` query.
+- `src/contributions.json` — every merged pull request outside this account. Counts on the site and in the exports come from this list. GitHub search can miss records, so check with the GraphQL `user.pullRequests` query. A record may carry a `release` (tag, ISO date, https URL) for the first tagged release that contains its merge; leave it out when unconfirmed. `maintainerQuotes` (at most four, exact text) feed the "What maintainers said" block, and each needs a matching claim in `docs/claims.json`.
 - `docs/claims.json` — sourced wording, with scope and check date. A test fails if a page drops or changes the wording.
 - `scripts/pages.mjs` and `public/pages.css` — the standalone pages. Update a page’s `updated` date only when its content changes; the sitemap uses it.
 - `src/platforms.json` — public profiles and writing links.
-- `src/kaggle-evidence.json` — dated Kaggle evidence.
+- `src/kaggle-evidence.json` — dated Kaggle evidence. A competition's `finalStanding` has its own check date and source.
 - `src/ui/` — interface and visual components.
 - `scripts/generate-profile.mjs` and `scripts/prerender.mjs` — text/JSON exports and initial HTML.
 - `tests/` and `scripts/refresh-work.test.mjs` — available tests.

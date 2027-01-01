@@ -59,6 +59,11 @@ th.number, td.number { text-align: right; white-space: nowrap; }
 th:last-child, td:last-child { padding-right: 0; }
 .record th[scope="row"] { width: 34%; overflow-wrap: anywhere; }
 .record .date { white-space: nowrap; color: var(--muted); }
+.record .release { white-space: normal; overflow-wrap: anywhere; min-width: 9rem; }
+.record .label { display: none; }
+blockquote { margin: 0 0 16px; padding: 4px 0 4px 16px; border-left: 3px solid var(--line); }
+blockquote p { margin: 0 0 6px; }
+blockquote footer { color: var(--muted); font-size: 0.9em; }
 .role { margin-bottom: 28px; }
 .role h3 { font-size: 19px; font-weight: 400; margin-bottom: 0; }
 .role h3 span { color: var(--muted); font-size: 16px; margin-left: 8px; }
@@ -82,6 +87,7 @@ dd { margin: 0; }
   .record tr { padding-block: 14px; border-bottom: 1px solid var(--line); }
   .record th[scope="row"], .record td { width: auto; padding: 0; border: 0; }
   .record td { margin-top: 4px; }
+  .record .label { display: inline; }
   dl > div { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -298,11 +298,12 @@ function contributionRecord({ mergedRecord, up }) {
               <th scope="row"><a href="${entry.url}">${escapeHtml(entry.repo)} ${entry.num}</a></th>
               <td>${escapeHtml(entry.note)}${entry.num === '#4739' ? ` <a href="${up}${caseStudyPath}">Read the case study</a>.` : ''}</td>
               <td class="date">${time(entry.mergedAt)}</td>
+              <td class="date release">${entry.release ? `<span class="label">Released </span><a href="${entry.release.url}">${escapeHtml(entry.release.tag)}</a> ${time(entry.release.date)}` : '<span class="label">Released </span>Not recorded'}</td>
             </tr>`
   const table = (id, caption, entries) => `        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="${id}">
         <table class="record">
           <caption id="${id}">${caption}</caption>
-          <thead><tr><th scope="col">Pull request</th><th scope="col">What changed</th><th scope="col">Merged</th></tr></thead>
+          <thead><tr><th scope="col">Pull request</th><th scope="col">What changed</th><th scope="col">Merged</th><th scope="col">Released</th></tr></thead>
           <tbody>
 ${entries.map(row).join('\n')}
           </tbody>
@@ -317,11 +318,20 @@ ${entries.map(row).join('\n')}
 ${table('main-caption', 'Selected changes', main)}
 ${table('other-caption', 'Documentation, CI and smaller projects', others)}
       </section>
+      <section aria-labelledby="maintainers">
+        <h2 id="maintainers">What maintainers said</h2>
+        <p>Comments on my pull requests, quoted as written. They thank me for a change. They say nothing more about me.</p>
+${mergedRecord.quotes.map((quote) => `        <blockquote cite="${quote.url}">
+          <p>${escapeHtml(quote.text)}</p>
+          <footer>${escapeHtml(quote.author)} on <a href="${quote.url}">${escapeHtml(quote.repository)} #${quote.number}</a>, <time datetime="${quote.date}">${longDate(quote.date)}</time></footer>
+        </blockquote>`).join('\n')}
+      </section>
       <section aria-labelledby="counting">
         <h2 id="counting">How this is counted</h2>
         <ul>
           <li>Only merged pull requests count. Open and closed submissions, issues and comments do not.</li>
           <li>Pull requests to my own repositories are left out.</li>
+          <li>The Released column names the first tagged release that contains the merge, checked on ${time(mergedRecord.checkedAt)}. Where it says Not recorded, I did not confirm one.</li>
           <li>GitHub’s search may show one fewer. On the check date its results left out <a href="${pr('rahilp/second-brain-cloudflare', 389)}">Second Brain #389</a>, which its own page shows as merged.</li>
           <li>A merge means that the maintainers accepted the change. It does not mean that they endorse me, and I have no figures for production impact.</li>
         </ul>
