@@ -33,7 +33,11 @@ try {
     schemaVersion: 3,
     generatedAt: new Date().toISOString(),
     canonicalUrl,
+    dateModified: contentUpdated[canonicalUrl],
     identity: {
+      employer: experience[0].org,
+      education: identity.education,
+      avatar: identity.avatar,
       name: identity.name,
       role: identity.role,
       location: identity.location,

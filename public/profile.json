@@ -1,8 +1,12 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-01T19:27:05.847Z",
+  "generatedAt": "2027-01-01T19:29:32.073Z",
   "canonicalUrl": "https://wtfashwin.github.io/Portfolio/",
+  "dateModified": "2027-01-02",
   "identity": {
+    "employer": "Sylox",
+    "education": "TCOER, Savitribai Phule Pune University",
+    "avatar": "https://avatars.githubusercontent.com/u/95757821",
     "name": "Ashwin Upadhyay",
     "role": "Backend & Applied AI Engineer",
     "location": "Pune, India",
@@ -25,7 +29,7 @@
       "huggingface": "https://huggingface.co/wtfashwin"
     },
     "page": {
-      "title": "Ashwin Upadhyay · Backend & Applied AI Engineer · Python, FastAPI",
+      "title": "Ashwin Upadhyay · Backend & Applied AI Engineer",
       "description": "Backend and applied AI engineer in Pune, India. Python APIs, data pipelines and secure AI workflows. Merged fixes in dlt, Prefect and VictoriaMetrics."
     },
     "knowsAbout": [
@@ -1081,7 +1085,7 @@
       "category": "professional",
       "period": "Dec 2025",
       "summary": "Identity security concepts for systems shaped by AI.",
-      "url": "https://www.linkedin.com/in/upadhyayashwin/overlay/Certifications/1941196376/treasury/?profileId=ACoAACoEXhsBoRSy1GtJ2ZRN8QPPUEeXhcKrgNU"
+      "url": "https://www.linkedin.com/in/upadhyayashwin/details/certifications/"
     },
     {
       "issuer": "Oracle",

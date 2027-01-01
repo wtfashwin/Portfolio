@@ -32,6 +32,16 @@ function layout(data) {
   const url = `${canonicalUrl}${page.path}`
   const image = `${canonicalUrl}${page.image}`
   const schema = page.schema ? page.schema({ ...data, url, image, person: personRef(identity, canonicalUrl) }) : null
+  // Every subpage sits one level below the home page, so two levels is the full trail.
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalUrl },
+      { '@type': 'ListItem', position: 2, name: page.crumb, item: url },
+    ],
+  }
   const links = navigation.map(([path, label]) => path === page.path
     ? `<a href="./" aria-current="page">${label}</a>`
     : `<a href="${up}${path}">${label}</a>`).join('\n        ')
@@ -58,10 +68,14 @@ function layout(data) {
   <meta name="twitter:title" content="${escapeHtml(page.title)}">
   <meta name="twitter:description" content="${escapeHtml(page.description)}">
   <meta name="twitter:image" content="${image}">
+  <meta name="twitter:image:alt" content="${escapeHtml(page.imageAlt)}">
   <meta name="theme-color" content="#171610">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${up}favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="${up}favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="${up}apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="${up}fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${up}pages.css">${schema ? jsonLd(schema) : ''}
+  <link rel="stylesheet" href="${up}pages.css">${schema ? jsonLd(schema) + jsonLd(breadcrumb) : ''}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -263,7 +277,8 @@ function caseStudy({ identity, up }) {
 
 export const caseStudyPage = {
   path: caseStudyPath,
-  title: 'Why a generator still loaded the whole Parquet file | dlt #4739',
+  title: 'Why a generator still loaded the whole Parquet file | dlt',
+  crumb: 'dlt case study',
   headline: 'Why a Python generator still loaded the whole Parquet file',
   description: 'How dlt #4739 made ADBC Parquet loads stream: the cause, the earlier fix that fell short, two sets of memory measurements, tests and limits.',
   image: 'case-study-dlt.png',
@@ -282,7 +297,8 @@ export const caseStudyPage = {
     description: page.description,
     url,
     mainEntityOfPage: url,
-    image,
+    image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
+    publisher: person,
     inLanguage: 'en',
     datePublished: page.published,
     dateModified: page.updated,
@@ -342,6 +358,7 @@ ${mergedRecord.quotes.map((quote) => `        <blockquote cite="${quote.url}">
 export const recordPage = {
   path: recordPath,
   title: 'Merged open-source pull requests | Ashwin Upadhyay',
+  crumb: 'Merged open-source pull requests',
   description: 'Every pull request Ashwin Upadhyay has had merged into other people’s projects, with a plain description, source link and merge date.',
   image: 'social-card.png',
   imageAlt: 'Ashwin Upadhyay — Backend & Applied AI Engineer',
@@ -427,7 +444,7 @@ ${['Backend', 'Data', 'AI applications', 'Security', 'Delivery'].map((group) => 
       </section>
       <section aria-labelledby="education">
         <h2 id="education">Education and certifications</h2>
-        <p>B.E. in Information Technology, 2021 to 2025. TCOER, Savitribai Phule Pune University. CGPA 7.31 out of 10, First Class.</p>
+        <p>B.E. in Information Technology, 2021 to 2025. ${escapeHtml(identity.education)}. CGPA 7.31 out of 10, First Class.</p>
         <ul>
           <li>${certificate('Oracle Cloud Infrastructure 2025 Certified Generative AI Professional')}</li>
           <li>${certificate('Oracle AI Vector Search Certified Professional')}</li>
@@ -440,6 +457,7 @@ ${['Backend', 'Data', 'AI applications', 'Security', 'Delivery'].map((group) => 
 export const resumePage = {
   path: resumePath,
   title: 'Backend engineer resume | Ashwin Upadhyay',
+  crumb: 'Backend engineer resume',
   description: 'Resume of Ashwin Upadhyay, backend and applied AI engineer in Pune, India: Python, FastAPI, PostgreSQL, data pipelines and merged open-source work.',
   image: 'social-card.png',
   imageAlt: 'Ashwin Upadhyay — Backend & Applied AI Engineer',

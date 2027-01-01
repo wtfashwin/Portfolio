@@ -10,6 +10,22 @@ const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map(([tag]) => attributes(tag))
 const textContent = html => html.replace(/<[^>]*>/g, '').trim()
 
+const iconLinks = html => tags(html, 'link').filter(tag => /\bicon\b/.test(tag.rel || ''))
+function assertIcons(html, label) {
+  const icons = iconLinks(html)
+  assert.ok(icons.length >= 3, `${label} must link real icons`)
+  assert.ok(!icons.some(tag => tag.href.startsWith('data:')), `${label} must not use a data URI icon`)
+  assert.ok(icons.some(tag => tag.type === 'image/svg+xml' && tag.href.endsWith('favicon.svg')), `${label} needs the SVG icon`)
+  const png = icons.find(tag => tag.sizes === '48x48')
+  assert.ok(png && png.href.endsWith('favicon-48.png'), `${label} needs a 48 pixel PNG icon`)
+  assert.ok(icons.some(tag => tag.rel === 'apple-touch-icon' && tag.sizes === '180x180'), `${label} needs an Apple touch icon`)
+}
+function assertBreadcrumb(node, canonicalUrl, url, label) {
+  assert.equal(node['@type'], 'BreadcrumbList', `${label} needs a BreadcrumbList`)
+  assert.deepEqual(node.itemListElement.map(item => [item.position, item.item]), [[1, canonicalUrl], [2, url]], `${label} breadcrumb must run Home to this page`)
+  for (const item of node.itemListElement) assert.ok(item.name, `${label} breadcrumb items need names`)
+}
+
 // Every page must work from its own HTML file: no script, its own metadata,
 // one shared author identity, and internal links that resolve in the build.
 async function checkStandalonePages(directory, profile, home, sitemapUrls) {
@@ -29,12 +45,17 @@ async function checkStandalonePages(directory, profile, home, sitemapUrls) {
     const card = await readFile(resolve(directory, page.image))
     assert.deepEqual([card.readUInt32BE(16), card.readUInt32BE(20)], [1200, 630], `${page.image} must be 1200 by 630`)
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json))
-    assert.equal(blocks.length, 1, `${page.path} must carry one JSON-LD block`)
-    const [block] = blocks
+    assert.equal(blocks.length, 2, `${page.path} must carry its page block and a breadcrumb block`)
+    const [block, crumbs] = blocks
+    assertBreadcrumb(crumbs, profile.canonicalUrl, url, page.path)
+    assertIcons(html, page.path)
     const personId = `${profile.canonicalUrl}#person`
     assert.equal((block.author || block.about || block.mainEntity)['@id'], personId, `${page.path} must reuse the homepage Person.`)
     if (page.article) {
       assert.equal(block['@type'], 'Article')
+      assert.ok(block.headline.length <= 110, 'Article headline must stay within 110 characters.')
+      assert.equal(block.publisher['@id'], personId, 'Article needs a publisher.')
+      assert.deepEqual([block.image.width, block.image.height], [1200, 630], 'Article image must be an ImageObject with its size.')
       assert.ok(html.includes(`datetime="${page.published}"`), 'The publication date must be visible.')
     }
     if (block['@type'] === 'CollectionPage') {
@@ -50,9 +71,29 @@ async function checkStandalonePages(directory, profile, home, sitemapUrls) {
       await readFile(resolve(directory, relative, target.pathname.endsWith('/') ? 'index.html' : ''))
     }
   }
+  // The hand-written guide skips the shared layout, so check it separately.
+  const guideUrl = `${profile.canonicalUrl}complaint-ranking/`
+  const guide = await readFile(resolve(directory, 'complaint-ranking/index.html'), 'utf8')
+  assertIcons(guide, 'complaint-ranking/')
+  for (const property of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'og:image:alt']) {
+    assert.ok(tags(guide, 'meta').some(tag => tag.property === property && tag.content), `complaint-ranking must set ${property}`)
+  }
+  for (const name of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'theme-color']) {
+    assert.ok(tags(guide, 'meta').some(tag => tag.name === name && tag.content), `complaint-ranking must set ${name}`)
+  }
+  assert.ok(guide.includes(`<meta property="og:url" content="${guideUrl}">`))
+  const guideBlocks = [...guide.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json))
+  const guideGraph = guideBlocks.flatMap(block => block['@graph'] || [block])
+  const guideArticle = guideGraph.find(node => node['@type'] === 'Article')
+  assert.equal(guideArticle.author['@id'], `${profile.canonicalUrl}#person`)
+  assert.ok(guideArticle.headline.length <= 110)
+  assertBreadcrumb(guideGraph.find(node => node['@type'] === 'BreadcrumbList'), profile.canonicalUrl, guideUrl, 'complaint-ranking/')
+  titles.push(guide.match(/<title>(.*?)<\/title>/)[1])
+  descriptions.push(tags(guide, 'meta').find(tag => tag.name === 'description').content)
+  for (const title of titles) assert.ok(title.length <= 60, `Title is too long: ${title}`)
   assert.equal(new Set(titles).size, titles.length, 'Page titles must be unique.')
   assert.equal(new Set(descriptions).size, descriptions.length, 'Page descriptions must be unique.')
-  for (const description of descriptions) assert.ok(description.length < 160, `Description is too long: ${description}`)
+  for (const description of descriptions) assert.ok(description.length <= 155, `Description is too long: ${description}`)
 }
 
 export async function checkCrawlerBuild(directory) {
@@ -114,6 +155,16 @@ export async function checkCrawlerBuild(directory) {
   const writingList = graph.find(node => node['@id'] === `${profile.canonicalUrl}#writing`)
   assert.deepEqual(writingList.itemListElement.map(({ item }) => item.url), profile.writing.map(entry => entry.url), 'JSON-LD must list the writing records')
   assert.deepEqual(kaggleList.itemListElement.map(item => item.url), profile.platformRecords.kaggle.competitions.map(entry => entry.url), 'JSON-LD must list the Kaggle competitions')
+  assertIcons(html, 'home')
+  assert.equal(person.worksFor.name, profile.identity.employer)
+  assert.equal(Object.keys(person.worksFor).sort().join(), '@type,name', 'worksFor must carry the employer name only.')
+  assert.equal(person.alumniOf.name, profile.identity.education)
+  assert.equal(person.image, profile.identity.avatar)
+  assert.ok(person.sameAs.every(link => link.startsWith('https://')), 'sameAs must hold profile links only.')
+  const profilePage = graph.find(node => node['@type'] === 'ProfilePage')
+  assert.equal(profilePage.dateModified, profile.dateModified, 'ProfilePage needs the real content date.')
+  assert.ok(!JSON.stringify(ldBlocks).match(/AggregateRating|"Review"/), 'No rating or review markup about the owner.')
+  assert.ok(html.match(/<title>(.*?)<\/title>/)[1].length <= 60, 'Home title must stay within 60 characters.')
   assert.ok(html.includes('name="theme-color"'))
   assert.ok(html.includes(`rel="canonical" href="${profile.canonicalUrl}"`))
   assert.ok(sitemap.includes(`<loc>${profile.canonicalUrl}</loc>`))

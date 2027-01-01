@@ -184,7 +184,7 @@ Checked 2027-01-02: 18 merged pull requests to 10 repositories. The 13 below are
 
 - [Fusion AI Agent Studio Certified Foundations Associate · Rel 1](https://catalog-education.oracle.com/pls/certview/sharebadge?id=32E3D22C92D717455374A138EDB6F9D13FD05BC72298FBA0430F7B64E25A92C1): Oracle; May 2026; professional.
 - [AI Security & Governance](https://education.securiti.ai/verification/1451D2717-1451D2586-13EEB4DC5/): Securiti AI; Feb 2026; professional.
-- [Identity Security for AI Age](https://www.linkedin.com/in/upadhyayashwin/overlay/Certifications/1941196376/treasury/?profileId=ACoAACoEXhsBoRSy1GtJ2ZRN8QPPUEeXhcKrgNU): Saviynt; Dec 2025; professional.
+- [Identity Security for AI Age](https://www.linkedin.com/in/upadhyayashwin/details/certifications/): Saviynt; Dec 2025; professional.
 - [Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate](https://catalog-education.oracle.com/pls/certview/sharebadge?id=8A67E3A33AECF97AAEB719CB796CB04A057F8BDE066F19BF1C47CE965C9A6733): Oracle; Dec 2025; professional.
 - [AI Fluent Tech Professional](https://certificate.calyptus.co/ai-fluency/14-ashwin-upadhyay): Calyptus; Nov 2025; professional.
 - [Oracle Cloud Infrastructure 2025 Certified Developer Professional](https://catalog-education.oracle.com/pls/certview/sharebadge?id=00D3CEA936F13F2D2905235F947DED4EA6503F96C7E69973D265C93E05AD3DC5): Oracle; Oct 2025; professional.

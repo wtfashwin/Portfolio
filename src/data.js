@@ -14,6 +14,8 @@ export const identity = {
   "brand": "ASHWIN",
   "role": "Backend & Applied AI Engineer",
   "location": "Pune, India",
+  "education": "TCOER, Savitribai Phule Pune University",
+  "avatar": "https://avatars.githubusercontent.com/u/95757821",
   "email": "ashwinupadhyay09@gmail.com",
   "links": {
     "github": "https://github.com/wtfashwin",
@@ -33,7 +35,7 @@ export const identity = {
   },
   // Search results and link previews. Keep the description under 155 characters.
   "page": {
-    "title": "Ashwin Upadhyay · Backend & Applied AI Engineer · Python, FastAPI",
+    "title": "Ashwin Upadhyay · Backend & Applied AI Engineer",
     "description": "Backend and applied AI engineer in Pune, India. Python APIs, data pipelines and secure AI workflows. Merged fixes in dlt, Prefect and VictoriaMetrics."
   },
   "knowsAbout": [
@@ -371,7 +373,7 @@ export const certs = [
     "items": "Identity Security for AI Age",
     "when": "Dec 2025",
     "summary": "Identity security concepts for systems shaped by AI.",
-    "url": "https://www.linkedin.com/in/upadhyayashwin/overlay/Certifications/1941196376/treasury/?profileId=ACoAACoEXhsBoRSy1GtJ2ZRN8QPPUEeXhcKrgNU"
+    "url": "https://www.linkedin.com/in/upadhyayashwin/details/certifications/"
   },
   {
     "group": "professional",
