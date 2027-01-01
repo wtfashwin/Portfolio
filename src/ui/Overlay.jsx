@@ -118,7 +118,7 @@ function Proof() {
         <div className="oss-links">{project.prs.map(num => { const pr = findPr(project.org, num); return <External key={num} href={pr.url} className="text-link accent-link"><MergeSymbol />PR {num}</External> })}{project.caseStudy && <a href={project.caseStudy} className="text-link accent-link">Read the case study</a>}</div>
       </article>)}</div>
       <ContributionExplorer />
-      <p className="record-note">Merge status checked on <time dateTime={mergedRecord.checkedAt}>{mergedRecord.checkedAt}</time>. These are contributions, not employment.</p>
+      <p className="record-note">Merge status checked on <time dateTime={mergedRecord.checkedAt}>{mergedRecord.checkedAt}</time>. These are contributions, not employment. Open and closed submissions, issues and reviews are in the <External href={links.openSourceRecord}>full record on GitHub</External>.</p>
     </section>
   )
 }

@@ -26,6 +26,7 @@ export const identity = {
     "geeksforgeeks": "https://www.geeksforgeeks.org/profile/wtfashwin",
     "credly": "https://www.credly.com/users/ashwin-upadhyay.d80bc5d2/badges/credly",
     "achievements": "https://github.com/wtfashwin/wtfashwin/blob/main/ACHIEVEMENTS.md",
+    "openSourceRecord": "https://github.com/wtfashwin/wtfashwin/blob/main/OPEN_SOURCE.md",
     "oss": "https://wtfashwin.github.io/Portfolio/open-source/",
     "medium": "https://medium.com/@ashwinupadhyay",
     "hashnode": "https://hashnode.com/@wtfashwin",

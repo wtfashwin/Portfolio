@@ -310,7 +310,7 @@ export const caseStudyPage = {
   render: caseStudy,
 }
 
-function contributionRecord({ mergedRecord, up }) {
+function contributionRecord({ identity, mergedRecord, up }) {
   const row = (entry) => `            <tr>
               <th scope="row"><a href="${entry.url}">${escapeHtml(entry.repo)} ${entry.num}</a></th>
               <td>${escapeHtml(entry.note)}${entry.num === '#4739' ? ` <a href="${up}${caseStudyPath}">Read the case study</a>.` : ''}</td>
@@ -360,7 +360,7 @@ ${mergedRecord.quotes.map((quote) => `        <blockquote cite="${quote.url}">
       <section aria-labelledby="counting">
         <h2 id="counting">How this is counted</h2>
         <ul>
-          <li>Only merged pull requests count. Open and closed submissions, issues and comments do not.</li>
+          <li>Only merged pull requests count. Open and closed submissions, issues, comments and reviews do not. The <a href="${identity.links.openSourceRecord}">full record on GitHub</a> lists them.</li>
           <li>Pull requests to my own repositories are left out.</li>
           <li>The Released column names the first full release, not a pre-release, that contains the merge, checked on ${time(mergedRecord.checkedAt)}. Where it says Not yet, no release contained it on that date.</li>
           <li>GitHub’s search may show one fewer. On the check date its results left out <a href="${pr('rahilp/second-brain-cloudflare', 389)}">Second Brain #389</a>, which its own page shows as merged.</li>
