@@ -144,6 +144,9 @@ export const velocity = [
 ]
 
 // ── Scene 4, Experience pipeline (funnel) ──────────────────────────────────
+// Twiggy Genie figures from the README at the pinned commit. The card, story and diagram all read these.
+export const twiggyFacts = { mcpTools: 18, secondYesAbove: '₹2,000', confirmationMinutes: 10 }
+
 export const experience = [
   {
     // Set this when the exact employer title is confirmed. The site, the resume
@@ -227,7 +230,7 @@ export const experience = [
     "flagship": "Food ordering over MCP with safety rules in code",
     "blurb": "Public project",
     "points": [
-      "MCP server with 18 typed tools and a chat agent, both on one Next.js app with a commerce API and order simulator.",
+      `MCP server with ${twiggyFacts.mcpTools} typed tools and a chat agent, both on one Next.js app with a commerce API and order simulator.`,
       "Allergy, diet and large-total rules run in code. Each order needs a single-use confirmation id, and hidden instructions in restaurant text are scanned and removed.",
       "Tests run with a 100% coverage gate, and recorded eval runs and scale measurements are in the repository."
     ],

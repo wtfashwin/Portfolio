@@ -1,17 +1,18 @@
+import { twiggyFacts } from '../data.js'
 import './project-visuals.css'
 import './twiggy-visual.css'
 
 const path = [
   { name: 'AI assistant', note: 'Asks for a dish or an order' },
-  { name: 'MCP server', note: '18 typed tools, bearer token' },
+  { name: 'MCP server', note: `${twiggyFacts.mcpTools} typed tools, bearer token` },
   { name: 'Commerce API', note: 'Cart, preview, order' },
   { name: 'Database', note: 'PostgreSQL' },
 ]
 
 const guards = [
   { at: 'Between the assistant and the server', rule: 'Restaurant text is scanned and hidden instructions are removed.' },
-  { at: 'In the cart', rule: 'A dish with a listed allergen or against the diet is refused. Totals above ₹2,000 or over budget need a second yes.' },
-  { at: 'Before an order', rule: 'A preview gives a single-use confirmation id that expires after 10 minutes.' },
+  { at: 'In the cart', rule: `A dish with a listed allergen or against the diet is refused. Totals above ${twiggyFacts.secondYesAbove} or over budget need a second yes.` },
+  { at: 'Before an order', rule: `A preview gives a single-use confirmation id that expires after ${twiggyFacts.confirmationMinutes} minutes.` },
 ]
 
 export default function TwiggyVisual() {
