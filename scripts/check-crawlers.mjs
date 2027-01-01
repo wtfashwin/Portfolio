@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { pages } from './pages.mjs'
+import { counterTag } from './analytics.mjs'
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]))
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/g)].map(([, name, , value]) => [name.toLowerCase(), value]))
@@ -26,6 +27,12 @@ async function assertIcons(html, label, directory, pagePath) {
     if (tag.href.endsWith('.png')) assert.equal(`${file.readUInt32BE(16)}x${file.readUInt32BE(20)}`, tag.sizes, `${label} icon ${tag.href} must match its sizes attribute`)
   }
 }
+// With a GoatCounter code every page carries the pinned counter once; without one, none does.
+function assertCounter(html, label) {
+  const tag = counterTag()
+  assert.equal(html.split('data-goatcounter=').length - 1, tag ? 1 : 0, `${label} must carry the page view counter ${tag ? 'once' : 'nowhere'}`)
+  if (tag) assert.ok(html.includes(tag), `${label} must use the pinned counter script`)
+}
 function assertBreadcrumb(node, canonicalUrl, url, label) {
   assert.equal(node['@type'], 'BreadcrumbList', `${label} needs a BreadcrumbList`)
   assert.deepEqual(node.itemListElement.map(item => [item.position, item.item]), [[1, canonicalUrl], [2, url]], `${label} breadcrumb must run Home to this page`)
@@ -45,7 +52,8 @@ async function checkStandalonePages(directory, profile, home, sitemapUrls) {
     assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `${page.path} must be its own canonical URL`)
     assert.ok(html.includes(`<meta property="og:url" content="${url}">`))
     assert.equal((html.match(/<h1\b/g) || []).length, 1, `${page.path} must have one h1`)
-    assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")/, `${page.path} must not need JavaScript`)
+    assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")(?! data-goatcounter=)/, `${page.path} must not need JavaScript`)
+    assertCounter(html, page.path)
     titles.push(html.match(/<title>(.*?)<\/title>/)[1])
     descriptions.push(tags(html, 'meta').find(tag => tag.name === 'description').content)
     const card = await readFile(resolve(directory, page.image))
@@ -81,6 +89,7 @@ async function checkStandalonePages(directory, profile, home, sitemapUrls) {
   const guideUrl = `${profile.canonicalUrl}complaint-ranking/`
   const guide = await readFile(resolve(directory, 'complaint-ranking/index.html'), 'utf8')
   await assertIcons(guide, 'complaint-ranking/', directory, 'complaint-ranking/')
+  assertCounter(guide, 'complaint-ranking/')
   for (const property of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'og:image:alt']) {
     assert.ok(tags(guide, 'meta').some(tag => tag.property === property && tag.content), `complaint-ranking must set ${property}`)
   }
@@ -162,6 +171,7 @@ export async function checkCrawlerBuild(directory) {
   assert.deepEqual(writingList.itemListElement.map(({ item }) => item.url), profile.writing.map(entry => entry.url), 'JSON-LD must list the writing records')
   assert.deepEqual(kaggleList.itemListElement.map(item => item.url), profile.platformRecords.kaggle.competitions.map(entry => entry.url), 'JSON-LD must list the Kaggle competitions')
   await assertIcons(html, 'home', directory, '')
+  assertCounter(html, 'home')
   assert.equal(person.worksFor.name, profile.identity.employer)
   assert.equal(Object.keys(person.worksFor).sort().join(), '@type,name', 'worksFor must carry the employer name only.')
   assert.equal(person.alumniOf.name, profile.identity.education)
