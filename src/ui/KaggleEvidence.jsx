@@ -31,6 +31,7 @@ export default function KaggleEvidence({ snapshot = evidence }) {
               <div><dt>Validation · {entry.validationMetric}</dt><dd>{metricValue(entry.validationScore)}</dd></div>
               <div><dt>Kaggle public · {entry.publicMetric}</dt><dd>{entry.scoreState === 'scored' ? metricValue(entry.publicScore) : 'Not verified'}</dd></div>
             </dl>
+            {entry.finalStanding && <p className="kaggle-standing"><a href={entry.finalStanding.source} target="_blank" rel="noreferrer">Final position: {entry.finalStanding.rank} of {entry.finalStanding.teamCount.toLocaleString('en-US')} teams ↗</a> <span>Checked {entry.finalStanding.checkedAt}</span></p>}
             <p className="kaggle-scope">{entry.validationScope}</p>
             <div className="kaggle-card-foot">
               {entry.notebookUrl && <a href={entry.notebookUrl} target="_blank" rel="noreferrer">Public notebook ↗</a>}

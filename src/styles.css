@@ -210,6 +210,8 @@ a:hover > .external-arrow { transform: translate(2px,-2px); }
 .kaggle-metrics dt { color: var(--muted); font-size: 12px; }
 .kaggle-metrics dd { font-size: 23px; margin-top: 8px; font-variant-numeric: tabular-nums; }
 .kaggle-scope { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.kaggle-standing { margin: 0; font-size: 13px; line-height: 1.6; }
+.kaggle-standing span { color: var(--muted); font-size: 12px; margin-left: 6px; }
 .kaggle-card-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--faint); font-size: 11px; line-height: 1.6; margin-top: 22px; }
 .kaggle-card-foot a { color: var(--accent); display: inline-flex; align-items: center; min-height: 44px; }
 .kaggle-note { color: var(--faint); font-size: 12px; line-height: 1.7; margin-top: 24px; }
