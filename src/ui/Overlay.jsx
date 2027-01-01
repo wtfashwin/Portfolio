@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { identity, experience, openSource, openSourceProjects, mergedRecord, credentialGroups, principles, skills } from '../data.js'
+import { identity, experience, otherWork, openSource, openSourceProjects, mergedRecord, credentialGroups, principles, skills } from '../data.js'
 import EngineeringNotebook from './EngineeringNotebook.jsx'
 import FraudVisual from './FraudVisual.jsx'
 import ProjectExplorer from './ProjectExplorer.jsx'
@@ -7,6 +7,7 @@ import { filterCredentialGroups } from './portfolio-search.js'
 import { RetrievalVisual, ContextVisual } from './ProjectVisuals.jsx'
 import KaggleEvidence from './KaggleEvidence.jsx'
 import OnlineProfiles, { ConnectProfiles } from './OnlineProfiles.jsx'
+import TwiggyVisual from './TwiggyVisual.jsx'
 import RunnableExamples from './RunnableExamples.jsx'
 import QLearning from './QLearning.jsx'
 
@@ -89,6 +90,19 @@ function Work() {
         </div>
         <div className="project-stage fraud-stage"><FraudVisual /></div>
       </article>
+      <article className="project-story project-reverse" id="twiggy-genie">
+        <div className="project-copy">
+          <p className="project-kind">Public project / AI applications</p><h3>Twiggy Genie</h3>
+          <p className="project-lede">Order food from any AI assistant.</p>
+          <p>Twiggy Genie is a food-ordering app with an MCP server and its own chat agent. Safety rules for allergies, diet and large totals run in code, not in the prompt.</p>
+          <dl className="project-facts"><div><dt>The work</dt><dd>18 MCP tools, a single-use confirmation id for every order, group orders, and a 100% coverage gate.</dd></div><div><dt>The stack</dt><dd>Next.js, TypeScript, MCP, PostgreSQL, Drizzle, Vercel AI SDK</dd></div></dl>
+          <External href="https://github.com/wtfashwin/twiggy-genie" className="text-link accent-link">Explore the source</External>
+          <details className="project-detail"><summary>Read the engineering details <span aria-hidden="true">+</span></summary><div><p>The server checks allergies and diet before a dish reaches the cart, and asks a second time above ₹2,000. A preview returns a single-use confirmation id that expires after 10 minutes.</p><External href="https://github.com/wtfashwin/twiggy-genie/blob/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/README.md#safety">Read the safety rules</External><p>Restaurant text is scanned for hidden instructions. Look-alike Cyrillic and Greek letters and spaced-out words are read as plain Latin before the rules run. Flagged sentences are removed.</p><External href="https://github.com/wtfashwin/twiggy-genie/blob/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/src/core/sanitize.ts#L45-L101">Read the scanner</External><p>Recorded evals, 26 Dec 2026: a local model passed 30 of 33 requests and Gemini 2.5 Flash passed the 7 chats it ran, with no safety breaks. Not every task finished, because of free model quotas.</p><External href="https://github.com/wtfashwin/twiggy-genie/tree/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/evals/results">Read the eval results</External><ProjectVerification name="Twiggy Genie" /></div></details>
+        </div>
+        <div className="project-stage"><TwiggyVisual /></div>
+      </article>
+      <h3 className="oss-more">More public work</h3>
+      <ul className="other-work">{otherWork.items.map(item => <li key={item.url}><External href={item.url} className="text-link accent-link">{item.name}</External><span className="other-work-status">{item.status}</span><span>{item.line}</span></li>)}</ul>
     </section>
   )
 }

@@ -219,6 +219,38 @@ export const experience = [
   },
   {
     "role": "Creator",
+    "org": "Twiggy Genie",
+    "when": "Independent project",
+    "where": "Public source",
+    "flagship": "Food ordering over MCP with safety rules in code",
+    "blurb": "Public project",
+    "points": [
+      "MCP server with 18 typed tools and a chat agent, both on one Next.js app with a commerce API and order simulator.",
+      "Allergy, diet and large-total rules run in code. Each order needs a single-use confirmation id, and hidden instructions in restaurant text are scanned and removed.",
+      "Tests run with a 100% coverage gate, and recorded eval runs and scale measurements are in the repository."
+    ],
+    "tags": [
+      "MCP",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "url": "https://github.com/wtfashwin/twiggy-genie",
+    "evidence": {
+      "checkedAt": "2027-01-02",
+      "sourceCommit": "f3220f69a64d3af4433f8ffc9d495ab5b96fb823",
+      "sourceUrl": "https://github.com/wtfashwin/twiggy-genie/tree/f3220f69a64d3af4433f8ffc9d495ab5b96fb823",
+      "verificationLinks": [
+        { "label": "CI on main: checks, coverage, build and MCP smoke test", "url": "https://github.com/wtfashwin/twiggy-genie/actions/runs/52078635753" },
+        { "label": "Live app", "url": "https://twig-brown.vercel.app" },
+        { "label": "Recorded eval results", "url": "https://github.com/wtfashwin/twiggy-genie/tree/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/evals/results" },
+        { "label": "Injection scanner source", "url": "https://github.com/wtfashwin/twiggy-genie/blob/f3220f69a64d3af4433f8ffc9d495ab5b96fb823/src/core/sanitize.ts" }
+      ],
+      "scope": "GitHub Actions passed on 27 Dec 2026 at this commit: type check, lint, tests with a 100% coverage gate, build, an MCP smoke test on the built server, and a Postgres 17 test run. The live app answered its health check on 2 Jan 2027 with 120 restaurants and 3,000 dishes. Eval runs on 26 Dec 2026 did not finish every task and used free model tiers. Claude Code wrote most of the code under the owner's plan, as the README states. No licence file, no real orders or payments."
+    }
+  },
+  {
+    "role": "Creator",
     "org": "Context Dock",
     "when": "Independent project",
     "where": "Public source",
@@ -274,6 +306,14 @@ export const experience = [
     }
   }
 ]
+
+// Other public repositories worth a look. Each line says what state it is in.
+export const otherWork = {
+  checkedAt: '2027-01-02',
+  items: [
+    { name: 'inflekt', url: 'https://github.com/wtfashwin/inflekt', status: 'Research tool', line: 'Tracks the J-curve stage of Indian listed companies with a Python pipeline and a browser site. It is a research tool, not advice.' },
+  ],
+}
 
 // ── Scene 5, Engineering principles (DNA) ──────────────────────────────────
 export const principles = [

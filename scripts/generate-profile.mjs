@@ -24,7 +24,7 @@ const escapeXml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
 
 const server = await createServer({ root, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
 try {
-  const { identity, experience, skills, openSource, mergedRecord, certs, achievements, runnableExamples, contactLine } = await server.ssrLoadModule('/src/data.js')
+  const { identity, experience, skills, openSource, mergedRecord, certs, achievements, runnableExamples, contactLine, otherWork } = await server.ssrLoadModule('/src/data.js')
   const cliff = JSON.parse(await readFile(join(root, 'src/cliff-walking-run.json'), 'utf8'))
   const kaggle = JSON.parse(await readFile(join(root, 'src/kaggle-evidence.json'), 'utf8'))
   const directory = JSON.parse(await readFile(join(root, 'src/platforms.json'), 'utf8'))
@@ -67,6 +67,7 @@ try {
         : entry.liveUrl ? 'public source and live validation prototype' : 'public source implementation',
       ...(entry.evidence ? { evidence: entry.evidence } : {}),
     })),
+    otherPublicWork: { checkedAt: otherWork.checkedAt, note: 'Other public repositories, each with its state. Not production claims.', items: otherWork.items },
     caseStudies: [{
       title: caseStudyPage.headline, url: `${canonicalUrl}${caseStudyPage.path}`,
       publishedAt: caseStudyPage.published, pullRequest: 'https://github.com/dlt-hub/dlt/pull/4739',
@@ -176,6 +177,10 @@ ${roles.map(entry => `### ${[entry.role, entry.org].filter(Boolean).join(' · ')
 ${profile.publicProjects.map((entry) => (entry.liveUrl
     ? `- [${entry.name}](${entry.liveUrl}): ${entry.focus}. [Source code](${entry.sourceUrl}). Public prototype; no production claims.`
     : `- [${entry.name}](${entry.sourceUrl}): ${entry.focus}. Public source; no deployment or production claims.`) + projectVerificationText(entry.evidence)).join('\n')}
+
+## More public work
+
+${otherWork.items.map(item => `- [${item.name}](${item.url}): ${item.status}. ${item.line}`).join('\n')}
 
 ## How Ashwin works, with sources
 
